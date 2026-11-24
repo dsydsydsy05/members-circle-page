@@ -19,12 +19,6 @@ export const Route = createFileRoute("/dali")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Della+Respira&display=swap",
-      },
-    ],
   }),
   component: DaliReveal,
 });

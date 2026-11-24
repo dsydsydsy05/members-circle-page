@@ -57,6 +57,14 @@
 
 /* ------------------------------------------------------------------ Dali */
 
+@font-face {
+  font-family: "Della Respira";
+  src: url("../assets/dali/della-respira.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 /* Shared by the Dali page and its card on the home page. */
 .dali-page,
 .s27-program--dali {
@@ -65,27 +73,33 @@
   --reveal-accent: #8fb556;
   --dali-green: #8fb556;
   --dali-serif: "Della Respira", "Cinzel", Georgia, serif;
-  /* Worn ink: speckles knocked out of every printed letter. */
-  --dali-wear: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.5 1.65'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E");
+}
+.dali-page {
+  --dali-vignette-height: 90svh;
+  --dali-vignette-center: 30svh;
 }
 .dali-page,
 .s27-cover--dali {
   /* Paper: a fine tooth over a soft vignette. */
   background-color: var(--reveal-bg);
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-    radial-gradient(120% 90% at 50% 30%, #2b2c28 0%, var(--reveal-bg) 60%, #121311 100%);
-  background-attachment: scroll, fixed;
+    url("../assets/dali/paper.png"),
+    radial-gradient(
+      120% var(--dali-vignette-height, 90%) at 50% var(--dali-vignette-center, 30%),
+      #2b2c28 0%,
+      var(--reveal-bg) 60%,
+      #121311 100%
+    );
 }
 .dali-page main,
 .dali-page .light-footer {
   background: transparent;
 }
 .dali-worn {
-  -webkit-mask-image: var(--dali-wear);
-  mask-image: var(--dali-wear);
-  -webkit-mask-size: 260px;
-  mask-size: 260px;
+  -webkit-mask-image: url("../assets/dali/ink-wear.png");
+  mask-image: url("../assets/dali/ink-wear.png");
+  -webkit-mask-size: 128px;
+  mask-size: 128px;
 }
 
 .dali-poster {
@@ -125,7 +139,7 @@
   line-height: 1.08;
   text-align: center;
   text-transform: uppercase;
-  animation: dali-oval 650ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--delay) both;
+  animation: dali-rise 650ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--delay) both;
 }
 .dali-badge__oval:first-child {
   rotate: -3deg;
@@ -182,66 +196,16 @@
   letter-spacing: 0.04em;
 }
 
-/* The relief print sits behind everything; the ridge draws itself in, the rest fades up. */
+/* The pre-rendered relief print fades in as one layer behind the lettering. */
 .dali-poster__art {
   position: absolute;
   z-index: 1;
   inset: auto 0 0;
   width: 100%;
   height: 80%;
-}
-.dali-art__line,
-.dali-art__solid {
-  stroke: var(--reveal-ink);
-  stroke-width: 2;
-}
-.dali-art__solid {
-  fill: var(--reveal-bg);
-}
-.dali-art__line--ridge {
-  stroke-width: 3.2;
-  stroke-dasharray: 1;
-  animation: dali-draw 1500ms cubic-bezier(0.45, 0, 0.2, 1) 150ms both;
-}
-.dali-art__line--far {
-  stroke-width: 1.6;
-  opacity: 0.45;
-  stroke-dasharray: 1;
-  animation: dali-draw 1500ms cubic-bezier(0.45, 0, 0.2, 1) 80ms both;
-}
-.dali-art__line--snow {
-  stroke-width: 1.8;
-  animation: dali-layer 800ms ease 650ms both;
-}
-.dali-art__line--shade {
-  stroke-width: 1.4;
-  opacity: 0.7;
-  animation: dali-layer 800ms ease 700ms both;
-}
-.dali-art__line--contour {
-  stroke-width: 1.4;
-  stroke-dasharray: 6 8;
-  opacity: 0.7;
-  animation: dali-layer 800ms ease 750ms both;
-}
-.dali-art__line--pagoda,
-.dali-art__line--gate {
-  stroke-width: 2.2;
-  animation: dali-layer 750ms ease 450ms both;
-}
-.dali-art__line--tiles {
-  stroke-width: 1.5;
-  animation: dali-layer 750ms ease 600ms both;
-}
-.dali-art__line--waves {
-  stroke-width: 1.8;
-  opacity: 0.85;
-  animation: dali-layer 900ms ease 250ms both;
-}
-.dali-art__line--boat,
-.dali-art__line--birds {
-  stroke-width: 2;
-  animation: dali-layer 600ms ease 900ms both;
+  object-fit: cover;
+  object-position: center bottom;
+  animation: dali-fade 900ms ease 80ms both;
 }
 
 /* The name, set large across the bottom over the drawing. */
@@ -256,7 +220,7 @@
   font-family: var(--dali-serif);
   font-size: min(25vw, 42svh);
   font-weight: 400;
-  line-height: 0.74;
+  line-height: 0.86;
   letter-spacing: -0.01em;
   color: var(--dali-green);
 }
@@ -343,47 +307,21 @@
   text-align: right;
 }
 
-@keyframes dali-oval {
-  from {
-    opacity: 0;
-    clip-path: inset(0 50% 0 50%);
-  }
-  to {
-    opacity: 1;
-    clip-path: inset(0 -4% 0 -4%);
-  }
-}
 @keyframes dali-rise {
   from {
     opacity: 0;
-    filter: blur(10px);
     translate: 0 0.45em;
   }
 }
 @keyframes dali-letter {
   from {
     opacity: 0;
-    filter: blur(14px);
     translate: 0 30%;
   }
 }
 @keyframes dali-fade {
   from {
     opacity: 0;
-  }
-}
-@keyframes dali-layer {
-  from {
-    opacity: 0;
-    filter: blur(3px);
-  }
-}
-@keyframes dali-draw {
-  from {
-    stroke-dashoffset: 1;
-  }
-  to {
-    stroke-dashoffset: 0;
   }
 }
 
@@ -402,7 +340,7 @@
     align-items: center;
     height: auto;
     min-height: 100svh;
-    padding: 88px 16px calc(22vw + 30svh);
+    padding: clamp(64px, 11svh, 88px) 16px clamp(26px, 4svh, 34px);
   }
   .dali-poster__badges {
     position: relative;
@@ -420,7 +358,7 @@
     translate: none;
     order: 2;
     max-width: 100%;
-    margin: 18px 0;
+    margin: clamp(10px, 2svh, 18px) 0;
   }
   .dali-poster__badges--right {
     order: 3;
@@ -429,20 +367,26 @@
     width: 100%;
   }
   .dali-badge__oval {
+    padding-block: clamp(0.55em, 1.15svh, 0.85em);
     font-size: 11px;
   }
   .dali-poster__statement {
-    font-size: clamp(24px, 7.4vw, 34px);
+    font-size: clamp(22px, min(7.4vw, 4.4svh), 34px);
   }
   .dali-poster__countdown {
     font-size: 11px;
   }
   .dali-poster__art {
-    height: 46svh;
+    height: 37%;
   }
   .dali-poster__title {
-    font-size: 31vw;
-    bottom: 34px;
+    position: relative;
+    inset: auto;
+    translate: none;
+    order: 4;
+    margin-top: auto;
+    padding-top: clamp(10px, 3svh, 26px);
+    font-size: min(31vw, 20svh);
   }
   .dali-poster__corner {
     bottom: 10px;
@@ -827,20 +771,17 @@ button.hh-robot:focus-visible .hh-robot__body {
 .s27-program__image:hover .s27-cover {
   transform: scale(1.025);
 }
-.s27-cover .dali-art__line,
-.s27-cover .dali-art__solid,
 .s27-cover .hh-robot__eyes i {
   animation: none;
 }
 
-.s27-cover--dali {
-  background-attachment: scroll, scroll;
-}
 .s27-cover__art {
   position: absolute;
   inset: auto 0 0;
   width: 100%;
   height: 74%;
+  object-fit: cover;
+  object-position: center bottom;
 }
 .s27-cover__statement {
   position: absolute;

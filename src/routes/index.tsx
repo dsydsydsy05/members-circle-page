@@ -20,10 +20,10 @@ export const Route = createFileRoute("/")({
     ],
     links: [
       { rel: "canonical", href: "https://theroomcommunity.org/" },
-      // Lettering for the S27 card covers, matching the program pages.
+      // Terminal lettering for the Hacker House cover.
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Della+Respira&family=VT323&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=VT323&display=swap",
       },
     ],
   }),

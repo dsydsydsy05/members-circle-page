@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { LightPage } from "@/components/light/LightSite";
 import { S27_PROGRAMS } from "@/lib/s27-programs";
 import { DaliArt } from "./DaliArt";
@@ -41,8 +41,32 @@ function Badge({
   );
 }
 
-export function DaliReveal() {
+function DaliCountdown({ onReached }: { onReached: (reached: boolean) => void }) {
   const parts = useCountdown(program.opensAt);
+  const reached = parts?.reached ?? false;
+
+  useEffect(() => {
+    onReached(reached);
+  }, [onReached, reached]);
+
+  return (
+    <p className="dali-poster__countdown dali-worn" role="timer" aria-label="Applications open in">
+      {parts?.reached ? (
+        "Applications are open"
+      ) : (
+        <>
+          <span>Opens in</span>
+          <b>{parts ? parts.days : "—"}</b> days
+          <b>{parts ? `${pad(parts.hours)}:${pad(parts.minutes)}:${pad(parts.seconds)}` : "—"}</b>
+        </>
+      )}
+    </p>
+  );
+}
+
+export function DaliReveal() {
+  const [applicationsOpen, setApplicationsOpen] = useState(false);
+
   return (
     <LightPage className="s27-reveal-page dali-page">
       <main>
@@ -60,32 +84,18 @@ export function DaliReveal() {
             <Badge top={["Applications", "close"]} bottom={["To be", "announced"]} delay={200} />
           </div>
 
-          <div className="dali-poster__center dali-worn">
-            <p className="dali-poster__statement" aria-label={STATEMENT.join(" ")}>
+          <div className="dali-poster__center">
+            <p className="dali-poster__statement dali-worn" aria-label={STATEMENT.join(" ")}>
               {STATEMENT.map((line, index) => (
                 <span key={line} style={{ "--line": index } as CSSProperties} aria-hidden="true">
                   {line}
                 </span>
               ))}
             </p>
-            <p className="dali-poster__countdown" role="timer" aria-label="Applications open in">
-              {parts?.reached ? (
-                "Applications are open"
-              ) : (
-                <>
-                  <span>Opens in</span>
-                  <b>{parts ? parts.days : "—"}</b> days
-                  <b>
-                    {parts
-                      ? `${pad(parts.hours)}:${pad(parts.minutes)}:${pad(parts.seconds)}`
-                      : "—"}
-                  </b>
-                </>
-              )}
-            </p>
+            <DaliCountdown onReached={setApplicationsOpen} />
           </div>
 
-          <DaliArt className="dali-poster__art" />
+          <DaliArt className="dali-poster__art" hero />
 
           <h1 id="dali-title" className="dali-poster__title dali-worn" aria-label={program.title}>
             {"DALI".split("").map((letter, index) => (
@@ -117,7 +127,7 @@ export function DaliReveal() {
                 ["Residency", program.programDates],
                 ["Applications open", program.openingStamp],
                 ["Applications close", program.closingLabel],
-                ["Status", parts?.reached ? "Open" : "Opening soon"],
+                ["Status", applicationsOpen ? "Open" : "Opening soon"],
               ].map(([label, value]) => (
                 <div key={label}>
                   <dt>{label}</dt>
