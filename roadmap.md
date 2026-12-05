@@ -55,4 +55,4 @@
 
 - [x] Add the supplied November 14 recap and five-founder photo as a separate past event, without restoring retired applications.
 - [x] Verify the full recap and photo on desktop and mobile.
-- [ ] Add the event city after the user confirms it.
+- [x] Add and verify the confirmed event city: Boston.
