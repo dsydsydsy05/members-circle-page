@@ -3,9 +3,6 @@ import { Link } from "@tanstack/react-router";
 import { BrandMark } from "@/components/BrandMark";
 import { useAuth } from "@/lib/use-auth";
 import { useCommunityMembers } from "@/lib/use-community-members";
-import { useMemberCount } from "@/lib/use-member-count";
-import { useFactoryCount } from "@/lib/use-factory-count";
-import { useFamilyBusinessCount } from "@/lib/use-family-business-count";
 import { useEvents } from "@/lib/use-site-content";
 import { LightEventStudies } from "@/components/light/LightEventStudies";
 import { LightArchiveIndex } from "@/components/light/LightMemberArchive";
@@ -16,39 +13,6 @@ import { LightButton, LightPage, LightSectionHeader } from "@/components/light/L
 
 function clamp(value: number, min = 0, max = 1) {
   return Math.min(max, Math.max(min, value));
-}
-
-function LightCount({ value }: { value: number }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const [display, setDisplay] = useState(0);
-
-  useEffect(() => {
-    const element = ref.current;
-    if (!element) return;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        observer.disconnect();
-        if (reduced) {
-          setDisplay(value);
-          return;
-        }
-        const started = performance.now();
-        const tick = (now: number) => {
-          const progress = clamp((now - started) / 650);
-          setDisplay(Math.round(value * (1 - Math.pow(1 - progress, 3))));
-          if (progress < 1) requestAnimationFrame(tick);
-        };
-        requestAnimationFrame(tick);
-      },
-      { threshold: 0.45 },
-    );
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, [value]);
-
-  return <span ref={ref}>{display}</span>;
 }
 
 function LightFlipHero() {
@@ -371,12 +335,8 @@ function FoundingLetter() {
 
 export function LightHome() {
   const { members, loading: membersLoading } = useCommunityMembers();
-  const memberCount = useMemberCount();
-  const familyBusinessCount = useFamilyBusinessCount();
-  const factoryCount = useFactoryCount();
   const { data: events = [], isLoading: eventsLoading } = useEvents();
   const upcoming = events.filter((event) => event.status.toLowerCase() !== "past").slice(0, 3);
-  const cityCount = new Set(members.map((member) => member.city).filter(Boolean)).size;
 
   return (
     <LightPage className="light-home">
@@ -384,24 +344,6 @@ export function LightHome() {
         <LightFlipHero />
 
         <FoundingLetter />
-
-        <section className="light-data-line" aria-label="The Room in numbers">
-          <div className="light-shell light-data-line__grid">
-            {[
-              [memberCount ?? members.length, "Members"],
-              [cityCount, "Cities"],
-              [familyBusinessCount, "Family businesses"],
-              [factoryCount, "Vetted factories"],
-            ].map(([value, label]) => (
-              <div key={label}>
-                <strong>
-                  <LightCount value={Number(value)} />
-                </strong>
-                <span>{label}</span>
-              </div>
-            ))}
-          </div>
-        </section>
 
         <section className="light-home-section light-home-members">
           <div className="light-shell">
