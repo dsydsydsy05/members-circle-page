@@ -45,3 +45,8 @@
 
 - [x] Condense the introduction into key facts and an interactive house-life explorer, preserving program terms and the application.
 - [x] Verify all six experiences, application navigation, and desktop/mobile layout.
+
+# Founders on the Fairway recap
+
+- [x] Upload the supplied group photo and update the existing golf event with the supplied title and recap, preserving its date and poster.
+- [x] Verify the past-event listing and full recap/photo on desktop and mobile.
