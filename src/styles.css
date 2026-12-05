@@ -5,6 +5,7 @@
 @import "./styles/print.css";
 @import "./styles/s27-reveal.css";
 @import "./styles/ces.css";
+@import "./styles/hacker-house-application.css";
 
 @custom-variant dark (&:is(.dark *));
 

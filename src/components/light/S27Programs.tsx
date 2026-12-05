@@ -52,7 +52,7 @@ export function S27Countdown({ programKey }: { programKey: ProgramKey }) {
     <div className="s27-clock-wrap">
       <p className="s27-meta">
         {parts?.reached
-          ? "Opening date reached · Application details coming soon"
+          ? programKey === "hackerHouse" ? "Applications open now" : "Opening date reached · Application details coming soon"
           : "Applications open in"}
       </p>
       <div

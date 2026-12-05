@@ -8,12 +8,12 @@ export const Route = createFileRoute("/hacker-house")({
       {
         name: "description",
         content:
-          "S27 Hacker House applications open December 1, 2026. Follow the countdown with The Room.",
+          "Apply to The Room Hacker House: a one-year live-in residency for 7–9 founders in Newton, MA, starting May 2027.",
       },
       { property: "og:title", content: "S27 Hacker House · The Room" },
       {
         property: "og:description",
-        content: "Applications open December 1, 2026, at midnight China time.",
+        content: "Live and build with 7–9 founders near Boston. A one-year residency starting May 2027, with chef-cooked dinners and a creator studio.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

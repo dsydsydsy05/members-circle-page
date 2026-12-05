@@ -16,6 +16,7 @@ import {
   AdminWaitlistSection,
 } from "@/components/admin/AdminCommunitySections";
 import { AdminNfcSection } from "@/components/admin/AdminNfcSection";
+import { AdminHackerHouseApplications } from "@/components/admin/AdminHackerHouseApplications";
 
 export const Route = createFileRoute("/admin")({
   head: () => ({
@@ -715,6 +716,7 @@ const TABS = [
   ...SECTIONS.map((s) => ({ id: s.table as string, label: s.label })),
   { id: "qa", label: "Q&A" },
   { id: "waitlist", label: "Applications" },
+  { id: "hacker-house", label: "Hacker House" },
   { id: "moderation", label: "Moderation" },
   { id: "nfc", label: "NFC passes" },
   { id: "members", label: "Members" },
@@ -773,6 +775,8 @@ function AdminPage() {
                 <AdminQASection />
               ) : tab === "waitlist" ? (
                 <AdminWaitlistSection />
+              ) : tab === "hacker-house" ? (
+                <AdminHackerHouseApplications />
               ) : tab === "moderation" ? (
                 <>
                   <AdminModerationSection />

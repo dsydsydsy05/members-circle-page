@@ -2,6 +2,10 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { LightPage } from "@/components/light/LightSite";
 import { S27_PROGRAMS } from "@/lib/s27-programs";
 import { pad, useCountdown } from "./use-countdown";
+import { Button } from "@/components/ui/button";
+import { ArrowDownRight } from "lucide-react";
+import { HackerHouseIntroduction } from "./HackerHouseIntroduction";
+import { HackerHouseApplication } from "./HackerHouseApplication";
 
 const program = S27_PROGRAMS.hackerHouse;
 
@@ -131,12 +135,7 @@ export function HackerHouseTerminal() {
     at += text.length + 2;
     return start;
   };
-  const prompt = "the-room:~/s27 $ ./hacker-house --preview";
-  const notes = [
-    `// ${program.description}`,
-    `// ${program.detail}`,
-    "// Application details will be announced here.",
-  ];
+  const prompt = "the-room:~/s27 $ ./hacker-house --apply";
 
   return (
     <LightPage className="s27-reveal-page hh-page">
@@ -147,8 +146,9 @@ export function HackerHouseTerminal() {
               <Typed text={prompt} at={next(prompt)} />
             </p>
             <h1 id="hh-title" className="hh-title">
-              <Typed text={program.title} at={next(program.title)} />
+              <Typed text="The Room Hacker House" at={next("The Room Hacker House")} />
             </h1>
+            <p className="hh-intro-line">{program.detail} {program.description}</p>
             {/* The two facts that matter most, set large: when applications open, and how long until then. */}
             <div className="hh-key" style={{ "--at": next("opens") } as CSSProperties}>
               <p className="hh-key__label">&gt; applications open</p>
@@ -170,22 +170,13 @@ export function HackerHouseTerminal() {
                 );
               })}
             </dl>
-            {notes.map((note, index) => (
-              <p key={note} className="hh-line hh-line--comment">
-                <Typed text={note} at={next(note)} />
-                {index === notes.length - 1 ? (
-                  <span
-                    className="hh-cursor"
-                    style={{ "--at": at } as CSSProperties}
-                    aria-hidden="true"
-                  />
-                ) : null}
-              </p>
-            ))}
+            <Button asChild className="hh-apply-button" size="lg"><a href="#hh-application">Apply to The Room Hacker House <ArrowDownRight aria-hidden="true" /></a></Button>
           </div>
           <PeekingRobot />
           <span className="hh-scanlines" aria-hidden="true" />
         </section>
+        <HackerHouseIntroduction />
+        <HackerHouseApplication />
       </main>
     </LightPage>
   );

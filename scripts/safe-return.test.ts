@@ -11,4 +11,11 @@ describe("authentication destinations after Challenge removal", () => {
   it("rejects external return destinations", () => {
     expect(safeAuthReturnPath("https://example.com/challenge")).toBe("/onboarding");
   });
+  it("returns Hacker House applicants to their application", () => {
+    expect(safeAuthReturnPath("/hacker-house")).toBe("/hacker-house");
+  });
+  it("does not allow lookalike or nested Hacker House destinations", () => {
+    expect(safeAuthReturnPath("//example.com/hacker-house")).toBe("/onboarding");
+    expect(safeAuthReturnPath("/hacker-house/other")).toBe("/onboarding");
+  });
 });

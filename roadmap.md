@@ -20,3 +20,10 @@
 - [x] Add CES Event after Dali S27 with a minimal event table and combined filters.
 - [x] Verify filtering and desktop/mobile navigation.
 - [x] Import all 104 activities and registration links from the supplied Excel workbook.
+
+# Hacker House application
+
+- [ ] Add the supplied introduction and six-section application without changing the established artwork.
+- [ ] Persist validated applications privately and let admins read submissions.
+- [ ] Verify submission, input limits, permissions, and desktop/mobile layout.
+- [ ] Replace the supplied deadline placeholder after the owner provides the date.
