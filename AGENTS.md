@@ -24,3 +24,4 @@
 - Match CES translations by stable source row IDs, keep filters language-independent, and search both supplied languages. Why: switching language preserves the same listings, registration links, and current filters.
 - Keep residency applications separate from membership; share a browser-safe field schema for client/server validation and use authenticated server functions with owner/admin reads and server-only writes. Why: residency submissions stay private and do not grant membership or bypass validation.
 - Reuse residency field validation and accessible input rendering while keeping each program’s questions, storage, and opening gate independent. Why: private travel/health answers and program-specific limits must not mix with another residency.
+- Keep the Hacker House introduction's progressive disclosure in accessible tabs, separate from application state. Why: exploring house life must not alter private application answers or admission rules.

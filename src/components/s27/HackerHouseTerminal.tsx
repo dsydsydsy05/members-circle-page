@@ -148,7 +148,7 @@ export function HackerHouseTerminal() {
             <h1 id="hh-title" className="hh-title">
               <Typed text="The Room Hacker House" at={next("The Room Hacker House")} />
             </h1>
-            <p className="hh-intro-line">{program.detail} {program.description}</p>
+            <p className="hh-intro-line">7–9 founders. One home. One year to build.</p>
             {/* The two facts that matter most, set large: when applications open, and how long until then. */}
             <div className="hh-key" style={{ "--at": next("opens") } as CSSProperties}>
               <p className="hh-key__label">&gt; applications open</p>
@@ -170,7 +170,7 @@ export function HackerHouseTerminal() {
                 );
               })}
             </dl>
-            <Button asChild className="hh-apply-button" size="lg"><a href="#hh-application">Apply to The Room Hacker House <ArrowDownRight aria-hidden="true" /></a></Button>
+            <div className="hh-screen-actions"><Button asChild className="hh-apply-button" size="lg"><a href="#hh-application">Apply to the house <ArrowDownRight aria-hidden="true" /></a></Button><Button asChild variant="ghost" className="hh-explore-button" size="lg"><a href="#hh-explore">Meet the house <ArrowDownRight aria-hidden="true" /></a></Button></div>
           </div>
           <PeekingRobot />
           <span className="hh-scanlines" aria-hidden="true" />

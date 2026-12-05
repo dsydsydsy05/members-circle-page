@@ -1,6 +1,8 @@
-import { ArrowDownRight } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Utensils, Mic, Camera, Clapperboard, Mountain, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { S27_PROGRAMS } from "@/lib/s27-programs";
+import houseArtwork from "@/assets/s27-hacker-house.jpg";
 
 const included = [
   ["Chef-cooked dinners, 5 nights a week", "A private chef cooks dinner for the house Monday through Friday. You don't have to plan, shop, or cook."],
@@ -20,43 +22,53 @@ const faqs = [
   ["Do I have to be on camera?", "No. Tell us how comfortable you are in the application."],
 ];
 
+const experiences = [
+  { id: "dinner", label: "Dinner's ready", icon: Utensils, stamp: "MON—FRI", headline: "Less meal prep. More momentum.", item: included[0] },
+  { id: "table", label: "At the table", icon: Users, stamp: "EVERY WEEK", headline: "Your next connection lives at the dinner table.", item: included[1] },
+  { id: "speakers", label: "New perspectives", icon: Mic, stamp: "EVERY MONTH", headline: "Big ideas. A small room.", item: included[2] },
+  { id: "studio", label: "Make some noise", icon: Camera, stamp: "$20,000+ IN GEAR", headline: "From first demo to launch day.", item: included[3] },
+  { id: "story", label: "Behind the scenes", icon: Clapperboard, stamp: "HOUSE LIFE", headline: "The building is part of the story.", item: included[4] },
+  { id: "weekend", label: "Go off-script", icon: Mountain, stamp: "THE WEEKEND CLUB", headline: "Close the laptop. Open your world.", item: included[5] },
+];
+
 export function HackerHouseIntroduction() {
   return (
     <div className="hh-content">
-      <section className="hh-band" aria-labelledby="hh-what">
-        <div className="hh-section-heading"><span>01 / THE HOUSE</span><h2 id="hh-what">What is this?</h2></div>
-        <div className="hh-prose">
-          <p>The Room is a founders community in Boston. In May 2027 we're opening our first Hacker House: one home, one year, and a small group of founders who are all-in on what they're building.</p>
-          <p>We set it up so you only have to think about your company. Dinner is cooked for you. The studio is already equipped. Every week you'll meet founders, operators, and investors at our own dinner table. The people living with you will push you, help you, and keep you honest.</p>
-          <p>There's no industry filter and no age limit. You don't need to be from a particular school. You do need to be seriously building a startup.</p>
-          <h3>At a glance</h3>
-          <dl className="hh-facts">
-            {[
-              ["Where", "Newton, MA, minutes from Boston"], ["When", "12 months, starting May 2027"],
-              ["Who", "7–9 founders, hand-picked"], ["Cost", "About $2,000/month, dinners included"],
-              ["Open to", "Any industry, any age, any school (or none)"],
-            ].map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
-          </dl>
-        </div>
+      <section className="hh-overview" id="hh-explore" aria-labelledby="hh-what">
+        <div className="hh-section-heading"><span>01 / A DIFFERENT KIND OF HOME</span><h2 id="hh-what">Live together.<br />Build your own thing.</h2></div>
+        <p>One home near Boston. Founders who are all-in. Everything else, taken care of.</p>
+        <dl className="hh-big-facts">
+          <div><dt>HAND-PICKED FOUNDERS</dt><dd>7–9</dd></div>
+          <div><dt>MONTHS · FROM MAY 2027</dt><dd>12</dd></div>
+          <div><dt>NEWTON, MA</dt><dd>Boston<span>minutes away</span></dd></div>
+          <div><dt>APPROX. / MONTH</dt><dd>$2,000<span>room + dinners + studio + programming</span></dd></div>
+        </dl>
       </section>
-      <section className="hh-band" aria-labelledby="hh-included">
-        <div className="hh-section-heading"><span>02 / BUILT IN</span><h2 id="hh-included">What's included</h2></div>
-        <div className="hh-included-list">{included.map(([title, detail], index) => <article key={title}><span className="hh-item-index">{String(index + 1).padStart(2, "0")}</span><div><h3>{title}</h3><p>{detail}</p></div></article>)}</div>
+      <section className="hh-house-explorer" aria-labelledby="hh-included">
+        <div className="hh-explorer-heading"><div className="hh-section-heading"><span>02 / LIFE IN THE HOUSE</span><h2 id="hh-included">Not just a place to sleep.</h2></div><span className="hh-explorer-tag">BUILD / EAT / CONNECT / REPEAT</span></div>
+        <Tabs defaultValue="dinner" className="hh-experience-tabs">
+          <TabsList className="hh-experience-menu" aria-label="Life in the Hacker House">
+            {experiences.map(({ id, label, icon: Icon }, index) => <TabsTrigger key={id} value={id} className="hh-experience-trigger"><span className="hh-item-index">0{index + 1}</span><Icon aria-hidden="true" /><span>{label}</span><ArrowUpRight className="hh-experience-arrow" aria-hidden="true" /></TabsTrigger>)}
+          </TabsList>
+          <div className="hh-experience-stage">
+            <img src={houseArtwork} alt="Abstract wireframe and halftone collage for The Room Hacker House" className="hh-experience-art" loading="lazy" />
+            {experiences.map(({ id, stamp, headline, item }) => <TabsContent key={id} value={id} className="hh-experience-panel"><span className="hh-experience-stamp">{stamp}</span><h3>{headline}</h3><p>{item?.[1]}</p>{id === "story" && <span className="hh-experience-note">Camera participation is optional.</span>}</TabsContent>)}
+          </div>
+        </Tabs>
       </section>
       <section className="hh-band" aria-labelledby="hh-who">
-        <div className="hh-section-heading"><span>03 / THE PEOPLE</span><h2 id="hh-who">Who we're looking for</h2></div>
+        <div className="hh-section-heading"><span>03 / YOUR PEOPLE</span><h2 id="hh-who">Different backgrounds.<br />Same drive.</h2></div>
         <div className="hh-prose">
           <ul className="hh-founder-list">
-            <li>You're building a startup now, not just thinking about one.</li><li>You ship fast, and you have something to show for it.</li>
-            <li>You give as much as you take.</li><li>You want to be around people who raise your bar.</li>
+            <li>You're actively building, not just thinking about it.</li><li>You ship. You share. You raise the bar.</li>
           </ul>
-          <p>Every industry is welcome. Students, dropouts, career-switchers, and repeat founders all belong here. Age doesn't matter. Commitment does.</p>
+          <p>Any industry. Any school (or none). Any age.<br />Commitment matters more than credentials.</p>
         </div>
       </section>
       <section className="hh-band" aria-labelledby="hh-process">
         <div className="hh-section-heading"><span>04 / THE PROCESS</span><h2 id="hh-process">How it works</h2></div>
         <div className="hh-prose">
-          <ol className="hh-process-list"><li>Apply (about 20–30 minutes)</li><li>Intro call with The Room team</li><li>Meet the house: a final conversation, and a visit or dinner if possible</li><li>Offer: you're in for May 2027</li></ol>
+          <ol className="hh-admission-steps"><li><span>01</span><strong>Apply</strong><p>20–30 minutes. Your story, your startup.</p></li><li><span>02</span><strong>Say hello</strong><p>An intro call with The Room team.</p></li><li><span>03</span><strong>Meet the house</strong><p>A final conversation; a visit or dinner if possible.</p></li><li><span>04</span><strong>Move in</strong><p>An offer for May 2027.</p></li></ol>
           <p>Application deadline: {S27_PROGRAMS.hackerHouse.closingLabel}. We review on a rolling basis, so apply early.</p>
         </div>
       </section>

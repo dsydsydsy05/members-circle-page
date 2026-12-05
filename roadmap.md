@@ -40,3 +40,8 @@
 - [x] Prepare all 45 application questions, private submission storage and admin readback, retaining February 1 opening.
 - [x] Verify validation, opening gate, privacy rules, and desktop/mobile layout.
 - [ ] Verify live successful submission and saved UI readback once the February 1 opening gate allows submissions; blocked by the future opening date.
+
+# Hacker House introduction interaction
+
+- [x] Condense the introduction into key facts and an interactive house-life explorer, preserving program terms and the application.
+- [x] Verify all six experiences, application navigation, and desktop/mobile layout.
