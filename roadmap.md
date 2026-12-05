@@ -50,3 +50,9 @@
 
 - [x] Upload the supplied group photo and update the existing golf event with the supplied title and recap, preserving its date and poster.
 - [x] Verify the past-event listing and full recap/photo on desktop and mobile.
+
+# Entrepreneurial Challenge event recap
+
+- [x] Add the supplied November 14 recap and five-founder photo as a separate past event, without restoring retired applications.
+- [x] Verify the full recap and photo on desktop and mobile.
+- [ ] Add the event city after the user confirms it.
