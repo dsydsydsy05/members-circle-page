@@ -1,0 +1,834 @@
+{
+  "ces-1": {
+    "ratingReason": "Official CES media preview; lots of product debuts, but media only",
+    "time": "4:00–7:00 PM",
+    "title": "CES Unveiled Las Vegas",
+    "venue": "Mandalay Bay Convention Center",
+    "category": "Media preview",
+    "description": "Official CES media preview event"
+  },
+  "ces-2": {
+    "ratingReason": "Crypto community's Monday meetup; free and open",
+    "time": "6:30–8:00 PM",
+    "title": "CryptoMondays Vegas: CES Week Kickoff",
+    "venue": "Hop Nuts Brewing",
+    "category": "Meetup / kickoff drinks",
+    "description": "Crypto community meetup kicking off CES week"
+  },
+  "ces-3": {
+    "ratingReason": "Pitch event; moderately known host, free",
+    "time": "8:00 AM–8:00 PM",
+    "title": "Silicon Valley Funding Summit 2027 / Pitchtree Demo Day",
+    "venue": "Tuscany Suites & Casino, 255 E Flamingo Rd",
+    "category": "Investment summit / Demo Day",
+    "description": "Fundraising summit for tech and AI startups"
+  },
+  "ces-4": {
+    "ratingReason": "Mastercard suite and invite-only breakfast; payments and commerce media focus",
+    "time": "Jan 5–8, daily 8 AM–2 PM",
+    "title": "Mastercard Commerce Media at CES",
+    "venue": "ARIA (Sky Suite; Mastercard Lounge)",
+    "category": "Suite meetings / events",
+    "description": "Also an invite-only breakfast Jan 6 8–10 AM (3CV Sky Club, ARIA) and a forum Jan 7 11 AM (FQ Lounge, Wynn)"
+  },
+  "ces-5": {
+    "ratingReason": "Paid conference track; entertainment and media focus",
+    "time": "9:00 AM–4:40 PM",
+    "title": "Digital Hollywood at CES 2027",
+    "venue": "ARIA, Level 1, Joshua 8 & 9",
+    "category": "Conference",
+    "description": "Entertainment and media tech conference"
+  },
+  "ces-6": {
+    "ratingReason": "ADWEEK's multi-day venue; concentrated ad and marketing crowd",
+    "time": "Jan 5–8, daily 9 AM–5 PM",
+    "title": "ADWEEK House at CES",
+    "venue": "ARIA East Convention Center, Orovada Ballrooms 1–3",
+    "category": "Multi-day program",
+    "description": "Multi-day venue for the advertising and marketing industry"
+  },
+  "ces-7": {
+    "ratingReason": "Paid mastermind-style session ($99–$250); value doubtful",
+    "time": "1/5–1/10",
+    "title": "Freedom Bell: AI for Life Conference",
+    "venue": "Elara by Hilton",
+    "category": "Conference + dinner",
+    "description": "Multi-day AI conference with evening dinners and networking"
+  },
+  "ces-8": {
+    "ratingReason": "Brand marketing summit; some sessions invite-only",
+    "time": "Jan 5 from 12 PM; Jan 6–8 from 9 AM",
+    "title": "Brand Innovators at CES",
+    "venue": "Ironwood Terrace, ARIA",
+    "category": "Summit",
+    "description": "Brand marketing summit with 3 invite-only evening events (see following rows)"
+  },
+  "ces-9": {
+    "ratingReason": "Paid training course; little to do with CES",
+    "time": "1:00–4:00 PM",
+    "title": "Film Finance Intensive MasterClass: CES 2027 Las Vegas Edition",
+    "venue": "Suite 108, 3160 S Valley View Blvd",
+    "category": "Training course",
+    "description": ""
+  },
+  "ces-10": {
+    "ratingReason": "Auto parts association pre-show briefing; very niche",
+    "time": "4:00–6:00 PM",
+    "title": "MEMA OE 2027 CES Briefing",
+    "venue": "The Cosmopolitan",
+    "category": "Pre-show briefing",
+    "description": "Pre-show briefing for auto parts suppliers"
+  },
+  "ces-11": {
+    "ratingReason": "CTA Foundation reception on accessibility and age-tech; very niche",
+    "time": "5:00–7:00 PM",
+    "title": "Accessibility & AgeTech Reception",
+    "venue": "Venetian Expo, Level 1, Casanova 504",
+    "category": "Official reception",
+    "description": "Reception on accessibility and age-tech"
+  },
+  "ces-12": {
+    "ratingReason": "One-hour social walk, open to all",
+    "time": "5:00–6:00 PM",
+    "title": "staaake: 2nd Annual CES Opening AI/Tech Power Walk",
+    "venue": "Urth Caffe, Wynn Las Vegas",
+    "category": "Social walk",
+    "description": "AI/tech social walk to open CES"
+  },
+  "ces-13": {
+    "ratingReason": "Partner reception by distributor TD SYNNEX; invite-only, channel focus",
+    "time": "5:00–7:00 PM",
+    "title": "TD SYNNEX CES 2027 Happy Hour",
+    "venue": "WAKUDA, The Venetian",
+    "category": "Happy Hour",
+    "description": "Sushi, craft cocktails and networking"
+  },
+  "ces-14": {
+    "ratingReason": "NielsenIQ client reception; invite-only, retail and CPG focus",
+    "time": "5:30–7:30 PM",
+    "title": "NIQ CES 2027 Kickoff Party",
+    "venue": "ALIBI Ultra Lounge, ARIA",
+    "category": "Opening party",
+    "description": "NIQ private cocktail reception"
+  },
+  "ces-15": {
+    "ratingReason": "Host unknown, very little information",
+    "time": "6:00–8:00 PM",
+    "title": "CES Tech Pre-Mixer",
+    "venue": "Shared after RSVP",
+    "category": "Mixer",
+    "description": ""
+  },
+  "ces-16": {
+    "ratingReason": "Stripe local community drinks; open RSVP, mostly local founders",
+    "time": "6:00–8:00 PM",
+    "title": "Happy Hour Mixer & Networking (CES 2027)",
+    "venue": "Able Baker Brewing, 1510 S Main St Ste 120",
+    "category": "Happy Hour",
+    "description": "Appetizers and beer, for CES visitors and local founders"
+  },
+  "ces-17": {
+    "ratingReason": "Fortune Brainstorm Tech's signature dinner; application required, guests mostly big-company CEOs and executives. The top executive gathering of CES week",
+    "time": "6:00–9:00 PM",
+    "title": "Fortune Brainstorm Dinner @ CES 2027",
+    "venue": "Not public",
+    "category": "Dinner",
+    "description": ""
+  },
+  "ces-18": {
+    "ratingReason": "Brand-marketing opening night; invite-only",
+    "time": "6:30–8:30 PM",
+    "title": "Brand Innovators Opening Night",
+    "venue": "The Chandelier Bar, The Cosmopolitan",
+    "category": "Evening reception",
+    "description": ""
+  },
+  "ces-19": {
+    "ratingReason": "Evening mixer hosted by HabileLabs (an outsourcing firm); likely sales-driven",
+    "time": "6:30–10:30 PM",
+    "title": "Beyond the Show: A CES 2027 Networking Evening",
+    "venue": "Shared after registration",
+    "category": "Networking night",
+    "description": "Drinks for founders, corporate executives and investors"
+  },
+  "ces-20": {
+    "ratingReason": "Small-circle meetup for PC system integrators",
+    "time": "7:00–10:00 PM",
+    "title": "CES 2027 System Integrator Meet Up: West Meets East",
+    "venue": "Rockhouse, Venetian Grand Canal Shoppes, 3377 S Las Vegas Blvd",
+    "category": "Meetup / drinks",
+    "description": "System integrators meetup"
+  },
+  "ces-21": {
+    "ratingReason": "Gentlemen's club promotion; not real networking",
+    "time": "9:00–11:59 PM",
+    "title": "CES After Event @ Spearmint Rhino (Jan 5)",
+    "venue": "Spearmint Rhino Gentlemen's Club",
+    "category": "After event (gentlemen's club)",
+    "description": "Same event also runs on Jan 6 and Jan 8"
+  },
+  "ces-22": {
+    "ratingReason": "Media-only product showcase",
+    "time": "Time TBA",
+    "title": "Pepcom Digital Experience 2027",
+    "venue": "TBA",
+    "category": "Media showcase",
+    "description": ""
+  },
+  "ces-23": {
+    "ratingReason": "Booth meetings with an outsourcing firm",
+    "time": "9:00 AM–6:00 PM",
+    "title": "Meet Webkorps at CES 2027",
+    "venue": "Las Vegas Convention Center",
+    "category": "Booth meetings",
+    "description": ""
+  },
+  "ces-24": {
+    "ratingReason": "Single-company product demo",
+    "time": "1/6–1/8 10 AM–6 PM",
+    "title": "ToolDance X1 CES Demo",
+    "venue": "Lake Mead Room, 17F, Las Vegas Marriott",
+    "category": "Product demo",
+    "description": ""
+  },
+  "ces-25": {
+    "ratingReason": "The Trade Desk open house; many ad-tech decision-makers",
+    "time": "1/6–1/8 10 AM–4 PM",
+    "title": "The Trade Desk OpenHouse",
+    "venue": "Moneyline Pizza & Bar, ARIA",
+    "category": "Open House",
+    "description": ""
+  },
+  "ces-26": {
+    "ratingReason": "Single-brand product showcase",
+    "time": "12:00–4:00 PM",
+    "title": "PISEN CES 2027 Networking & Product Showcase",
+    "venue": "LVCC",
+    "category": "Mixer + product showcase",
+    "description": ""
+  },
+  "ces-27": {
+    "ratingReason": "Half-day Chinese AI go-global forum from the same community; 132 RSVPs, practical topics (US, Japan, Southeast Asia)",
+    "time": "1:30–6:00 PM",
+    "title": "CES 2027 AI MeetUp: Global Expansion",
+    "venue": "2210 Red Rock St",
+    "category": "Chinese AI go-global forum (half day)",
+    "description": "Chinese AI companies going global: how to enter and grow in the US, Japan and Southeast Asia (Chinese/English)"
+  },
+  "ces-28": {
+    "ratingReason": "Health hardware executive happy hour by SEACOMP; approval required, very niche",
+    "time": "4:00–6:00 PM",
+    "title": "Where Health Meets Hardware: A Networking Happy Hour",
+    "venue": "The Venetian Las Vegas",
+    "category": "Happy hour (executives)",
+    "description": "Executives, founders and product leads in health wearables, remote monitoring and connected fitness"
+  },
+  "ces-29": {
+    "ratingReason": "Silicon Dragon investor network; mobility, robotics and AI themes, paid, mid-sized",
+    "time": "5:00–7:15 PM",
+    "title": "Silicon Dragon CES 2027",
+    "venue": "Turnberry Towers East, Community Room",
+    "category": "Investment forum",
+    "description": "Mobility, robotics and AI investment themes"
+  },
+  "ces-30": {
+    "ratingReason": "Paid forum plus dinner; moderately known host",
+    "time": "5:30–10:30 PM",
+    "title": "Growlink 2027 CES Forum & Global Tech Entrepreneurs Dinner",
+    "venue": "Shared after RSVP",
+    "category": "Forum + dinner",
+    "description": ""
+  },
+  "ces-31": {
+    "ratingReason": "Xumo (Comcast/Charter JV) partner dinner; invite-only, streaming and TV focus",
+    "time": "6:00–9:00 PM",
+    "title": "Xumo CES Opening Night Reception",
+    "venue": "Carbone Las Vegas",
+    "category": "Opening reception / dinner",
+    "description": "Carbone signature dishes, bites and classic cocktails"
+  },
+  "ces-32": {
+    "ratingReason": "Generic business mixer on Eventbrite; not built for CES",
+    "time": "From 6:00 PM",
+    "title": "Tech and Business Networking | Elevating Your Potential – Vegas",
+    "venue": "Jammyland Cocktail Bar & Reggae Kitchen",
+    "category": "Networking (same week, not CES-specific)",
+    "description": "Parallel tracks at the same time and place for hospitality, nonprofit, politics and more"
+  },
+  "ces-33": {
+    "ratingReason": "CPG industry dinner; very niche",
+    "time": "6:00–8:00 PM",
+    "title": "DGMN x The CPG Guys CES Dinner",
+    "venue": "CATCH, ARIA",
+    "category": "Dinner",
+    "description": ""
+  },
+  "ces-34": {
+    "ratingReason": "Media-only product showcase",
+    "time": "6:00–9:00 PM",
+    "title": "ShowStoppers @ CES 2027",
+    "venue": "Bellagio, Grand Ballroom",
+    "category": "Media showcase party",
+    "description": ""
+  },
+  "ces-35": {
+    "ratingReason": "Dinner with separate applications for investors and startups; moderately known host",
+    "time": "6:00–10:00 PM",
+    "title": "Synexis Premium Investor Dinner",
+    "venue": "Shared after registration",
+    "category": "Investor dinner",
+    "description": "Vertical AI, consumer, e-commerce, creator economy and entertainment"
+  },
+  "ces-36": {
+    "ratingReason": "Rethink Retail's small retail media dinner (PISCES, Wynn); approval required",
+    "time": "6:30–9:00 PM",
+    "title": "Media in Retail Dinner at CES",
+    "venue": "PISCES private dining room, Wynn Las Vegas",
+    "category": "Dinner",
+    "description": "Retail media dinner"
+  },
+  "ces-37": {
+    "ratingReason": "Brand-marketing VIP party; marketing-industry focus",
+    "time": "6:30–10:30 PM",
+    "title": "Brand Innovators Grand Prix VIP Party",
+    "venue": "Cooldown Room, Las Vegas Grand Prix Plaza",
+    "category": "VIP party",
+    "description": ""
+  },
+  "ces-38": {
+    "ratingReason": "Hardware crowd's opening party; great vibe and big turnout (Punk Rock Museum buyout), mostly for fun",
+    "time": "6:30–11:30 PM",
+    "title": "An Informal Party to Rock CES 🤘",
+    "venue": "The Punk Rock Museum, Downtown Las Vegas",
+    "category": "Party",
+    "description": "Full buyout of the Punk Rock Museum: bar, live band, on-site tattoos, for the hardware crowd"
+  },
+  "ces-39": {
+    "ratingReason": "Hosted by GeekPark / Founder Park (early investor in Unitree and XPeng); see 50+ products in one go, approval required",
+    "time": "6:40–10:00 PM",
+    "title": "CES After Hours: 50+ Product Fast Pitches in 100 Minutes",
+    "venue": "Rooftop/view venue, Gateway District; details after registration",
+    "category": "Pitch event + after party",
+    "description": "Hosted by GeekPark (early investor in Unitree and XPeng): 50+ product pitches in 100 minutes, then networking"
+  },
+  "ces-40": {
+    "ratingReason": "Generic young-professionals mixer on Eventbrite; not built for CES",
+    "time": "From 7:00 PM",
+    "title": "Las Vegas Hottest Networking Event For Young Professionals",
+    "venue": "Doberman Drawing Room",
+    "category": "Networking (same week, not CES-specific)",
+    "description": ""
+  },
+  "ces-41": {
+    "ratingReason": "Official CTA international reception; large and broad, good for meeting country delegations",
+    "time": "7:00–8:30 PM",
+    "title": "CES International Reception",
+    "venue": "Venetian Expo",
+    "category": "Official reception",
+    "description": ""
+  },
+  "ces-42": {
+    "ratingReason": "Individually hosted investor dinner; size and guests unknown",
+    "time": "7:00–10:00 PM",
+    "title": "Dinner and Dealflow: Hosted by Mike Johns",
+    "venue": "The Cosmopolitan",
+    "category": "Dinner",
+    "description": ""
+  },
+  "ces-43": {
+    "ratingReason": "ASAN's community night for South Asian tech professionals; approval required",
+    "time": "7:00–9:00 PM",
+    "title": "South Asian Collective | CES 2027",
+    "venue": "Shared after registration",
+    "category": "Community night",
+    "description": "Gathering of South Asian tech executives, founders and investors"
+  },
+  "ces-44": {
+    "ratingReason": "Warm-up gathering by a Founders + Friends partner",
+    "time": "8:00–10:00 PM",
+    "title": "2027 Partner Meetup (Founders + Friends)",
+    "venue": "Vesper Bar, The Cosmopolitan",
+    "category": "Partner Meetup",
+    "description": "Partner warm-up gathering for Founders + Friends"
+  },
+  "ces-45": {
+    "ratingReason": "Host unknown, very little information",
+    "time": "8:00–11:00 PM",
+    "title": "Convene & Converse @ CES 2027",
+    "venue": "The Corner Store",
+    "category": "Mixer",
+    "description": ""
+  },
+  "ces-46": {
+    "ratingReason": "Co-hosted by the EDGE AI Foundation; edge AI chip and startup crowd, 55 RSVPs, invite-only",
+    "time": "8:00 PM–12:00 AM",
+    "title": "TKO/ipX + EDGE AI Foundation After Party",
+    "venue": "BrewDog Las Vegas, 3767 Las Vegas Blvd S",
+    "category": "After party (private)",
+    "description": "Edge AI, from chipmakers to startups"
+  },
+  "ces-47": {
+    "ratingReason": "Gentlemen's club promotion; not real networking",
+    "time": "9:00–11:59 PM",
+    "title": "CES After Event @ Spearmint Rhino (Jan 6)",
+    "venue": "Spearmint Rhino Gentlemen's Club",
+    "category": "After event (gentlemen's club)",
+    "description": ""
+  },
+  "ces-48": {
+    "ratingReason": "Marketecture ad-tech VIP dinner; ad-industry focus",
+    "time": "Date unconfirmed (Jan 6 or Jan 8)",
+    "title": "Sin City VIP Dinner",
+    "venue": "Not announced",
+    "category": "VIP dinner",
+    "description": "Hosted by ad-tech media outlet Marketecture"
+  },
+  "ces-49": {
+    "ratingReason": "Mediaocean's by-appointment speakeasy for clients",
+    "time": "Jan 6–8, by appointment",
+    "title": "Mediaocean NIVO Ski Lodge",
+    "venue": "Private speakeasy inside The Cosmopolitan",
+    "category": "Themed experience (speakeasy)",
+    "description": ""
+  },
+  "ces-50": {
+    "ratingReason": "Digiday event series; details not yet announced",
+    "time": "Jan 6–9, times TBA",
+    "title": "Digiday on Location: CES 2027",
+    "venue": "Not announced",
+    "category": "Event series",
+    "description": ""
+  },
+  "ces-51": {
+    "ratingReason": "Connected-vehicle alliance reception; very niche",
+    "time": "Evening, time TBA",
+    "title": "COVESA Networking Reception and Demo Showcase",
+    "venue": "Bellagio",
+    "category": "Reception + demos",
+    "description": "Connected-vehicle alliance"
+  },
+  "ces-52": {
+    "ratingReason": "Faith-based morning fellowship",
+    "time": "7:00–8:30 AM",
+    "title": "CE Christians at CES 2027",
+    "venue": "LVCC, Meeting Room N120",
+    "category": "Morning gathering",
+    "description": ""
+  },
+  "ces-53": {
+    "ratingReason": "Official CTA investor event; invite-only, top-tier VCs and selected startups",
+    "time": "7:00–9:00 AM",
+    "title": "CES 2027 Investor and Startup Breakfast",
+    "venue": "Not announced",
+    "category": "Breakfast",
+    "description": ""
+  },
+  "ces-54": {
+    "ratingReason": "Small invite-only breakfast for hardware leaders (17 people); deep conversations but few people",
+    "time": "7:30–9:00 AM",
+    "title": "Hardware Leaders' Breakfast @ CES 2027",
+    "venue": "Vickie's Diner (classic American diner), Historic Commercial Center District; details after registration",
+    "category": "Small breakfast (invite-only)",
+    "description": "Small invite-only breakfast for hardware leaders; no stage, slides or pitching"
+  },
+  "ces-55": {
+    "ratingReason": "Mobility executive breakfast by CES and FM Capital; invite-only, many decision-makers",
+    "time": "7:45–9:30 AM",
+    "title": "CES Transportation & Advanced Mobility Executive Breakfast",
+    "venue": "Not announced",
+    "category": "Executive breakfast",
+    "description": ""
+  },
+  "ces-56": {
+    "ratingReason": "Women in climate and STEM breakfast; paid",
+    "time": "8:00–10:00 AM",
+    "title": "Women of Climate: STEM Breakfast Meetup",
+    "venue": "Wynn Las Vegas",
+    "category": "Breakfast",
+    "description": ""
+  },
+  "ces-57": {
+    "ratingReason": "Streaming industry association breakfast; paid",
+    "time": "From 8:00 AM",
+    "title": "OTT.X Breakfast at CES",
+    "venue": "SAHARA Las Vegas",
+    "category": "Breakfast",
+    "description": ""
+  },
+  "ces-58": {
+    "ratingReason": "Full-day enterprise AI executive event by Modev, presented by KPMG; invite-only, good for finding enterprise customers",
+    "time": "9:00 AM–5:00 PM",
+    "title": "AI House @ CES 2027",
+    "venue": "Las Vegas Convention Center",
+    "category": "Executive AI full-day event",
+    "description": ""
+  },
+  "ces-59": {
+    "ratingReason": "Job fair",
+    "time": "11:00 AM–2:00 PM",
+    "title": "Women of Climate: STEM Career Fair",
+    "venue": "LVCC, West Hall",
+    "category": "Job fair",
+    "description": ""
+  },
+  "ces-60": {
+    "ratingReason": "Biggest community event of the week (1,400+ RSVPs), very dense with hardware founders and supply chain; crowded and expo-like, you need to seek people out",
+    "time": "1:00–10:00 PM",
+    "title": "Global Hardware Festival in Las Vegas 2027",
+    "venue": "Shared after registration",
+    "category": "Hardware fest (demos + party)",
+    "description": "Hardware demos, workshops and a party; one of the biggest side events of the week"
+  },
+  "ces-61": {
+    "ratingReason": "AI mobility lounge by a Japanese business alliance; nearly full",
+    "time": "3:00–5:30 PM",
+    "title": "M-Lab Unplugged 2027: The AI Mobility Lounge",
+    "venue": "The Las Vegas Country Club",
+    "category": "Lounge",
+    "description": "AI mobility theme"
+  },
+  "ces-62": {
+    "ratingReason": "Official CTA investor reception; invite-only, high density of investors",
+    "time": "4:00–5:30 PM",
+    "title": "CES 2027 Investor Networking Reception",
+    "venue": "Not announced",
+    "category": "Investor reception",
+    "description": ""
+  },
+  "ces-63": {
+    "ratingReason": "Women-in-tech community drinks; open RSVP, $25",
+    "time": "4:00–6:00 PM",
+    "title": "CES WITI, METAL and Brain Juice Happy Hour",
+    "venue": "International Bar, Westgate Las Vegas",
+    "category": "Happy Hour",
+    "description": "Hosted by WITI (Women in Technology International)"
+  },
+  "ces-64": {
+    "ratingReason": "Open investor mixer; host unknown",
+    "time": "4:00–7:00 PM",
+    "title": "Investors and Innovators at CES in Las Vegas",
+    "venue": "Shared after RSVP",
+    "category": "Investor mixer",
+    "description": ""
+  },
+  "ces-65": {
+    "ratingReason": "Reception by CTA and LGBT Tech; invite-only",
+    "time": "4:00–6:00 PM",
+    "title": "LGBTQ+ & Allies Reception",
+    "venue": "Not announced",
+    "category": "Reception",
+    "description": ""
+  },
+  "ces-66": {
+    "ratingReason": "Hosted by the 37,000+ member Feifan Chanyan community; 260 RSVPs, focused theme (personal agents, software and hardware), high density of Chinese AI founders and investors",
+    "time": "4:30–10:00 PM",
+    "title": "CES 2027 AI MeetUp: Personal Agent",
+    "venue": "2210 Red Rock St",
+    "category": "AI evening salon + dinner mixer",
+    "description": "Personal-agent theme: a software salon and a hardware salon, plus open mic and networking dinner (mostly Chinese-speaking crowd)"
+  },
+  "ces-67": {
+    "ratingReason": "For first-time CES attendees; limited networking value",
+    "time": "4:30–6:00 PM",
+    "title": "CES 2027 First-Timer Meetup",
+    "venue": "LVCC, Central Plaza, The Garden",
+    "category": "Meetup",
+    "description": "Meetup for first-time CES attendees"
+  },
+  "ces-68": {
+    "ratingReason": "Korean entertainment tech summit; only 2 RSVPs so far, at UNLV, far from the main venues",
+    "time": "4:30–8:00 PM",
+    "title": "Waving Entertainment Tech Summit at UNLV | CES 2027",
+    "venue": "UNLV Lied Library (Dreamscape Learn / Goldfield Room)",
+    "category": "Summit + buffet dinner",
+    "description": "Korean entertainment tech and AI: immersive experience, dinner and keynote"
+  },
+  "ces-69": {
+    "ratingReason": "CTA smart home mixer; very niche",
+    "time": "5:00–7:00 PM",
+    "title": "CES 2027 Smart Home Mixer",
+    "venue": "Venetian Expo",
+    "category": "Mixer",
+    "description": ""
+  },
+  "ces-70": {
+    "ratingReason": "CTA wireless industry mixer; very niche",
+    "time": "5:00–7:00 PM",
+    "title": "CES 2027 Wireless Industry Mixer",
+    "venue": "Venetian Expo, Level 1, Marco Polo 705",
+    "category": "Mixer",
+    "description": ""
+  },
+  "ces-71": {
+    "ratingReason": "WeWork startup night; free and open",
+    "time": "5:00–8:00 PM",
+    "title": "LevelUp: A Night to Elevate Startups",
+    "venue": "WeWork Las Vegas",
+    "category": "Startup night",
+    "description": ""
+  },
+  "ces-72": {
+    "ratingReason": "Pegasus Tech Ventures global startup competition stop; good for deal flow, paid",
+    "time": "5:00–8:30 PM",
+    "title": "Startup World Cup Las Vegas Regional 2027",
+    "venue": "Planet Hollywood",
+    "category": "Startup competition",
+    "description": ""
+  },
+  "ces-73": {
+    "ratingReason": "Ad-tech drinks reception",
+    "time": "5:00–7:00 PM",
+    "title": "AdTechGod Happy Hour: Retro Revival",
+    "venue": "Clique Bar & Lounge, The Cosmopolitan",
+    "category": "Happy Hour",
+    "description": "Ad-tech drinks reception"
+  },
+  "ces-74": {
+    "ratingReason": "Forum open only to media and VCs; nearly full",
+    "time": "5:30–9:00 PM",
+    "title": "Global Innovation Forum 2027 at CES",
+    "venue": "Caesars Palace, Emperors Ballroom",
+    "category": "Forum",
+    "description": ""
+  },
+  "ces-75": {
+    "ratingReason": "Deloitte VIP client event at the F1 Grand Prix Plaza; invite-only, many corporate executives",
+    "time": "6:00–10:00 PM",
+    "title": "Deloitte Grand Prix Invitational & Decision Arena",
+    "venue": "Grand Prix Plaza",
+    "category": "VIP experience",
+    "description": ""
+  },
+  "ces-76": {
+    "ratingReason": "One-hour informal meetup; unclear who will show up",
+    "time": "6:30–7:30 PM",
+    "title": "CES Meetup at Breeze Bar (Treasure Island)",
+    "venue": "Treasure Island, Level 1, Breeze Bar",
+    "category": "Meetup",
+    "description": ""
+  },
+  "ces-77": {
+    "ratingReason": "One-hour informal meetup; unclear who will show up",
+    "time": "6:30–7:30 PM",
+    "title": "CES Meetup at Close Company (Venetian)",
+    "venue": "Venetian, Via Via Food Hall, Close Company",
+    "category": "Meetup",
+    "description": ""
+  },
+  "ces-78": {
+    "ratingReason": "One-hour informal meetup; unclear who will show up",
+    "time": "6:30–7:30 PM",
+    "title": "CES Meetup at Harvest (Bellagio)",
+    "venue": "Bellagio, Harvest",
+    "category": "Meetup",
+    "description": ""
+  },
+  "ces-79": {
+    "ratingReason": "OrionStar wheelchair launch dinner; only 8 RSVPs so far, product-focused",
+    "time": "6:30–9:00 PM",
+    "title": "OrionStar Freedom Night @CES",
+    "venue": "Top of the World (The STRAT, 104th floor), 2000 Las Vegas Blvd S",
+    "category": "Dinner + product launch",
+    "description": "Launch of a premium electric wheelchair, with dinner"
+  },
+  "ces-80": {
+    "ratingReason": "Brand Innovators VVIP dinner (Carbone, Bellagio); brand CMO level, invite-only",
+    "time": "6:30–8:30 PM",
+    "title": "Brand Innovators VVIP Dinner",
+    "venue": "Carbone Riviera, Bellagio",
+    "category": "VVIP dinner",
+    "description": ""
+  },
+  "ces-81": {
+    "ratingReason": "$532 paid \"angel investor\" mixer; salesy and not built for CES",
+    "time": "From 7:00 PM",
+    "title": "Angels & Influencers LAS VEGAS",
+    "venue": "The Stirling Club",
+    "category": "Investor mixer (same week, not CES-specific)",
+    "description": ""
+  },
+  "ces-82": {
+    "ratingReason": "Signature hard-tech party, 10 years running, co-hosted by Fictiv and Arduino with invite-code screening; big, high-quality crowd, but a party rather than deep networking",
+    "time": "7:00 PM–1:00 AM",
+    "title": "FOUNDERS + FRIENDS AT CES 2027 (10th edition)",
+    "venue": "The Doyle, 418 W Mesquite Ave",
+    "category": "Party (demos + live music)",
+    "description": "The hard-tech crowd's annual party, now in its 10th year"
+  },
+  "ces-83": {
+    "ratingReason": "312 RSVPs, free and open, fun (mechanical bull), but a mixed crowd",
+    "time": "7:00–11:00 PM",
+    "title": "Tech + Rodeo + Drinks",
+    "venue": "Gilley's Saloon, Dance Hall & Bar-B-Que, Las Vegas Strip",
+    "category": "Happy Hour",
+    "description": "Cowboy-saloon theme with free mechanical-bull rides and beer; talk on digital twins and AR"
+  },
+  "ces-84": {
+    "ratingReason": "Community mixer; free and open",
+    "time": "8:00–11:00 PM",
+    "title": "Mingle @ Mastro's – CES Halo Community",
+    "venue": "Mastro's Ocean Club",
+    "category": "Mixer",
+    "description": ""
+  },
+  "ces-85": {
+    "ratingReason": "Chinese founder mixer hosted by NUS Business School; relaxed and fun, 38 RSVPs",
+    "time": "8:00–10:00 PM",
+    "title": "CES Roast Night & Chinese Founder Mixer (CES 2027)",
+    "venue": "Topgolf Las Vegas, 4627 Koval Ln",
+    "category": "Comedy roast + Chinese founder mixer",
+    "description": "For Chinese founders: CES comedy roast plus networking"
+  },
+  "ces-86": {
+    "ratingReason": "Women-in-tech conference; details not yet announced",
+    "time": "Time TBA",
+    "title": "Tech Up For Women Conference West 2027",
+    "venue": "TBA",
+    "category": "Conference",
+    "description": ""
+  },
+  "ces-87": {
+    "ratingReason": "Gaming accessibility breakfast; very niche",
+    "time": "7:00–9:30 AM",
+    "title": "Accessibility in Gaming Leaders Breakfast",
+    "venue": "Not announced",
+    "category": "Breakfast",
+    "description": ""
+  },
+  "ces-88": {
+    "ratingReason": "Hardware founder breakfast; approval required, size and guests unknown",
+    "time": "8:00–10:00 AM",
+    "title": "Physical & Digital Breakfast @ CES2027 (Friday)",
+    "venue": "Shared after registration",
+    "category": "Breakfast",
+    "description": "Breakfast for founders and investors in connected devices (wearables, health, robotics, consumer electronics)"
+  },
+  "ces-89": {
+    "ratingReason": "Agent-themed breakfast on the official CES agenda; leans marketing and personalization",
+    "time": "9:00–11:00 AM",
+    "title": "Agentic Personalization Breakfast: From Pilot to Production",
+    "venue": "ARIA, Level 1, Joshua 8",
+    "category": "Breakfast",
+    "description": ""
+  },
+  "ces-90": {
+    "ratingReason": "Official CTA brunch for women tech leaders; invite-only",
+    "time": "11:00 AM–1:00 PM",
+    "title": "CTA Women in Tech Brunch",
+    "venue": "Not announced",
+    "category": "Brunch",
+    "description": ""
+  },
+  "ces-91": {
+    "ratingReason": "1:1 matchmaking with startups from Hwaseong, Korea; good for sourcing Korean deals",
+    "time": "1:00–5:00 PM",
+    "title": "Meet Korea's Next Movers: 1:1 Meetings with Hwaseong Startups",
+    "venue": "Renaissance Las Vegas",
+    "category": "1:1 matchmaking",
+    "description": ""
+  },
+  "ces-92": {
+    "ratingReason": "Paid (from $125) forum plus evening event; moderately known host",
+    "time": "1:30–10:00 PM",
+    "title": "CES Asia Night 2027: Business Forum & Innovation Gala",
+    "venue": "Renaissance Las Vegas, Ballroom A",
+    "category": "Forum + dinner",
+    "description": ""
+  },
+  "ces-93": {
+    "ratingReason": "Paid talk; little-known host",
+    "time": "2:00–4:00 PM",
+    "title": "World Speakers Series CES",
+    "venue": "2800 W Sahara Ave, Building 6D",
+    "category": "Talk",
+    "description": ""
+  },
+  "ces-94": {
+    "ratingReason": "Hosted by FounderGro / EPIC Connector; only 20 RSVPs so far, demos are paid",
+    "time": "3:00–5:30 PM",
+    "title": "CES 2027 Afterparty & Demo Day",
+    "venue": "Las Vegas Strip, shared after approval",
+    "category": "After Party + Demo Day",
+    "description": "AI startup demos, frontier-topic panels and curated networking"
+  },
+  "ces-95": {
+    "ratingReason": "CTA digital health mixer; CES badge required",
+    "time": "5:00–6:30 PM",
+    "title": "Digital Health Industry Mixer",
+    "venue": "Venetian Expo, Level 1, Casanova 504",
+    "category": "Mixer",
+    "description": ""
+  },
+  "ces-96": {
+    "ratingReason": "Reception by CTA and Black Girl Ventures",
+    "time": "5:30–7:30 PM",
+    "title": "Celebrating Black & Brown Tech Leaders Reception",
+    "venue": "Not announced",
+    "category": "Reception",
+    "description": ""
+  },
+  "ces-97": {
+    "ratingReason": "Japanese-community edition; free and open",
+    "time": "7:00–11:00 PM",
+    "title": "Tech + Rodeo + Drinks (Japanese edition)",
+    "venue": "Gilley's Saloon, Dance Hall & Bar-B-Que, Las Vegas Strip",
+    "category": "Happy Hour",
+    "description": "Japanese-language edition of the Jan 7 event"
+  },
+  "ces-98": {
+    "ratingReason": "Co-hosted by AWS, Hong Kong Science Park and investors; practical hardware go-global theme, likely small",
+    "time": "7:30–9:30 PM",
+    "title": "Beyond Borders: Deep Tech Go-Global Night",
+    "venue": "Shared after registration",
+    "category": "Founder dinner / mixer",
+    "description": "Robotics, embodied AI and smart hardware going global: infrastructure, expanding via Hong Kong, global hardware sales and fundraising"
+  },
+  "ces-99": {
+    "ratingReason": "Open dinner mixer; host unknown",
+    "time": "8:00–11:00 PM",
+    "title": "Connect @ Carbone CES 2027 Dinner",
+    "venue": "Carbone Riviera",
+    "category": "Dinner",
+    "description": ""
+  },
+  "ces-100": {
+    "ratingReason": "Gentlemen's club promotion; not real networking",
+    "time": "9:00–11:59 PM",
+    "title": "CES After Event @ Spearmint Rhino (Jan 8)",
+    "venue": "Spearmint Rhino Gentlemen's Club",
+    "category": "After event (gentlemen's club)",
+    "description": ""
+  },
+  "ces-101": {
+    "ratingReason": "Nightclub promotion; host unknown",
+    "time": "From 10:00 PM",
+    "title": "CES After Party Las Vegas",
+    "venue": "Fontainebleau Las Vegas",
+    "category": "After party (nightclub)",
+    "description": ""
+  },
+  "ces-102": {
+    "ratingReason": "CTA Retail Council breakfast; many retail buyers, invite-only",
+    "time": "7:45–9:00 AM",
+    "title": "CES Retailer Council Networking Breakfast",
+    "venue": "Not announced",
+    "category": "Breakfast",
+    "description": ""
+  },
+  "ces-103": {
+    "ratingReason": "One-hour social walk, open to all",
+    "time": "5:00–6:00 PM",
+    "title": "staaake: Hangover Closing AI/Tech Power Walk",
+    "venue": "Urth Caffe, Wynn Las Vegas",
+    "category": "Social walk",
+    "description": "Walk to close out CES"
+  },
+  "ces-104": {
+    "ratingReason": "CES closing party running 21 years (BitAngels, Michael Terpin); well known, leans crypto and general crowd",
+    "time": "6:00–10:00 PM (VIP reception 5 PM)",
+    "title": "CES Party List Party – Turns 21!",
+    "venue": "Near Sunset Park; sent to confirmed guests on the day",
+    "category": "Closing party",
+    "description": "21st annual CES Party List party; RSVPs from X followers approved first"
+  }
+}

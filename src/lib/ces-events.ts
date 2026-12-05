@@ -1,4 +1,20 @@
 import cesEventData from "@/data/ces-events.json";
+import englishEventData from "@/data/ces-events-en.json";
+
+export type CesLanguage = "en" | "zh";
+export const DEFAULT_CES_LANGUAGE: CesLanguage = "en";
+export type CesEventText = Pick<CesEvent, "time" | "title" | "venue" | "category" | "description" | "ratingReason">;
+const englishEvents: Record<string, CesEventText> = englishEventData;
+
+export function cesEventText(event: CesEvent, language: CesLanguage): CesEventText {
+  return language === "en" ? englishEvents[event.id] ?? event : event;
+}
+
+export const CES_CATEGORY_LABELS: Record<string, string> = {
+  "Breakfast & brunch": "早餐与早午餐", "Dinners": "晚餐与晚宴", "Media events": "媒体活动",
+  "Parties & after events": "派对与场外活动", "Talks & summits": "论坛与峰会",
+  "Demos & showcases": "演示与展示", "Receptions & mixers": "酒会与交流", "Networking & meetups": "社交与聚会",
+};
 
 export interface CesEvent {
   id: string;
@@ -57,7 +73,8 @@ export function filterCesEvents(events: CesEvent[], filters: CesFilters): CesEve
     (filters.rating === "all" || event.rating === Number(filters.rating)) &&
     (filters.category === "all" || cesCategoryGroup(event.category) === filters.category) &&
     (!filters.ai || event.ai) && (!filters.chinese || event.chinese) &&
-    (!query || [event.title, event.venue, event.description, event.category]
+    (!query || [event.title, event.venue, event.description, event.category,
+      ...Object.values(cesEventText(event, "en"))]
       .some((value) => value.toLocaleLowerCase().includes(query))),
   ).sort((a, b) => {
     if (filters.sort === "rating" && a.rating !== b.rating) return b.rating - a.rating;

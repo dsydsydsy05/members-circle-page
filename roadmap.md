@@ -27,3 +27,9 @@
 - [x] Persist validated applications privately and let admins read submissions.
 - [x] Verify submission, input limits, permissions, and desktop/mobile layout.
 - [x] Set the confirmed Hacker House deadline to March 15, 2027.
+
+# CES bilingual directory
+
+- [x] Import the supplied English workbook alongside the existing Chinese listings.
+- [x] Default to English with an obvious English/中文 switch and bilingual filters.
+- [x] Verify language switching, combined search/filter behavior, and mobile layout.

@@ -1,7 +1,21 @@
 import { describe, expect, test } from "bun:test";
-import { CES_EVENTS, DEFAULT_CES_FILTERS, cesCategoryGroup, filterCesEvents } from "../src/lib/ces-events";
+import { CES_EVENTS, DEFAULT_CES_FILTERS, DEFAULT_CES_LANGUAGE, cesCategoryGroup, cesEventText, filterCesEvents } from "../src/lib/ces-events";
 
 describe("CES workbook and combined filters", () => {
+  test("defaults to English", () => {
+    expect(DEFAULT_CES_LANGUAGE).toBe("en");
+  });
+  test("has English content for every imported event without changing Chinese source data", () => {
+    expect(CES_EVENTS.filter((event) => cesEventText(event, "en") !== event).length).toBe(104);
+    expect(CES_EVENTS.every((event) => cesEventText(event, "zh") === event)).toBe(true);
+  });
+  test("searches equivalent English and Chinese descriptions while keeping filters", () => {
+    const en = filterCesEvents(CES_EVENTS, { ...DEFAULT_CES_FILTERS, query: "Official CES media preview event", rating: "3" });
+    const zh = filterCesEvents(CES_EVENTS, { ...DEFAULT_CES_FILTERS, query: "CES 官方媒体预览活动", rating: "3" });
+    expect(en.map((event) => event.id)).toEqual(["ces-1"]);
+    expect(zh.map((event) => event.id)).toEqual(["ces-1"]);
+    expect(filterCesEvents(CES_EVENTS, { ...DEFAULT_CES_FILTERS, query: "Official CES media preview event", rating: "5" })).toEqual([]);
+  });
   test("imports all 104 source listings and registration links", () => {
     expect(CES_EVENTS.length).toBe(104);
     expect(CES_EVENTS.filter((event) => event.url?.startsWith("https://")).length).toBe(104);
