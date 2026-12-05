@@ -23,7 +23,7 @@
 
 # Hacker House application
 
-- [ ] Add the supplied introduction and six-section application without changing the established artwork.
-- [ ] Persist validated applications privately and let admins read submissions.
-- [ ] Verify submission, input limits, permissions, and desktop/mobile layout.
-- [ ] Replace the supplied deadline placeholder after the owner provides the date.
+- [x] Add the supplied introduction and six-section application without changing the established artwork.
+- [x] Persist validated applications privately and let admins read submissions.
+- [x] Verify submission, input limits, permissions, and desktop/mobile layout.
+- [x] Set the confirmed Hacker House deadline to March 15, 2027.

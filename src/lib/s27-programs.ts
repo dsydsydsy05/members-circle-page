@@ -5,7 +5,7 @@ export const S27_PROGRAMS = {
     opensAt: "2026-12-01T00:00:00+08:00",
     openingLabel: "December 1, 2026",
     openingStamp: "2026-12-01 00:00 CST",
-    closingLabel: "[DATE]",
+    closingLabel: "March 15, 2027",
     location: "Newton, MA, minutes from Boston",
     programDates: "12 months, starting May 2027",
     category: "Hacker House",

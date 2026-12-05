@@ -20,6 +20,7 @@
 .hh-screen .hh-intro-line { max-width: 720px; margin: 22px 0; font-size: 22px; line-height: 1.3; text-wrap: pretty; }
 .hh-screen .hh-key__count { font-size: 80px; }
 .hh-screen .hh-apply-button { position: relative; z-index: 5; width: fit-content; max-width: 100%; font-family: var(--font-mono); text-shadow: none; }
+.hh-page .hh-apply-button { color: var(--reveal-bg); }
 .hh-band { display: grid; grid-template-columns: minmax(180px, 0.8fr) minmax(0, 1.5fr); gap: 64px; padding-block: 72px; border-top: 1px solid var(--light-line); }
 .hh-section-heading > span, .hh-item-index, .hh-form-section-heading > span { font-family: var(--font-mono); color: var(--hh-dim); font-size: 11px; }
 .hh-section-heading h2 { font-size: 32px; font-weight: 500; line-height: 1.15; margin: 16px 0 0; }
@@ -46,7 +47,7 @@
 .hh-closing { padding: 56px 0 72px; max-width: 740px; }
 .hh-closing p { font-size: 28px; line-height: 1.35; margin-bottom: 28px; }
 .hh-apply-button { min-height: 44px; height: auto; white-space: normal; text-align: left; border-radius: 4px; padding-block: 12px; background: var(--hh-green); color: var(--reveal-bg); box-shadow: none; }
-.hh-apply-button:hover { background: var(--reveal-ink); color: var(--reveal-bg); }
+.hh-page .hh-apply-button:hover { background: var(--reveal-ink); color: var(--reveal-bg); }
 .hh-application { padding-block: 64px 96px; border-top: 1px solid var(--light-line-strong); scroll-margin-top: 110px; }
 .hh-application-header { max-width: 780px; margin-bottom: 40px; }
 .hh-application-header h2 { font-size: 42px; font-weight: 500; line-height: 1.12; margin: 20px 0; }

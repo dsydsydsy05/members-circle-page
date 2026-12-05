@@ -58,11 +58,11 @@ export function HackerHouseApplication() {
   const focusError = (nextErrors: Record<string, string>) => {
     const first = Object.keys(nextErrors)[0];
     if (!first) return;
-    window.requestAnimationFrame(() => { const element = document.getElementById(`hh-answer-${first}`); element?.scrollIntoView({ block: "center", behavior: "auto" }); if (element instanceof HTMLFieldSetElement) element.querySelector("input")?.focus({ preventScroll: true }); else element?.focus({ preventScroll: true }); });
+    window.requestAnimationFrame(() => { const element = document.getElementById(`hh-answer-${first}`); element?.scrollIntoView({ block: "center", behavior: "instant" }); if (element instanceof HTMLFieldSetElement) element.querySelector("input")?.focus({ preventScroll: true }); else element?.focus({ preventScroll: true }); });
   };
   const move = (next: number) => {
     setStep(next); setErrors({}); setSubmitError("");
-    window.requestAnimationFrame(() => document.getElementById("hh-form-title")?.scrollIntoView({ block: "start", behavior: "auto" }));
+    window.requestAnimationFrame(() => document.getElementById("hh-form-title")?.scrollIntoView({ block: "start", behavior: "instant" }));
   };
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
@@ -78,7 +78,7 @@ export function HackerHouseApplication() {
       setStep(Math.max(0, invalidStep)); setErrors(allErrors); focusError(allErrors); return;
     }
     setBusy(true); setSubmitError("");
-    try { const application = await submit({ data: result.data }); saved.refetch(); setSubmitted(application); }
+    try { const application = await submit({ data: result.data }); saved.refetch(); setSubmitted(application); window.requestAnimationFrame(() => document.getElementById("hh-application")?.scrollIntoView({ block: "start", behavior: "instant" })); }
     catch (error) { setSubmitError(error instanceof Error ? error.message : "Your application could not be saved. Please try again."); }
     finally { setBusy(false); }
   };
