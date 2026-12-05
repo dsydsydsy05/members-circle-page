@@ -15,6 +15,7 @@ const links = [
   { to: "/light/members", label: "Members" },
   { to: "/hacker-house", label: "Hacker House" },
   { to: "/dali", label: "Dali S27" },
+  { to: "/ces", label: "CES Event" },
   // Ecosystem (/partners) temporarily hidden.
 ] as const;
 
@@ -103,7 +104,7 @@ export function LightSiteNav() {
           ))}
           {isAdmin ? (
             <Link to="/admin" className="light-nav__admin-link" onClick={() => setOpen(false)}>
-              <span className="light-nav__index">07</span>
+              <span className="light-nav__index">08</span>
               <span>Admin</span>
             </Link>
           ) : null}
@@ -184,6 +185,7 @@ export function LightSiteFooter() {
           <Link to="/light/members">Members</Link>
           <Link to="/hacker-house">Hacker House</Link>
           <Link to="/dali">Dali S27</Link>
+          <Link to="/ces">CES Event</Link>
           {/* Ecosystem temporarily hidden */}
           <Link to="/auth">Enter</Link>
         </nav>

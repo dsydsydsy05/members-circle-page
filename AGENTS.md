@@ -20,3 +20,4 @@
 - Guest public reads require is_published; new admin-created guests start unpublished, while existing public records retain visibility. Why: draft guest details must stay private without removing existing announcements.
 - Avatar Storage SELECT is owner-scoped; display uses the owner's saved signed URL rather than granting visitors bucket-wide reads. Why: visitors may see shared profile photos without enumerating or signing other users' uploads.
 - S27 program pages and homepage previews share browser-safe program configuration and a hydration-safe countdown; reaching the date never enables an unimplemented form. Why: opening dates stay consistent without inventing application handling.
+- Keep CES event source rows in a browser-safe typed dataset with pure combined filtering; import only supplied event facts. Why: the directory remains testable and does not invent listings when a source is inaccessible.

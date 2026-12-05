@@ -15,6 +15,7 @@ import { Route as AdminRouteImport } from './routes/admin'
 import { Route as ApplyRouteImport } from './routes/apply'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BusinessesRouteImport } from './routes/businesses'
+import { Route as CesRouteImport } from './routes/ces'
 import { Route as ChallengeRouteImport } from './routes/challenge'
 import { Route as ConnectionsRouteImport } from './routes/connections'
 import { Route as DaliRouteImport } from './routes/dali'
@@ -73,6 +74,11 @@ const AuthRoute = AuthRouteImport.update({
 const BusinessesRoute = BusinessesRouteImport.update({
   id: '/businesses',
   path: '/businesses',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CesRoute = CesRouteImport.update({
+  id: '/ces',
+  path: '/ces',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ChallengeRoute = ChallengeRouteImport.update({
@@ -231,6 +237,7 @@ export interface FileRoutesByFullPath {
   '/apply': typeof ApplyRoute
   '/auth': typeof AuthRoute
   '/businesses': typeof BusinessesRoute
+  '/ces': typeof CesRoute
   '/challenge': typeof ChallengeRoute
   '/connections': typeof ConnectionsRoute
   '/dali': typeof DaliRoute
@@ -267,6 +274,7 @@ export interface FileRoutesByTo {
   '/apply': typeof ApplyRoute
   '/auth': typeof AuthRoute
   '/businesses': typeof BusinessesRoute
+  '/ces': typeof CesRoute
   '/challenge': typeof ChallengeRoute
   '/connections': typeof ConnectionsRoute
   '/dali': typeof DaliRoute
@@ -305,6 +313,7 @@ export interface FileRoutesById {
   '/apply': typeof ApplyRoute
   '/auth': typeof AuthRoute
   '/businesses': typeof BusinessesRoute
+  '/ces': typeof CesRoute
   '/challenge': typeof ChallengeRoute
   '/connections': typeof ConnectionsRoute
   '/dali': typeof DaliRoute
@@ -344,6 +353,7 @@ export interface FileRouteTypes {
     | '/apply'
     | '/auth'
     | '/businesses'
+    | '/ces'
     | '/challenge'
     | '/connections'
     | '/dali'
@@ -380,6 +390,7 @@ export interface FileRouteTypes {
     | '/apply'
     | '/auth'
     | '/businesses'
+    | '/ces'
     | '/challenge'
     | '/connections'
     | '/dali'
@@ -417,6 +428,7 @@ export interface FileRouteTypes {
     | '/apply'
     | '/auth'
     | '/businesses'
+    | '/ces'
     | '/challenge'
     | '/connections'
     | '/dali'
@@ -455,6 +467,7 @@ export interface RootRouteChildren {
   ApplyRoute: typeof ApplyRoute
   AuthRoute: typeof AuthRoute
   BusinessesRoute: typeof BusinessesRoute
+  CesRoute: typeof CesRoute
   ChallengeRoute: typeof ChallengeRoute
   ConnectionsRoute: typeof ConnectionsRoute
   DaliRoute: typeof DaliRoute
@@ -519,6 +532,13 @@ declare module '@tanstack/react-router' {
       path: '/businesses'
       fullPath: '/businesses'
       preLoaderRoute: typeof BusinessesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ces': {
+      id: '/ces'
+      path: '/ces'
+      fullPath: '/ces'
+      preLoaderRoute: typeof CesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/challenge': {
@@ -761,6 +781,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApplyRoute: ApplyRoute,
   AuthRoute: AuthRoute,
   BusinessesRoute: BusinessesRoute,
+  CesRoute: CesRoute,
   ChallengeRoute: ChallengeRoute,
   ConnectionsRoute: ConnectionsRoute,
   DaliRoute: DaliRoute,

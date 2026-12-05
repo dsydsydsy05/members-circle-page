@@ -14,3 +14,9 @@
 - [x] Add Hacker House and 14-day Dali founder residency sections with dedicated pages and navigation.
 - [x] Count down to Dec 1, 2026 and Feb 1, 2027 at midnight China time without opening unbuilt forms.
 - [x] Test countdown dates and desktop/mobile presentation.
+
+# CES Event directory
+
+- [x] Add CES Event after Dali S27 with a minimal event table and combined filters.
+- [x] Verify filtering and desktop/mobile navigation.
+- [x] Import all 104 activities and registration links from the supplied Excel workbook.
