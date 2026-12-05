@@ -74,7 +74,7 @@ export function LightEventStudies({
         );
         const style = { "--event-delay": `${index * 100}ms` } as CSSProperties;
 
-        const studyClass = `light-event-study${isPast ? " light-event-study--past" : ""}`;
+        const studyClass = `light-event-study${isPast ? " light-event-study--past" : ""}${event.slug === "ultimate-entrepreneurial-challenge-2026-11-14" ? " light-event-study--challenge" : ""}`;
 
         if (onSelect) {
           return (
