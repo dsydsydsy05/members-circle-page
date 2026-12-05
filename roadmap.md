@@ -56,3 +56,4 @@
 - [x] Add the supplied November 14 recap and five-founder photo as a separate past event, without restoring retired applications.
 - [x] Verify the full recap and photo on desktop and mobile.
 - [x] Add and verify the confirmed event city: Boston.
+- [x] Change only the Challenge title amount to $2,500 per the latest correction and verify the listing and detail.
