@@ -14,7 +14,7 @@ function S27Cover({ programKey }: { programKey: ProgramKey }) {
       <span className="s27-cover s27-cover--dali" aria-hidden="true">
         <DaliArt className="s27-cover__art" />
         <span className="s27-cover__statement dali-worn">
-          Fourteen days
+          Fifteen days
           <br />
           between the mountain
           <br />
@@ -52,7 +52,7 @@ export function S27Countdown({ programKey }: { programKey: ProgramKey }) {
     <div className="s27-clock-wrap">
       <p className="s27-meta">
         {parts?.reached
-          ? programKey === "hackerHouse" ? "Applications open now" : "Opening date reached · Application details coming soon"
+          ? "Applications open now"
           : "Applications open in"}
       </p>
       <div

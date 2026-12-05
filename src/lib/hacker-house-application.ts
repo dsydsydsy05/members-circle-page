@@ -86,7 +86,7 @@ function fieldSchema(field: ApplicationField): z.ZodTypeAny {
       .refine((values) => new Set(values).size === values.length, "Select each option only once.");
   }
   if (field.type === "choice") {
-    return z.string().refine((value) => field.options?.includes(value), "Choose an option.");
+    return z.string().refine((value) => (!field.required && value === "") || field.options?.includes(value), "Choose an option.");
   }
   let text: z.ZodType<string> = z.string().trim().max(field.max ?? 1000, `Use no more than ${field.max ?? 1000} characters.`)
     .refine((value) => !/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/.test(value), "Remove unsupported characters.");
@@ -103,12 +103,19 @@ function fieldSchema(field: ApplicationField): z.ZodTypeAny {
   return text;
 }
 
-export const hackerHouseApplicationSchema = z.object(Object.fromEntries(
-  HACKER_HOUSE_FIELDS.map((field) => [field.id, fieldSchema(field)]),
-)).strict().transform((answers): HackerHouseAnswers => answers as HackerHouseAnswers);
+export function createApplicationSchema(sections: ApplicationSection[]) {
+  return z.object(Object.fromEntries(sections.flatMap((section) => section.fields).map((field) => [field.id, fieldSchema(field)])))
+    .strict().transform((answers): HackerHouseAnswers => answers as HackerHouseAnswers);
+}
+
+export const hackerHouseApplicationSchema = createApplicationSchema(HACKER_HOUSE_SECTIONS);
+
+export function emptyApplicationAnswers(sections: ApplicationSection[]): HackerHouseAnswers {
+  return Object.fromEntries(sections.flatMap((section) => section.fields).map((field) => [field.id, field.type === "multi" ? [] : field.type === "confirm" ? false : ""]));
+}
 
 export function emptyHackerHouseAnswers(): HackerHouseAnswers {
-  return Object.fromEntries(HACKER_HOUSE_FIELDS.map((field) => [field.id, field.type === "multi" ? [] : field.type === "confirm" ? false : ""]));
+  return emptyApplicationAnswers(HACKER_HOUSE_SECTIONS);
 }
 
 export function validateApplicationSection(section: ApplicationSection, answers: HackerHouseAnswers) {

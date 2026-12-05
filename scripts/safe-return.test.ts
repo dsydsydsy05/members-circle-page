@@ -14,6 +14,11 @@ describe("authentication destinations after Challenge removal", () => {
   it("returns Hacker House applicants to their application", () => {
     expect(safeAuthReturnPath("/hacker-house")).toBe("/hacker-house");
   });
+  it("returns Dali applicants to Dali without allowing external or nested destinations", () => {
+    expect(safeAuthReturnPath("/dali")).toBe("/dali");
+    expect(safeAuthReturnPath("/dali/other")).toBe("/onboarding");
+    expect(safeAuthReturnPath("https://example.com/dali")).toBe("/onboarding");
+  });
   it("does not allow lookalike or nested Hacker House destinations", () => {
     expect(safeAuthReturnPath("//example.com/hacker-house")).toBe("/onboarding");
     expect(safeAuthReturnPath("/hacker-house/other")).toBe("/onboarding");

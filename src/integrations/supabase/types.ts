@@ -160,6 +160,48 @@ export type Database = {
         }
         Relationships: []
       }
+      dali_applications: {
+        Row: {
+          answers: NonNullable<Json>
+          company_name: string
+          created_at: string
+          email: string
+          full_name: string
+          id: string
+          mailing_list_consent: boolean
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          answers: NonNullable<Json>
+          company_name: string
+          created_at?: string
+          email: string
+          full_name: string
+          id?: string
+          mailing_list_consent?: boolean
+          user_id: string
+        }
+        Update: {
+          answers?: NonNullable<Json>
+          company_name?: string
+          created_at?: string
+          email?: string
+          full_name?: string
+          id?: string
+          mailing_list_consent?: boolean
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "dali_applications_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       event_photos: {
         Row: {
           caption: string

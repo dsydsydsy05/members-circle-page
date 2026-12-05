@@ -2,6 +2,13 @@ import { describe, it, expect } from "bun:test";
 import { S27_PROGRAMS, countdownParts } from "../src/lib/s27-programs";
 
 describe("S27 application opening dates", () => {
+  it("sets Dali to 15 days, July 1–15, 2027", () => {
+    expect(S27_PROGRAMS.dali.programDates).toBe("July 1–15, 2027 (15 days)");
+    expect(S27_PROGRAMS.dali.category).toBe("Dali · 15 days");
+  });
+  it("sets the Dali deadline to June 15, 2027", () => {
+    expect(S27_PROGRAMS.dali.closingLabel).toBe("June 15, 2027");
+  });
   it("sets the Hacker House application deadline to March 15, 2027", () => {
     expect(S27_PROGRAMS.hackerHouse.closingLabel).toBe("March 15, 2027");
   });

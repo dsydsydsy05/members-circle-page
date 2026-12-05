@@ -33,3 +33,10 @@
 - [x] Import the supplied English workbook alongside the existing Chinese listings.
 - [x] Default to English with an obvious English/中文 switch and bilingual filters.
 - [x] Verify language switching, combined search/filter behavior, and mobile layout.
+
+# Dali Hacker House
+
+- [x] Add the supplied introduction and update every Dali preview to 15 days, July 1–15, 2027.
+- [x] Prepare all 45 application questions, private submission storage and admin readback, retaining February 1 opening.
+- [x] Verify validation, opening gate, privacy rules, and desktop/mobile layout.
+- [ ] Verify live successful submission and saved UI readback once the February 1 opening gate allows submissions; blocked by the future opening date.

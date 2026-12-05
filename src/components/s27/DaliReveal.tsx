@@ -3,12 +3,16 @@ import { LightPage } from "@/components/light/LightSite";
 import { S27_PROGRAMS } from "@/lib/s27-programs";
 import { DaliArt } from "./DaliArt";
 import { pad, useCountdown } from "./use-countdown";
+import { Button } from "@/components/ui/button";
+import { ArrowDownRight } from "lucide-react";
+import { DaliIntroduction } from "./DaliIntroduction";
+import { DaliApplication } from "./DaliApplication";
 
 const program = S27_PROGRAMS.dali;
 
 // The statement is set line by line, like the stacked lettering of a woodblock poster.
 const STATEMENT = [
-  "Fourteen days",
+  "Fifteen days",
   "between",
   "the mountain",
   "and the lake",
@@ -73,7 +77,7 @@ export function DaliReveal() {
         <section className="dali-poster" data-nav-tone="dark" aria-labelledby="dali-title">
           <div className="dali-poster__badges dali-poster__badges--left dali-worn">
             <Badge top={["The Room", "S27"]} bottom={["Founder", "Residency"]} delay={60} />
-            <Badge top={["Dali", "Yunnan"]} bottom={["Fourteen", "days"]} delay={160} />
+            <Badge top={["Dali", "Yunnan"]} bottom={["Fifteen", "days"]} delay={160} />
           </div>
           <div className="dali-poster__badges dali-poster__badges--right dali-worn">
             <Badge
@@ -81,7 +85,7 @@ export function DaliReveal() {
               bottom={["Feb 1 2027", "00:00 CST"]}
               delay={100}
             />
-            <Badge top={["Applications", "close"]} bottom={["To be", "announced"]} delay={200} />
+            <Badge top={["Applications", "close"]} bottom={["June 15", "2027"]} delay={200} />
           </div>
 
           <div className="dali-poster__center">
@@ -116,9 +120,10 @@ export function DaliReveal() {
           <div className="light-shell dali-details__grid">
             <div>
               <p className="dali-details__kicker">S27 / Applications</p>
-              <h2 className="dali-worn">{program.description}</h2>
+              <h2 className="dali-worn">{program.title}</h2>
+              <p>{program.description}</p>
               <p>{program.detail}</p>
-              <p className="dali-details__note">Application details will be announced here.</p>
+              <Button asChild className="hh-apply-button" size="lg"><a href="#dali-application">Apply to The Room Dali Hacker House <ArrowDownRight aria-hidden="true" /></a></Button>
             </div>
             <dl className="dali-details__specs">
               {[
@@ -137,6 +142,8 @@ export function DaliReveal() {
             </dl>
           </div>
         </section>
+        <DaliIntroduction />
+        <DaliApplication />
       </main>
     </LightPage>
   );

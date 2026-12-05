@@ -4,17 +4,17 @@ import { DaliReveal } from "@/components/s27/DaliReveal";
 export const Route = createFileRoute("/dali")({
   head: () => ({
     meta: [
-      { title: "S27 Dali Founder Residency · The Room" },
+      { title: "Dali Hacker House · The Room" },
       {
         name: "description",
         content:
-          "14 days in Dali for founders and digital nomads. S27 applications open February 1, 2027.",
+          "The Room Dali Hacker House: 15 days with 10 founders, July 1–15, 2027. Private rooms, chef-cooked meals, and real progress in Dali, China.",
       },
-      { property: "og:title", content: "S27 Dali Founder Residency · The Room" },
+      { property: "og:title", content: "Dali Hacker House · The Room" },
       {
         property: "og:description",
         content:
-          "A 14-day Dali residency. Applications open February 1, 2027, at midnight China time.",
+          "July 1–15, 2027. 10 founders. $2,000 per person. Applications open February 1 and close June 15, 2027.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

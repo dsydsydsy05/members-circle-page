@@ -15,7 +15,7 @@ import {
 } from "@/lib/hacker-house-application";
 import { getMyHackerHouseApplication, submitHackerHouseApplication, type SavedHackerHouseApplication } from "@/lib/hacker-house.functions";
 
-function AnswerField({ field, value, error, onChange }: { field: ApplicationField; value: ApplicationValue | undefined; error?: string | undefined; onChange: (value: ApplicationValue) => void }) {
+export function AnswerField({ field, value, error, onChange }: { field: ApplicationField; value: ApplicationValue | undefined; error?: string | undefined; onChange: (value: ApplicationValue) => void }) {
   const id = `hh-answer-${field.id}`;
   const label = <>{field.number}. {field.label}{field.required ? <span aria-hidden="true"> *</span> : null}</>;
   const text = typeof value === "string" ? value : "";
