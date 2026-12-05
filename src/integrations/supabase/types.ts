@@ -34,6 +34,7 @@ export type Database = {
           user_id: string
           why_deserve: string
         }
+        ComputedFields: never
         Insert: {
           admin_notified_at?: string | null
           crazy_thing: string
@@ -88,6 +89,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           actor_id: string
           attempts?: number
@@ -135,6 +137,7 @@ export type Database = {
           target_id: string
           target_type: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -166,6 +169,7 @@ export type Database = {
           src: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           caption?: string
           created_at?: string
@@ -205,6 +209,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           archive_number?: number | null
           attendance_label?: string | null
@@ -262,6 +267,7 @@ export type Database = {
           updated_at: string
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           category?: string
           contact?: string
@@ -305,6 +311,7 @@ export type Database = {
           user_id: string
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           category?: string
           created_at?: string
@@ -345,6 +352,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           bio?: string | null
@@ -380,6 +388,7 @@ export type Database = {
           redeemed_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           invitation_code_id: string
@@ -415,6 +424,7 @@ export type Database = {
           redemption_count: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           code_hash: string
@@ -447,6 +457,7 @@ export type Database = {
           blocker_id: string
           created_at: string
         }
+        ComputedFields: never
         Insert: {
           blocked_id: string
           blocker_id: string
@@ -484,6 +495,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -526,6 +538,7 @@ export type Database = {
           revealed_at: string
           revealed_on: string
         }
+        ComputedFields: never
         Insert: {
           profile_id: string
           requester_id: string
@@ -555,6 +568,7 @@ export type Database = {
           profile_id: string
           queued_at: string
         }
+        ComputedFields: never
         Insert: {
           attempts?: number
           last_error?: string | null
@@ -584,6 +598,7 @@ export type Database = {
           profile_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -612,6 +627,7 @@ export type Database = {
           resend_id: string | null
           sent_at: string
         }
+        ComputedFields: never
         Insert: {
           email: string
           resend_id?: string | null
@@ -634,6 +650,7 @@ export type Database = {
           source: string
           source_url: string | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           category: string
@@ -663,6 +680,7 @@ export type Database = {
           id: string
           source: string
         }
+        ComputedFields: never
         Insert: {
           actor_id?: string | null
           category: string
@@ -697,6 +715,7 @@ export type Database = {
           term: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           category: string
@@ -734,16 +753,17 @@ export type Database = {
           action: string
           actor_id: string | null
           created_at: string
-          details: Json
+          details: NonNullable<Json>
           id: number
           member_id: string | null
           tag_id: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_id?: string | null
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           id?: never
           member_id?: string | null
           tag_id: string
@@ -752,7 +772,7 @@ export type Database = {
           action?: string
           actor_id?: string | null
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           id?: never
           member_id?: string | null
           tag_id?: string
@@ -782,6 +802,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           batch_id: string
           claimable_until?: string | null
@@ -825,6 +846,7 @@ export type Database = {
           updated_at: string
           url: string | null
         }
+        ComputedFields: never
         Insert: {
           blurb?: string
           created_at?: string
@@ -859,6 +881,7 @@ export type Database = {
           search_text: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           embedded_at?: string | null
           embedding?: string | null
@@ -905,6 +928,7 @@ export type Database = {
           updated_at: string
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           about?: string | null
           avatar_url?: string | null
@@ -967,6 +991,7 @@ export type Database = {
           updated_at: string
           version: number
         }
+        ComputedFields: never
         Insert: {
           body: string
           created_at?: string
@@ -1032,6 +1057,7 @@ export type Database = {
           token_hash: string
           version: number
         }
+        ComputedFields: never
         Insert: {
           answer_body: string
           answer_id: string
@@ -1080,6 +1106,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           author_id: string
           body: string
@@ -1115,6 +1142,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           author_id: string
           author_name?: string
@@ -1152,6 +1180,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1193,6 +1222,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           admin_note?: string | null
           admin_notification_error?: string | null
@@ -1266,7 +1296,7 @@ export type Database = {
       }
       admin_disable_nfc_tag: { Args: { _tag_id: string }; Returns: boolean }
       admin_list_nfc_tags: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           batch_id: string
           claimable_until: string
@@ -1280,7 +1310,7 @@ export type Database = {
         }[]
       }
       admin_list_qa_questions: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           author_email: string
           author_id: string
@@ -1355,15 +1385,21 @@ export type Database = {
           state: string
         }[]
       }
-      claim_waitlist_for_current_user: { Args: never; Returns: string }
+      claim_waitlist_for_current_user: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       get_public_directory_counts: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           family_businesses: number
           vetted_factories: number
         }[]
       }
-      get_public_member_count: { Args: never; Returns: number }
+      get_public_member_count: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -1372,7 +1408,7 @@ export type Database = {
         Returns: boolean
       }
       list_member_welcome_recipients: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           email: string
         }[]
