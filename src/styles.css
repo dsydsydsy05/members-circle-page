@@ -7,6 +7,7 @@
 @import "./styles/ces.css";
 @import "./styles/supply.css";
 @import "./styles/hacker-house-application.css";
+@import "./styles/hacker-house-hero.css";
 
 @custom-variant dark (&:is(.dark *));
 
