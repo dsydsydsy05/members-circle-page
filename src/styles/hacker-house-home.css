@@ -1,4 +1,4 @@
-/* The Room Hacker House page: snowy-evening hero and warm cream page. Loaded after the
+/* The Room Hacker House page: snowy street at dusk, the walk through the house and the quiet snow after it. Loaded after the
    shared S27 styles, so these override the dark terminal palette on this page only. */
 .hh-page {
   --reveal-bg: #eef1f5;
@@ -16,164 +16,49 @@
   --light-muted: #4a566b;
 }
 
-/* ---------------------------------------------------------------- Snowy evening scene */
+/* ---------------------------------------------------------------- The street at dusk
+   Three layers only: the sky colour of the stage, the street painting (with its lit twin fading in over it) and the
+   snow. Nothing here is blurred, blended or filtered. */
+.hh-street {
+  object-fit: fill;
+}
+/* The lamps and windows come on with one opacity fade over the fully drawn street. */
+.hh-street--lit {
+  animation: hh-lights 2.8s ease-in-out 0.5s both;
+}
 .hh-hero {
-  --mx: 0;
-  --my: 0;
-  --hero-h: max(100svh, 680px);
-  --w: min(146vw, calc(var(--hero-h) * 1.1)); /* width of the painting (2560 x 1440) */
-  --h: calc(var(--w) * 0.5625);
-  --lift: 0px; /* open snow under the painting */
-  --sky-top: #0b1a33;
-  --sky: rgb(18, 41, 71); /* the painting's own top edge */
-  --snow: rgb(101, 124, 161); /* and its bottom edge */
   --off-white: #f3efe6;
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  height: var(--hero-h);
-  background:
-    linear-gradient(to bottom, var(--sky-top), var(--sky) calc(100% - var(--lift) - var(--h) + 1px), var(--sky) calc(100% - var(--lift) - 2px), var(--snow) calc(100% - var(--lift) - 2px), var(--snow) calc(100% - var(--lift) * 0.5), #5f7399);
-  color: var(--off-white);
-}
-.hh-hero__world {
-  position: absolute;
-  z-index: 1;
-  right: 0;
-  bottom: var(--lift);
-  left: 0;
-  height: var(--h);
-  transform-origin: 50% 82%;
-  translate: calc(var(--mx) * -10px) calc(var(--my) * -5px);
-  animation: hh-push 60s cubic-bezier(0.16, 0.6, 0.3, 1) both;
-  will-change: scale, translate;
-}
-/* The sky and snow of the painting's own margins, stretched across the screen behind the house. */
-.hh-hero__backdrop {
-  position: absolute;
-  inset: 0 -6%;
-  background-repeat: no-repeat;
-  background-size: 100% 100%;
-}
-.hh-house {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: var(--w);
-  height: 100%;
-  margin-left: calc(var(--w) / -2);
-  container-type: inline-size;
-}
-.hh-house__stone,
-.hh-house__night {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  max-width: none;
+  color: var(--off-white);
 }
-/* The house starts as a dark blue silhouette and comes up as its windows are lit. */
-.hh-house__night {
-  animation: hh-daybreak 3.8s cubic-bezier(0.55, 0, 0.5, 1) 0.9s both;
-}
-.hh-glow {
-  position: absolute;
-  max-width: none;
-  animation:
-    hh-switch-on 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) calc(0.7s + var(--n) * 0.3s) both,
-    hh-breathe calc(5.5s + var(--n) * 0.45s) ease-in-out calc(1.8s + var(--n) * 0.3s) infinite;
-}
-.hh-glow--door {
-  clip-path: inset(0 0 var(--cut) 0);
-  animation: hh-door-open 1.4s cubic-bezier(0.3, 0.6, 0.2, 1) 3.7s both;
-}
-.hh-glow--blade {
-  clip-path: inset(var(--cut) 0 0 0);
-  animation: hh-blade 2.2s cubic-bezier(0.3, 0.5, 0.2, 1) 4.3s both;
-}
-
-/* One thin thread of smoke from the first chimney. */
-.hh-smoke {
-  position: absolute;
-  width: 0;
-  height: 0;
-}
-.hh-smoke i {
-  position: absolute;
-  left: -0.7cqw;
-  bottom: 0;
-  width: 1.4cqw;
-  height: 1.4cqw;
-  border-radius: 50%;
-  background: rgba(214, 222, 238, 0.5);
-  filter: blur(0.5cqw);
-  opacity: 0;
-  animation: hh-smoke 11s linear calc(4.5s + var(--i) * 2.2s) infinite;
-}
-
-/* Open snow under the painting on upright screens, blended into its lower edge. */
 .hh-hero__ground {
   position: absolute;
-  z-index: 1;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  display: none;
-  height: calc(var(--lift) + var(--h) * 0.045);
-  background: linear-gradient(to bottom, rgba(121, 139, 171, 0), rgb(121, 139, 171) calc(var(--h) * 0.045), rgb(110, 129, 164));
-  pointer-events: none;
-}
-
-/* Foreground snow: two soft drifts in the bottom corners, closest to the viewer. */
-.hh-hero__drift {
-  position: absolute;
-  z-index: 2;
-  right: -8%;
-  bottom: -5%;
-  left: -8%;
-  height: 24%;
-  background:
-    radial-gradient(52% 100% at 8% 100%, rgba(188, 202, 228, 0.6), transparent 72%),
-    radial-gradient(46% 86% at 94% 100%, rgba(188, 202, 228, 0.5), transparent 72%);
-  filter: blur(10px);
-  translate: calc(var(--mx) * -26px) calc(var(--my) * -9px);
+  inset: auto 0 0;
+  height: 14%;
+  background: linear-gradient(to top, rgba(206, 216, 236, 0.3), rgba(206, 216, 236, 0));
   pointer-events: none;
 }
 .hh-hero__snow {
   position: absolute;
-  z-index: 3;
   inset: 0;
   width: 100%;
   height: 100%;
-  pointer-events: none;
-}
-/* Fine paper grain over the whole picture. */
-.hh-hero__grain {
-  position: absolute;
-  z-index: 4;
-  inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  mix-blend-mode: soft-light;
-  opacity: 0.32;
   pointer-events: none;
 }
 
 /* Lettering: light and finely spaced, in the empty sky above the roof. */
 .hh-hero__copy {
   position: absolute;
-  z-index: 5;
-  top: 78px;
+  top: 84px;
   right: 0;
-  bottom: calc(var(--lift) + var(--h) * 0.975);
   left: 0;
   display: grid;
-  align-content: center;
   justify-items: center;
   padding: 0 20px;
   text-align: center;
   font-family: var(--font-display);
-  pointer-events: none;
-  animation: hh-copy-in 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s both;
+  animation: hh-copy-in 1.2s ease-out 0.1s both;
 }
 .hh-hero__copy p {
   margin: 0;
@@ -187,8 +72,8 @@
   color: rgba(243, 239, 230, 0.78);
 }
 .hh-hero__headline {
-  margin: clamp(12px, 2.2svh, 22px) -0.22em 0 0;
-  font-size: clamp(29px, min(5.5vw, calc(var(--hero-h) * 0.082)), 88px);
+  margin: clamp(8px, 1.5svh, 18px) -0.22em 0 0;
+  font-size: clamp(29px, min(5.2vw, 7.4svh), 80px);
   font-weight: 200;
   font-stretch: 112%;
   line-height: 1;
@@ -198,7 +83,7 @@
   text-shadow: none;
 }
 .hh-hero__tagline {
-  margin-top: clamp(12px, 2.2svh, 22px) !important;
+  margin-top: clamp(8px, 1.5svh, 18px) !important;
   font-size: 14px;
   font-weight: 400;
   line-height: 1.4;
@@ -210,8 +95,7 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 10px;
-  margin-top: clamp(16px, 3svh, 28px);
-  pointer-events: auto;
+  margin-top: clamp(12px, 2svh, 22px);
 }
 .hh-hero .hh-hero__button {
   height: 38px;
@@ -252,67 +136,17 @@
   outline-offset: 3px;
 }
 
-/* Everything stops while the scene is off screen. */
-.hh-hero.is-paused *,
-.hh-hero.is-paused *::before,
-.hh-hero.is-paused *::after {
-  animation-play-state: paused !important;
-}
-
-@keyframes hh-push {
-  from { scale: 1; }
-  to { scale: 1.05; }
-}
-@keyframes hh-daybreak {
-  from { opacity: 1; }
-  to { opacity: 0; }
-}
-@keyframes hh-switch-on {
-  0% { opacity: 0; }
-  35% { opacity: 0.78; }
-  55% { opacity: 0.62; }
-  100% { opacity: 1; }
-}
-@keyframes hh-breathe {
-  0%, 100% { opacity: 1; }
-  38% { opacity: 0.93; }
-  64% { opacity: 0.98; }
-  82% { opacity: 0.91; }
-}
-@keyframes hh-door-open {
-  from { opacity: 0; clip-path: inset(0 0 var(--cut) 38%); }
-  to { opacity: 1; clip-path: inset(0 0 var(--cut) 0); }
-}
-@keyframes hh-blade {
-  from { opacity: 0.4; clip-path: inset(var(--cut) 100% 0 0); }
-  to { opacity: 1; clip-path: inset(var(--cut) 0 0 0); }
-}
-@keyframes hh-smoke {
-  0% { opacity: 0; transform: translate(0, 0) scale(0.5); }
-  12% { opacity: 0.55; }
-  60% { opacity: 0.22; }
-  100% { opacity: 0; transform: translate(3.4cqw, -8.5cqw) scale(2.6); }
+@keyframes hh-lights {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 @keyframes hh-copy-in {
-  from { opacity: 0; translate: 0 10px; }
-  to { opacity: 1; translate: 0 0; }
-}
-
-/* Phones and upright tablets: the whole house and its door, with open snow beneath and the sky above. */
-@media (max-aspect-ratio: 1/1) {
-  .hh-hero {
-    --lift: calc(var(--hero-h) * 0.06);
-  }
-  .hh-hero__ground {
-    display: block;
-  }
+  from { opacity: 0; transform: translate3d(0, 10px, 0); }
+  to { opacity: 1; transform: none; }
 }
 @media (max-width: 600px) {
-  .hh-hero {
-    --hero-h: max(100svh, 620px);
-  }
   .hh-hero__copy {
-    top: 70px;
+    top: 76px;
   }
   .hh-hero__eyebrow {
     font-size: 10px;
@@ -345,10 +179,15 @@
 .hh-page .light-nav:is(.light-nav--inverse, :not(.light-nav--scrolled)) .light-nav__menu span {
   background: #f3efe6;
 }
+/* No glass blur behind the navigation on this page: it would be redrawn on every frame of the walk. */
+.hh-page .light-nav__links {
+  backdrop-filter: none;
+  background: rgba(240, 240, 236, 0.94);
+}
 @media (min-width: 901px) {
   .hh-page .light-nav:is(.light-nav--inverse, :not(.light-nav--scrolled)) .light-nav__links {
     border-color: rgba(243, 239, 230, 0.2);
-    background: rgba(11, 26, 51, 0.36);
+    background: rgba(11, 26, 51, 0.62);
     box-shadow: none;
   }
   .hh-page .light-nav:is(.light-nav--inverse, :not(.light-nav--scrolled)) .light-nav__links a {
@@ -393,28 +232,27 @@
   background: #0b1a33;
   font-family: var(--font-display);
 }
+/* Only the room you are in and the one ahead are drawn; pictures further on are not loaded yet. */
 .hh-tour__scene {
   position: absolute;
   inset: 0;
+  display: none;
   overflow: hidden;
-  will-change: clip-path;
 }
-.hh-tour__scene--facade .hh-hero {
-  transform-origin: 0 0;
-  will-change: transform;
-}
-.hh-house__way {
-  position: absolute;
-  pointer-events: none;
+.hh-tour__scene.is-ready {
+  display: block;
 }
 .hh-room {
   background: #1a1410;
 }
-.hh-room__layer,
-.hh-room__fore {
+.hh-room__layer {
   position: absolute;
   inset: 0;
   transform-origin: 0 0;
+}
+/* Layers are promoted only while the camera is walking. */
+.is-moving .hh-room__layer,
+.is-moving .hh-tour__leaf img {
   will-change: transform;
 }
 .hh-room__img {
@@ -429,14 +267,8 @@
 .hh-room__img--still {
   display: none;
 }
-/* The near floor is a second copy of the room that the camera passes faster than the far wall. */
-.hh-room__fore {
-  mask-image: linear-gradient(to bottom, transparent 70%, #000 92%);
-  pointer-events: none;
-}
 .hh-tour__scene--snow .hh-room__layer {
-  background-repeat: no-repeat;
-  background-size: 100% 100%;
+  background: linear-gradient(to bottom, #122949, #5d7899 86%, #8fa3c4 88.5%, #7b8fb3 93%, #657ca1);
 }
 .hh-tour__leaf {
   position: absolute;
@@ -450,7 +282,6 @@
   left: 0;
   max-width: none;
   transform-origin: 0 0;
-  will-change: transform;
 }
 /* A little shade under the navigation, so it stays readable in the pale rooms. */
 .hh-tour__shade {
@@ -473,7 +304,6 @@
   max-width: 300px;
   color: var(--paper);
   opacity: 0;
-  will-change: opacity, transform;
 }
 .hh-room__copy::before {
   content: "";
@@ -485,7 +315,7 @@
 }
 .hh-room__copy h2 {
   margin: 0;
-  font-size: clamp(34px, 4.6vw, 68px);
+  font-size: clamp(30px, 3.4vw, 52px);
   font-weight: 200;
   font-stretch: 112%;
   line-height: 1.04;
@@ -493,20 +323,41 @@
   text-transform: uppercase;
 }
 .hh-room__copy em {
+  display: block;
+  margin-top: 0.05em;
   font-family: "Source Serif 4", Georgia, serif;
+  font-size: 1.7em;
   font-style: italic;
   font-weight: 400;
+  line-height: 1.05;
   letter-spacing: 0;
   text-transform: none;
-  font-size: 1.16em;
 }
-.hh-room__copy p {
+.hh-room__copy p,
+.hh-lines {
   margin: 22px 0 0;
-  max-width: 250px;
+  padding: 0;
+  max-width: 270px;
+  list-style: none;
   font-size: 12.5px;
   font-weight: 400;
   line-height: 1.75;
   letter-spacing: 0.05em;
+}
+.hh-lines li + li {
+  margin-top: 6px;
+}
+/* The same panel in every room, on its calm wall: left by default, right where the left wall is busy. */
+.hh-room .hh-room__copy {
+  top: 30svh;
+  left: 4.5vw;
+  width: min(330px, 30vw);
+}
+.hh-room--dining .hh-room__copy,
+.hh-room--studio .hh-room__copy,
+.hh-room--stair .hh-room__copy {
+  right: 4.5vw;
+  left: auto;
 }
 .hh-room--living .hh-room__copy,
 .hh-room--mudroom .hh-room__copy,
@@ -515,92 +366,12 @@
   --veil: rgba(250, 243, 228, 0.5);
   color: var(--ink);
 }
-.hh-room--living .hh-room__copy {
-  top: 19svh;
-  left: 4.5vw;
-  max-width: 250px;
-}
-.hh-facts {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-size: 12px;
-  line-height: 1.6;
-  letter-spacing: 0.05em;
-}
-.hh-facts li + li {
-  margin-top: clamp(14px, 2.6svh, 26px);
-}
-.hh-facts b {
-  display: block;
-  font-size: clamp(30px, 3.7vw, 56px);
-  font-weight: 200;
-  font-stretch: 112%;
-  line-height: 1.05;
-  letter-spacing: 0.06em;
-}
-.hh-facts li:nth-child(n + 3) b {
-  font-size: clamp(20px, 2.1vw, 30px);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  line-height: 1.3;
-}
-.hh-room--dining .hh-room__copy {
-  --veil: rgba(70, 22, 8, 0.5);
-  top: 36svh;
-  right: 4.5vw;
-  text-align: right;
-}
-.hh-room--dining .hh-room__copy p {
-  margin-left: auto;
-}
-.hh-room--salon .hh-room__copy {
-  --veil: rgba(6, 22, 12, 0.5);
-  top: 30svh;
-  left: 4.5vw;
-  max-width: 330px;
-}
-.hh-room--salon .hh-room__copy h2 {
-  font-size: clamp(30px, 3.4vw, 52px);
-}
-.hh-room--salon .hh-room__copy em {
-  display: block;
-  font-size: 1.7em;
-  margin-top: 0.05em;
-}
-.hh-room--studio .hh-room__copy {
-  --veil: rgba(8, 16, 34, 0.5);
-  top: 34svh;
-  right: 7vw;
-  width: 260px;
-  text-align: center;
-}
-.hh-room--studio .hh-room__copy h2 {
-  margin-right: -0.2em;
-  font-size: clamp(30px, 3.2vw, 46px);
-}
-.hh-room--studio .hh-room__copy p {
-  margin-inline: auto;
-}
-.hh-room--mudroom .hh-room__copy {
-  top: 24svh;
-  left: 5vw;
-}
-.hh-room--mudroom .hh-room__copy em {
-  font-size: clamp(54px, 6.6vw, 104px);
-  line-height: 1;
-}
-.hh-room--mudroom .hh-room__copy p {
-  margin-top: 14px;
-}
-.hh-room--stair .hh-room__copy {
-  top: 15svh;
-  right: 5vw;
-  text-align: right;
-}
-.hh-room--stair .hh-room__copy h2 {
-  font-size: clamp(26px, 2.8vw, 42px);
-}
+.hh-room--living .hh-room__copy { top: 22svh; }
+.hh-room--dining .hh-room__copy { --veil: rgba(70, 22, 8, 0.5); }
+.hh-room--salon .hh-room__copy { --veil: rgba(6, 22, 12, 0.5); }
+.hh-room--studio .hh-room__copy { --veil: rgba(8, 16, 34, 0.5); }
+.hh-room--mudroom .hh-room__copy { top: 24svh; }
+.hh-room--stair .hh-room__copy { top: 14svh; }
 .hh-steps {
   margin: 0;
   padding: 0;
@@ -625,8 +396,6 @@
 }
 .hh-room--door .hh-room__copy {
   top: 20svh;
-  left: 5vw;
-  max-width: 290px;
 }
 .hh-room--door .hh-room__copy h2 {
   font-size: clamp(17px, 1.7vw, 24px);
@@ -660,7 +429,6 @@
   opacity: 0;
   visibility: hidden;
   transition: opacity 400ms ease, visibility 400ms;
-  filter: drop-shadow(0 0 3px rgba(10, 10, 14, 0.75));
 }
 .is-inside .hh-plan,
 .is-inside .hh-tour__apply {
@@ -679,6 +447,14 @@
 }
 .hh-plan__svg--strip {
   display: none;
+}
+/* A soft dark patch behind the plan keeps its fine lines readable in the pale rooms. */
+.hh-plan::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -22px -26px;
+  background: radial-gradient(closest-side, rgba(14, 14, 20, 0.5), transparent);
 }
 .hh-plan__room,
 .hh-plan__way,
@@ -726,6 +502,7 @@ circle.hh-plan__room {
   padding: 6px 0 4px;
   border-bottom: 1px solid currentColor;
   color: var(--paper);
+  text-shadow: 0 0 8px rgba(10, 10, 14, 0.9), 0 0 2px rgba(10, 10, 14, 0.9);
   font-size: 11px;
   font-weight: 500;
   letter-spacing: 0.26em;
@@ -761,27 +538,15 @@ circle.hh-plan__room {
   .hh-room--salon .hh-room__copy { --veil: rgba(6, 22, 12, 0.74); }
   .hh-room--studio .hh-room__copy { --veil: rgba(8, 16, 34, 0.74); }
   .hh-room__copy h2 {
-    font-size: 32px;
+    font-size: 26px;
   }
   .hh-room__copy p,
-  .hh-tour .hh-room--dining .hh-room__copy p,
-  .hh-tour .hh-room--studio .hh-room__copy p {
+  .hh-lines {
     margin: 12px 0 0;
-    max-width: 280px;
+    max-width: 290px;
   }
-  .hh-facts {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px 18px;
-  }
-  .hh-facts li + li {
-    margin-top: 0;
-  }
-  .hh-facts b {
-    font-size: 30px;
-  }
-  .hh-facts li:nth-child(n + 3) b {
-    font-size: 15px;
+  .hh-lines li + li {
+    margin-top: 2px;
   }
   .hh-room--door .hh-room__copy h2 {
     font-size: 15px;
@@ -863,38 +628,27 @@ circle.hh-plan__room {
   background: #fff;
 }
 
-/* Reduced motion: one complete, fully lit still picture. */
-@media (prefers-reduced-motion: reduce) {
-  .hh-hero *,
-  .hh-hero *::before,
-  .hh-hero *::after {
-    animation: none !important;
-    transition: none !important;
-  }
-  .hh-hero__world,
-  .hh-hero__drift {
-    translate: none;
-  }
-  .hh-house__night,
-  .hh-hero__snow {
-    display: none;
-  }
-  .hh-smoke i {
-    opacity: calc(0.4 - var(--i) * 0.07);
-    transform: translate(calc(var(--i) * 0.7cqw), calc(var(--i) * -1.7cqw)) scale(calc(0.6 + var(--i) * 0.4));
-  }
-}
-
-/* Reduced motion, the tour: the same rooms as calm full-screen stills, one after another. */
+/* Reduced motion: the street fully lit, then the same rooms as calm full-screen stills, one after another. */
 @media (prefers-reduced-motion: reduce) {
   :root:has(.hh-page) {
     scroll-behavior: auto;
+  }
+  .hh-street--lit,
+  .hh-hero__copy {
+    animation: none;
+  }
+  .hh-street {
+    object-fit: cover;
+    object-position: 50% 88%;
+  }
+  .hh-hero__snow {
+    display: none;
   }
   .hh-tour {
     height: auto;
   }
   .hh-tour__anchor {
-    top: calc(max(100svh, 680px) + var(--n) * 100svh);
+    top: calc((var(--n) + 1) * 100svh);
   }
   .hh-tour__stage {
     position: static;
@@ -903,10 +657,8 @@ circle.hh-plan__room {
   }
   .hh-tour__scene {
     position: relative;
+    display: block;
     height: 100svh;
-  }
-  .hh-tour__scene--facade {
-    height: auto;
   }
   .hh-tour__scene--snow {
     height: 40svh;
@@ -914,7 +666,6 @@ circle.hh-plan__room {
   .hh-room__copy {
     opacity: 1;
   }
-  .hh-room__fore,
   .hh-tour__leaf,
   .hh-plan,
   .hh-tour__apply,

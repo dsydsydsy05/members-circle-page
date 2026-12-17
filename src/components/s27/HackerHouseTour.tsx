@@ -2,7 +2,6 @@ import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { HouseScene } from "./HackerHouseScene";
 import { DOOR_LEAF, OPENINGS, type Opening } from "./hacker-house-tour-data";
 import { S27_PROGRAMS } from "@/lib/s27-programs";
-import backdrop from "@/assets/hacker-house/backdrop.png";
 import living from "@/assets/hacker-house/tour/living-1536.webp";
 import livingSmall from "@/assets/hacker-house/tour/living-960.webp";
 import dining from "@/assets/hacker-house/tour/dining-1536.webp";
@@ -42,12 +41,14 @@ const ROOMS: Room[] = [
     opening: OPENINGS.living,
     alt: "The empty living room: flowing sand-coloured plaster, a fire in a sculpted fireplace, snow outside the windows.",
     copy: (
-      <ul className="hh-facts">
-        <li><b>7–9</b> founders</li>
-        <li><b>12</b> months from May 2027</li>
-        <li><b>Newton, MA,</b> minutes from Boston</li>
-        <li><b>about $2,000</b> a month: room, 5 dinners a week, studio, programming</li>
-      </ul>
+      <>
+        <h2>7–9 <em>founders</em></h2>
+        <ul className="hh-lines">
+          <li>12 months from May 2027</li>
+          <li>Newton, MA, minutes from Boston</li>
+          <li>about $2,000 a month: room, 5 dinners a week, studio, programming</li>
+        </ul>
+      </>
     ),
   },
   {
@@ -59,7 +60,7 @@ const ROOMS: Room[] = [
     alt: "The empty dining room: terracotta plaster and a long wooden table set for nine.",
     copy: (
       <>
-        <h2>Dinner</h2>
+        <h2><em>Dinner</em></h2>
         <p>A private chef, Monday to Friday. Once a week, Boston founders and operators join.</p>
       </>
     ),
@@ -87,7 +88,7 @@ const ROOMS: Room[] = [
     alt: "The empty studio: ink-blue plaster, a camera on a tripod, lights and audio gear in amber light.",
     copy: (
       <>
-        <h2>Studio</h2>
+        <h2><em>Studio</em></h2>
         <p>$20,000+ in cameras, lighting and audio. We film life in the house; being on camera is optional.</p>
       </>
     ),
@@ -121,7 +122,7 @@ const ROOMS: Room[] = [
     src: doorOpen,
     small: doorOpenSmall,
     opening: OPENINGS.door,
-    alt: "The entrance hall seen from inside, with the green front door.",
+    alt: "The entrance hall seen from inside: a carved wooden front door set deep in the curved wall.",
     copy: (
       <>
         <h2>Any industry. Any school, or none. Any age, 18+ to sign the lease.</h2>
@@ -202,13 +203,29 @@ function Plan({ variant }: { variant: "plan" | "strip" }) {
 
 /* ------------------------------------------------------------------ Camera maths */
 type View = { s: number; x: number; y: number };
-type Geo = { pts: Point[]; cx: number; cy: number; w: number; h: number; pan: number };
+type Geo = {
+  pts: Point[];
+  cx: number;
+  cy: number;
+  w: number;
+  h: number;
+  pan: number;
+  /** Scale and anchor point of this scene when it is first seen through the doorway before it. */
+  glimpse: number;
+  ax: number;
+  ay: number;
+};
 const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
 const smooth = (value: number) => {
   const t = clamp01(value);
   return t * t * t * (t * (t * 6 - 15) + 10);
 };
-const MIN_VIEW = 0.42;
+/** Source sizes of the scenes, facade first, snow last; the staircase is seen as its lower two thirds. */
+const SOURCES: { w: number; h: number }[] = [
+  OPENINGS.facade,
+  ...ROOMS.map((room) => (room.id === "stair" ? { w: room.opening.w, h: Math.floor(room.opening.w * 0.66) } : room.opening)),
+  { w: 1536, h: 1024 },
+];
 
 export function HackerHouseTour() {
   const tourRef = useRef<HTMLDivElement>(null);
@@ -219,13 +236,10 @@ export function HackerHouseTour() {
     const stage = stageRef.current;
     if (!tour || !stage) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const hero = stage.querySelector<HTMLElement>(".hh-hero");
-    const heroCopy = stage.querySelector<HTMLElement>(".hh-hero__copy");
-    const way = stage.querySelector<HTMLElement>(".hh-house__way");
     const scenes = Array.from(stage.querySelectorAll<HTMLElement>(".hh-tour__scene"));
     const layers = scenes.map((scene) => scene.querySelector<HTMLElement>(".hh-room__layer"));
-    const fores = scenes.map((scene) => scene.querySelector<HTMLElement>(".hh-room__fore"));
     const copies = scenes.map((scene) => scene.querySelector<HTMLElement>(".hh-room__copy"));
+    const heroFade = stage.querySelector<HTMLElement>("[data-fade]");
     const steps = Array.from(stage.querySelectorAll<HTMLElement>(".hh-step"));
     const leafWrap = stage.querySelector<HTMLElement>(".hh-tour__leaf");
     const leaf = leafWrap?.querySelector<HTMLElement>("img") ?? null;
@@ -235,11 +249,10 @@ export function HackerHouseTour() {
         const before = route[index - 1];
         return before ? Math.hypot(point[0] - before[0], point[1] - before[1]) : 0;
       });
-      const total = lengths.reduce((sum, value) => sum + value, 0) || 1;
       return {
         route,
         lengths,
-        total,
+        total: lengths.reduce((sum, value) => sum + value, 0) || 1,
         dot: svg.querySelector<SVGCircleElement>(".hh-plan__dot"),
         walked: svg.querySelector<SVGPathElement>(".hh-plan__walked"),
         marks: Array.from(svg.querySelectorAll<SVGElement>("[data-room]")),
@@ -250,30 +263,39 @@ export function HackerHouseTour() {
     let vh = 0;
     let line = DESKTOP_TIMELINE;
     let geo: (Geo | null)[] = [];
-    let heroView: View = { s: 1, x: 0, y: 0 };
     let leafBox = { x: 0, y: 0 };
     let current = -1;
     let target = 0;
     let frame = 0;
     let heroOff = false;
+    let shown = -2;
+    let moving = false;
+    let inside = false;
+    let room = -1;
 
     const layout = () => {
       vw = stage.clientWidth;
       vh = stage.clientHeight;
       const phone = vw <= 760;
       line = phone ? PHONE_TIMELINE : DESKTOP_TIMELINE;
-      geo = scenes.map(() => null);
-      ROOMS.forEach((room, index) => {
-        const scene = scenes[index + 1];
-        if (!scene) return;
-        const { opening } = room;
+      const scales: number[] = [];
+      const widths: number[] = [];
+      geo = scenes.map((scene, index) => {
+        const opening = index === 0 ? OPENINGS.facade : ROOMS[index - 1]?.opening;
+        if (!opening) {
+          // The snow outside: no picture, the scene simply fills the screen.
+          scales[index] = vw / 1536;
+          widths[index] = vw;
+          return { pts: [], cx: vw / 2, cy: vh / 2, w: vw, h: vh, pan: 0, glimpse: 1, ax: vw / 2, ay: vh / 2 };
+        }
+        const id = index === 0 ? "facade" : ROOMS[index - 1]?.id;
         const [bx, by, bw, bh] = opening.box;
         let w: number;
         let h: number;
         let top: number;
         let pan = 0;
         let focus = bx + bw / 2;
-        if (room.id === "stair") {
+        if (id === "stair") {
           // Tall picture: wide enough to fill the screen, high enough to climb.
           w = Math.max(vw, vh);
           h = (w * opening.h) / opening.w;
@@ -284,7 +306,8 @@ export function HackerHouseTour() {
           const scale = Math.max(vw / opening.w, vh / opening.h);
           w = opening.w * scale;
           h = opening.h * scale;
-          top = (vh - h) / 2;
+          // The street keeps its pavement: only a little of the road is cropped, the rest comes off the sky.
+          top = id === "facade" ? Math.min(0, vh - h + Math.min(h - vh, h * 0.09)) : (vh - h) / 2;
         }
         const left = Math.min(0, Math.max(vw - w, vw / 2 - focus * w));
         scene.querySelectorAll<HTMLElement>(".hh-room__img").forEach((img) => {
@@ -293,86 +316,53 @@ export function HackerHouseTour() {
           img.style.left = `${left}px`;
           img.style.top = `${top}px`;
         });
-        const pts = opening.poly.map(([x, y]): Point => [left + x * w, top + y * h]);
-        geo[index + 1] = { pts, cx: left + (bx + bw / 2) * w, cy: top + (by + bh / 2) * h, w: bw * w, h: bh * h, pan };
-        if (room.id === "stair") {
+        if (id === "stair") {
           steps.forEach((step) => {
             step.style.left = `${left + Number(step.dataset["x"] ?? 0) * w}px`;
             step.style.top = `${top + Number(step.dataset["y"] ?? 0) * h}px`;
           });
         }
-        if (room.id === "door" && leaf) {
+        if (id === "door" && leaf) {
           leaf.style.width = `${DOOR_LEAF[2] * w}px`;
           leaf.style.height = `${DOOR_LEAF[3] * h}px`;
           leafBox = { x: left + DOOR_LEAF[0] * w, y: top + DOOR_LEAF[1] * h };
         }
+        scales[index] = w / opening.w;
+        widths[index] = w;
+        return {
+          pts: opening.poly.map(([x, y]): Point => [left + x * w, top + y * h]),
+          cx: left + (bx + bw / 2) * w,
+          cy: top + (by + bh / 2) * h,
+          w: bw * w,
+          h: bh * h,
+          pan,
+          glimpse: 1,
+          ax: left + w / 2,
+          ay: id === "stair" ? top + h - w * 0.33 : top + h / 2,
+        };
+      });
+      // How large each scene is when first seen through the doorway before it: the size it is painted into that room.
+      geo.forEach((scene, index) => {
+        const before = index === 1 ? OPENINGS.facade : ROOMS[index - 2]?.opening;
+        const source = SOURCES[index];
+        if (!scene || !before || !source || index === 0) return;
+        const ow = before.box[2] * before.w;
+        const oh = before.box[3] * before.h;
+        const k =
+          index === 1
+            ? 2.2 * Math.max(ow / source.w, oh / source.h)
+            : Math.max((0.42 * before.w) / source.w, (1.25 * ow) / source.w, (1.25 * oh) / source.h);
+        scene.glimpse = (k * source.w * (scales[index - 1] ?? 1)) / (widths[index] ?? vw);
       });
     };
 
-    /** The facade's doorway is a lit window; it drifts with the hero's own slow motion, so it is measured live. */
-    const measureFacade = (): Geo | null => {
-      if (!way) return null;
-      const rect = way.getBoundingClientRect();
-      const frameBox = stage.getBoundingClientRect();
-      const w = rect.width / heroView.s;
-      const h = rect.height / heroView.s;
-      if (w < 1 || h < 1) return null;
-      const x = (rect.left - frameBox.left - heroView.x) / heroView.s;
-      const y = (rect.top - frameBox.top - heroView.y) / heroView.s;
-      // A clean arch slightly inside the glow, so the edge of the way in is one smooth curve.
-      const rx = (w / 2) * 0.86;
-      const mx = x + w / 2;
-      const base = y + h * 0.97;
-      const spring = y + h * 0.5;
-      const pts: Point[] = [[mx + rx, base]];
-      for (let k = 0; k <= 28; k += 1) {
-        const a = (Math.PI * k) / 28;
-        pts.push([mx + rx * Math.cos(a), spring - (spring - y - h * 0.05) * Math.sin(a)]);
-      }
-      pts.push([mx - rx, base]);
-      return { pts, cx: mx, cy: y + h / 2, w: rx * 2, h: h * 0.92, pan: 0 };
-    };
-
-    /** How the next room sits inside a doorway: centred on it, large enough to fill it, never smaller than a glimpse. */
-    const inside = (parent: View, opening: Geo): View => {
-      const cx = parent.x + parent.s * opening.cx;
-      const cy = parent.y + parent.s * opening.cy;
-      const fill = 1.08 * Math.max((parent.s * opening.w) / vw, (parent.s * opening.h) / vh);
-      const screen = 1 + 2 * Math.max(Math.abs(cx - vw / 2) / vw, Math.abs(cy - vh / 2) / vh);
-      const s = Math.min(Math.max(MIN_VIEW * Math.min(parent.s, 1), fill), screen);
-      return { s, x: cx - (s * vw) / 2, y: cy - (s * vh) / 2 };
-    };
     const css = (view: View) => `translate3d(${view.x.toFixed(2)}px,${view.y.toFixed(2)}px,0) scale(${view.s.toFixed(5)})`;
     const outline = (view: View, opening: Geo) => {
       const cx = view.x + view.s * opening.cx;
       const cy = view.y + view.s * opening.cy;
       return `polygon(${opening.pts
-        .map(([px, py]) => {
-          const x = view.x + view.s * px;
-          const y = view.y + view.s * py;
-          return `${(cx + (x - cx) * 1.03).toFixed(1)}px ${(cy + (y - cy) * 1.03).toFixed(1)}px`;
-        })
+        .map(([px, py]) => `${(cx + (view.x + view.s * px - cx) * 1.03).toFixed(1)}px ${(cy + (view.y + view.s * py - cy) * 1.03).toFixed(1)}px`)
         .join(",")})`;
-    };
-
-    const span = (view: View, opening: Geo) => {
-      const cx = view.x + view.s * opening.cx;
-      const cy = view.y + view.s * opening.cy;
-      const hw = (view.s * opening.w) / 2;
-      const hh = (view.s * opening.h) / 2;
-      return [cx - hw, cy - hh, cx + hw, cy + hh] as const;
-    };
-    let seen: (View | null)[] = [];
-    /** A room two doorways ahead is only drawn when its doorway lies inside the doorway before it. */
-    const nested = (j: number) => {
-      const near = seen[j - 2];
-      const far = seen[j - 1];
-      const nearGeo = geo[j - 2];
-      const farGeo = geo[j - 1];
-      if (!near || !far || !nearGeo || !farGeo) return false;
-      const a = span(near, nearGeo);
-      const b = span(far, farGeo);
-      return b[0] >= a[0] - 2 && b[1] >= a[1] - 2 && b[2] <= a[2] + 2 && b[3] <= a[3] + 2;
     };
 
     const render = (u: number) => {
@@ -383,93 +373,93 @@ export function HackerHouseTour() {
       const q = clamp01((u - start) / hold);
       const t = i < SCENE_COUNT - 1 ? clamp01((u - start - hold) / line.walk) : 0;
       const e = smooth(t);
-      if (i === 0) geo[0] = measureFacade();
-
-      const views: (View | null)[] = scenes.map(() => null);
       const here = geo[i];
+      const next = geo[i + 1];
+
+      // The room we are in and, during a walk, the room beyond its doorway.
       let active: View = { s: 1, x: 0, y: (here?.pan ?? 0) * q };
-      let foreView = active;
-      if (t > 0 && here) {
+      let beyond: View | null = null;
+      if (t > 0 && here && next) {
         const full = 1.9 * Math.max(vw / here.w, vh / here.h);
         const arrive = 1 - (1 - e) * (1 - e);
         const cx = here.cx + (vw / 2 - here.cx) * arrive;
         const cy = here.cy + here.pan + (vh / 2 - here.cy - here.pan) * arrive;
         const s = full ** e;
-        const near = full ** (e * 1.22);
         active = { s, x: cx - s * here.cx, y: cy - s * here.cy };
-        foreView = { s: near, x: cx - near * here.cx, y: cy - near * here.cy };
-      }
-      views[i] = active;
-      for (let j = i + 1; j <= i + 2 && j < SCENE_COUNT; j += 1) {
-        const parent = views[j - 1];
-        const opening = geo[j - 1];
-        views[j] = parent && opening ? inside(parent, opening) : null;
+        const fill = 1.08 * Math.max((s * here.w) / vw, (s * here.h) / vh);
+        const screen = 1 + 2.2 * Math.max(Math.abs(cx - vw / 2) / vw, Math.abs(cy - vh / 2) / vh);
+        const g = Math.min(Math.max(next.glimpse, fill), screen);
+        const ax = next.ax + (vw / 2 - next.ax) * e;
+        const ay = next.ay + (vh / 2 - next.ay) * e;
+        beyond = { s: g, x: cx - g * ax, y: cy - g * ay };
       }
 
-      seen = views;
+      if (i + 1 > shown) {
+        // Pictures load one room ahead.
+        shown = i + 1;
+        scenes.forEach((scene, j) => scene.classList.toggle("is-ready", j <= shown));
+      }
+      if (moving !== t > 0) {
+        moving = t > 0;
+        stage.classList.toggle("is-moving", moving);
+      }
       scenes.forEach((scene, j) => {
-        const view = views[j];
-        if (!view || (j === i + 2 && !nested(j))) {
-          scene.style.visibility = "hidden";
+        const view = j === i ? active : j === i + 1 ? beyond : null;
+        if (!view) {
+          if (scene.style.visibility !== "hidden") scene.style.visibility = "hidden";
           return;
         }
         scene.style.visibility = "visible";
-        const parent = views[j - 1];
-        const opening = geo[j - 1];
-        scene.style.clipPath = j > i && parent && opening ? outline(parent, opening) : "none";
-        scene.style.opacity = i === 0 && j > 0 ? String(clamp01((t - 0.02) / 0.16)) : "1";
-        if (j === 0) {
-          if (hero) hero.style.transform = view.s === 1 && view.x === 0 && view.y === 0 ? "" : css(view);
-          heroView = view;
-        } else {
-          const layer = layers[j];
-          const fore = fores[j];
-          if (layer) layer.style.transform = css(view);
-          if (fore) fore.style.transform = css(j === i ? foreView : view);
-        }
+        scene.style.clipPath = j > i && here ? outline(active, here) : "none";
+        scene.style.opacity = i === 0 && j === 1 ? smooth((t - 0.02) / 0.16).toFixed(3) : "1";
+        const layer = layers[j];
+        if (layer) layer.style.transform = view.s === 1 && view.x === 0 && view.y === 0 ? "none" : css(view);
         const copy = copies[j];
         if (copy) {
-          const shown = j === i && t === 0 ? smooth(q / 0.14) * (1 - smooth((q - 0.86) / 0.14)) : 0;
-          copy.style.opacity = shown.toFixed(3);
-          copy.style.transform = `translate3d(0,${((1 - shown) * 14).toFixed(1)}px,0)`;
-          copy.style.pointerEvents = shown > 0.5 ? "auto" : "none";
+          const alpha = j === i && t === 0 ? smooth(q / 0.14) * (1 - smooth((q - 0.86) / 0.14)) : 0;
+          copy.style.opacity = alpha.toFixed(3);
+          copy.style.transform = `translate3d(0,${((1 - alpha) * 14).toFixed(1)}px,0)`;
+          copy.style.pointerEvents = alpha > 0.5 ? "auto" : "none";
         }
       });
-      if (heroCopy) heroCopy.style.opacity = i === 0 ? (1 - smooth(t / 0.14)).toFixed(3) : "0";
-      const off = i > 1;
-      if (hero && off !== heroOff) {
+      if (heroFade) {
+        const alpha = i === 0 ? 1 - smooth(t / 0.14) : 0;
+        heroFade.style.opacity = alpha.toFixed(3);
+        heroFade.style.pointerEvents = alpha > 0.5 ? "" : "none";
+      }
+      const off = i > 0 || t > 0.14;
+      const facade = scenes[0];
+      if (facade && off !== heroOff) {
         heroOff = off;
-        hero.dataset["off"] = off ? "1" : "0";
-        hero.dispatchEvent(new Event("hh:toggle"));
+        facade.dataset["off"] = off ? "1" : "0";
+        facade.dispatchEvent(new Event("hh:toggle"));
       }
 
       // Staircase: each step appears as its landing comes into view.
-      const stairView = views[6];
       steps.forEach((step) => {
-        if (i !== 6 || !stairView) {
-          step.style.opacity = "0";
+        if (i !== 6) {
+          if (step.style.opacity !== "0") step.style.opacity = "0";
           return;
         }
-        const y = (stairView.y + stairView.s * parseFloat(step.style.top || "0")) / vh;
+        const y = (active.y + active.s * parseFloat(step.style.top || "0")) / vh;
         const low = vw <= 760 ? 0.62 : 0.86;
         step.style.opacity = (smooth((y - 0.27) / 0.1) * (1 - smooth((y - low) / 0.08)) * (1 - smooth(t / 0.12))).toFixed(3);
       });
 
-      // The green door: its leaf swings inwards as the camera reaches it.
-      const doorView = views[7];
+      // The front door: its leaf swings inwards as the camera reaches it.
+      const doorView = i === 7 ? active : i === 6 ? beyond : null;
       if (leafWrap && leaf) {
-        if (doorView && scenes[7]?.style.visibility !== "hidden") {
+        if (doorView) {
           const swing = i === 7 ? (t > 0 ? 8 + 76 * smooth(t / 0.5) : 8 * smooth((q - 0.72) / 0.28)) : 0;
-          leaf.style.opacity = i === 7 ? (1 - smooth((t - 0.4) / 0.14)).toFixed(3) : "1";
           leafWrap.style.visibility = "visible";
           leafWrap.style.clipPath = scenes[7]?.style.clipPath ?? "none";
+          leaf.style.opacity = i === 7 ? (1 - smooth((t - 0.4) / 0.14)).toFixed(3) : "1";
           leaf.style.transform = `translate3d(${(doorView.x + doorView.s * leafBox.x).toFixed(2)}px,${(doorView.y + doorView.s * leafBox.y).toFixed(2)}px,0) scale(${doorView.s.toFixed(5)}) perspective(1100px) rotateY(${(-swing).toFixed(2)}deg)`;
-        } else leafWrap.style.visibility = "hidden";
+        } else if (leafWrap.style.visibility !== "hidden") leafWrap.style.visibility = "hidden";
       }
 
       // Floor plan: the walked line and the dot.
       const at = Math.min(SCENE_COUNT - 1, i + e);
-      const room = Math.round(at);
       plans.forEach((plan) => {
         const index = Math.floor(at);
         const from = plan.route[index];
@@ -482,11 +472,19 @@ export function HackerHouseTour() {
         for (let k = 1; k <= index; k += 1) walked += plan.lengths[k] ?? 0;
         walked += (plan.lengths[index + 1] ?? 0) * part;
         plan.walked?.setAttribute("stroke-dashoffset", (1 - walked / plan.total).toFixed(4));
-        plan.marks.forEach((mark) => mark.classList.toggle("is-here", Number(mark.dataset["room"]) === room));
       });
-      stage.classList.toggle("is-inside", u > (line.starts[1] ?? 0) - line.walk * 0.45 && !(i === 7 && t > 0.55) && i < 8);
+      if (Math.round(at) !== room) {
+        room = Math.round(at);
+        plans.forEach((plan) => plan.marks.forEach((mark) => mark.classList.toggle("is-here", Number(mark.dataset["room"]) === room)));
+      }
+      const within = u > (line.starts[1] ?? 0) - line.walk * 0.45 && !(i === 7 && t > 0.55) && i < 8;
+      if (within !== inside) {
+        inside = within;
+        stage.classList.toggle("is-inside", inside);
+      }
     };
 
+    // One animation frame loop: it runs only while the eased position is still catching up with the scroll.
     const tick = () => {
       frame = 0;
       const gap = target - current;
@@ -496,7 +494,9 @@ export function HackerHouseTour() {
     };
     const onScroll = () => {
       if (reduced.matches || !vh) return;
-      target = Math.min(line.total, Math.max(0, -tour.getBoundingClientRect().top / vh));
+      const next = Math.min(line.total, Math.max(0, -tour.getBoundingClientRect().top / vh));
+      if (next === target && current >= 0) return;
+      target = next;
       if (current < 0) current = target;
       if (!frame) frame = requestAnimationFrame(tick);
     };
@@ -505,16 +505,16 @@ export function HackerHouseTour() {
       scenes.forEach((scene, j) => {
         clear(scene, "visibility", "clip-path", "opacity");
         clear(layers[j], "transform");
-        clear(fores[j], "transform");
         clear(copies[j], "opacity", "transform", "pointer-events");
         scene.querySelectorAll<HTMLElement>(".hh-room__img").forEach((img) => clear(img, "width", "height", "left", "top"));
       });
       steps.forEach((step) => clear(step, "left", "top", "opacity"));
-      clear(hero, "transform");
-      clear(heroCopy, "opacity");
+      clear(heroFade, "opacity", "pointer-events");
       clear(leafWrap, "visibility", "clip-path");
       clear(leaf, "opacity", "transform", "width", "height");
-      stage.classList.remove("is-inside");
+      stage.classList.remove("is-inside", "is-moving");
+      inside = false;
+      moving = false;
     };
     const start = () => {
       if (frame) cancelAnimationFrame(frame);
@@ -525,6 +525,7 @@ export function HackerHouseTour() {
       }
       layout();
       current = -1;
+      target = -1;
       onScroll();
     };
 
@@ -557,7 +558,7 @@ export function HackerHouseTour() {
         </span>
       ))}
       <div ref={stageRef} className="hh-tour__stage">
-        <div className="hh-tour__scene hh-tour__scene--facade">
+        <div className="hh-tour__scene hh-tour__scene--facade is-ready">
           <HouseScene />
         </div>
         {ROOMS.map((room) => (
@@ -571,7 +572,7 @@ export function HackerHouseTour() {
                 alt={room.alt}
                 width={room.opening.w}
                 height={room.opening.h}
-                loading={room.id === "living" || room.id === "dining" ? "eager" : "lazy"}
+                loading="lazy"
                 decoding="async"
               />
               {room.id === "door" ? (
@@ -587,19 +588,14 @@ export function HackerHouseTour() {
                 </ol>
               ) : null}
             </div>
-            {room.id === "stair" ? null : (
-              <div className="hh-room__fore" aria-hidden="true">
-                <img className="hh-room__img" src={room.src} srcSet={`${room.small} 960w, ${room.src} ${room.opening.w}w`} sizes="max(100vw, 150svh)" alt="" loading="lazy" decoding="async" />
-              </div>
-            )}
             <div className="hh-room__copy">{room.copy}</div>
           </section>
         ))}
         <div className="hh-tour__scene hh-tour__scene--snow" aria-hidden="true">
-          <div className="hh-room__layer" style={{ backgroundImage: `url(${backdrop})` }} />
+          <div className="hh-room__layer" />
         </div>
         <div className="hh-tour__leaf" aria-hidden="true">
-          <img src={doorLeaf} alt="" decoding="async" />
+          <img src={doorLeaf} alt="" loading="lazy" decoding="async" />
         </div>
         <div className="hh-tour__shade" aria-hidden="true" />
         <nav className="hh-plan" aria-label="Floor plan of the house">

@@ -76,3 +76,10 @@
 - [x] Checked at 390, 768, 1024, 1280 and 1440px; preview only
 - [ ] Unlit state: a faint trace of orange door light on the snow shows for the first seconds before the door opens
 - [ ] Phone menu opened over the hero: confirm logo and menu icon read well once the panel has finished opening
+
+## Hacker House owner feedback (Dec 17, 2026, 21:53 UTC)
+- [ ] Speed first: hero from at most three layers with one glow overlay (no window tiles, no silhouette), responsive WebP with srcset, hero preloaded, rooms lazy one ahead, max 60/25 snowflakes, no blur/backdrop/blend on moving parts
+- [ ] Hero redrawn as one detached family house on a snowy residential street with neighbours, lamps and bare trees; tour zooms into its front door
+- [ ] Every room uses the Guest speakers panel: wide light capitals plus one large italic word, one small line, on a calm wall
+- [ ] Staircase top: arched carved wooden door set deep in the wall, green only as an accent
+- [ ] Remove unused images and old scene code; check 390, 768, 1280, 1440; preview only

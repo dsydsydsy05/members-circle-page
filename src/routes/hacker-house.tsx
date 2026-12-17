@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { HackerHouseTerminal } from "@/components/s27/HackerHouseTerminal";
+import { HERO_IMAGE } from "@/components/s27/HackerHouseScene";
 
 export const Route = createFileRoute("/hacker-house")({
   head: () => ({
@@ -18,6 +19,7 @@ export const Route = createFileRoute("/hacker-house")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "preload", as: "image", href: HERO_IMAGE.src, imageSrcSet: HERO_IMAGE.srcSet, imageSizes: HERO_IMAGE.sizes, fetchPriority: "high" }],
   }),
   component: HackerHouseTerminal,
 });
