@@ -16,6 +16,7 @@ import window7 from "@/assets/hacker-house/window-7.webp";
 import window8 from "@/assets/hacker-house/window-8.webp";
 import window9 from "@/assets/hacker-house/window-9.webp";
 import { CHIMNEY, DOOR_THRESHOLD, HOUSE_DOOR, HOUSE_WINDOWS, type LightBox } from "./hacker-house-scene-data";
+import { OPENINGS } from "./hacker-house-tour-data";
 
 const WINDOW_IMAGES = [window1, window2, window3, window4, window5, window6, window7, window8, window9];
 /** The order the windows switch on in: it wanders across the facade instead of reading row by row. */
@@ -143,7 +144,7 @@ function HouseSceneInner() {
       frame = 0;
     };
     const sync = () => {
-      const running = visible && !document.hidden;
+      const running = visible && !document.hidden && hero.dataset["off"] !== "1";
       hero.classList.toggle("is-paused", !running);
       if (running) start();
       else stop();
@@ -180,6 +181,7 @@ function HouseSceneInner() {
     hero.addEventListener("pointermove", onPointer);
     hero.addEventListener("pointerleave", onLeave);
     document.addEventListener("visibilitychange", sync);
+    hero.addEventListener("hh:toggle", sync);
     reduced.addEventListener("change", onMotionChange);
     return () => {
       stop();
@@ -188,12 +190,13 @@ function HouseSceneInner() {
       hero.removeEventListener("pointermove", onPointer);
       hero.removeEventListener("pointerleave", onLeave);
       document.removeEventListener("visibilitychange", sync);
+      hero.removeEventListener("hh:toggle", sync);
       reduced.removeEventListener("change", onMotionChange);
     };
   }, []);
 
   return (
-    <section ref={heroRef} className="hh-hero" data-nav-tone="dark" aria-labelledby="hh-title">
+    <section ref={heroRef} className="hh-hero" aria-labelledby="hh-title">
       <div className="hh-hero__world" aria-hidden="true">
         <div className="hh-hero__backdrop" style={{ backgroundImage: `url(${backdrop})` }} />
         <div className="hh-house">
@@ -224,6 +227,16 @@ function HouseSceneInner() {
               style={{ ...place(box), "--n": SWITCH_ORDER.indexOf(index) } as CSSProperties}
             />
           ))}
+          {/* The window the tour walks through. */}
+          <i
+            className="hh-house__way"
+            style={{
+              left: `${OPENINGS.facade.box[0] * 100}%`,
+              top: `${OPENINGS.facade.box[1] * 100}%`,
+              width: `${OPENINGS.facade.box[2] * 100}%`,
+              height: `${OPENINGS.facade.box[3] * 100}%`,
+            }}
+          />
           <img
             className="hh-glow hh-glow--door"
             src={doorLight}
