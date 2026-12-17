@@ -1,8 +1,8 @@
-import { ArrowDownRight, ArrowUpRight, Utensils, Mic, Camera, Clapperboard, Mountain, Users } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Utensils, Mic, Camera, Clapperboard, Mountain, Wine } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { S27_PROGRAMS } from "@/lib/s27-programs";
-import houseArtwork from "@/assets/hacker-house/winter-dinner.webp";
+import houseArtwork from "@/assets/hacker-house/interior.webp";
 
 const included = [
   ["Chef-cooked dinners, 5 nights a week", "A private chef cooks dinner for the house Monday through Friday. You don't have to plan, shop, or cook."],
@@ -24,7 +24,7 @@ const faqs = [
 
 const experiences = [
   { id: "dinner", label: "Dinner's ready", icon: Utensils, stamp: "MON—FRI", headline: "Less meal prep. More momentum.", item: included[0] },
-  { id: "table", label: "At the table", icon: Users, stamp: "EVERY WEEK", headline: "Your next connection lives at the dinner table.", item: included[1] },
+  { id: "table", label: "At the table", icon: Wine, stamp: "EVERY WEEK", headline: "Your next connection lives at the dinner table.", item: included[1] },
   { id: "speakers", label: "New perspectives", icon: Mic, stamp: "EVERY MONTH", headline: "Big ideas. A small room.", item: included[2] },
   { id: "studio", label: "Make some noise", icon: Camera, stamp: "$20,000+ IN GEAR", headline: "From first demo to launch day.", item: included[3] },
   { id: "story", label: "Behind the scenes", icon: Clapperboard, stamp: "HOUSE LIFE", headline: "The building is part of the story.", item: included[4] },
@@ -51,7 +51,7 @@ export function HackerHouseIntroduction() {
             {experiences.map(({ id, label, icon: Icon }, index) => <TabsTrigger key={id} value={id} className="hh-experience-trigger"><span className="hh-item-index">0{index + 1}</span><Icon aria-hidden="true" /><span>{label}</span><ArrowUpRight className="hh-experience-arrow" aria-hidden="true" /></TabsTrigger>)}
           </TabsList>
           <div className="hh-experience-stage">
-            <img src={houseArtwork} alt="Illustration of six friends laughing over dinner at a long table inside the house, with snow falling outside the window" className="hh-experience-art" loading="lazy" width={1400} height={500} />
+            <img src={houseArtwork} alt="Illustration of the empty dining room of the house: flowing plaster walls, a long wooden table set for nine, and snow outside the window" className="hh-experience-art" loading="lazy" width={1400} height={500} />
             {experiences.map(({ id, stamp, headline, item }) => <TabsContent key={id} value={id} className="hh-experience-panel"><span className="hh-experience-stamp">{stamp}</span><h3>{headline}</h3><p>{item?.[1]}</p>{id === "story" && <span className="hh-experience-note">Camera participation is optional.</span>}</TabsContent>)}
           </div>
         </Tabs>

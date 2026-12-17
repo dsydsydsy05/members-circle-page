@@ -1,422 +1,266 @@
-import { memo, useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
+import { memo, useEffect, useRef, type CSSProperties } from "react";
 import { ArrowDownRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import houseLit from "@/assets/hacker-house/house-lit-2560.webp";
-import houseLitSmall from "@/assets/hacker-house/house-lit-1600.webp";
-import houseDark from "@/assets/hacker-house/house-dark-1600.webp";
-import farTown from "@/assets/hacker-house/far-town.webp";
-import fir from "@/assets/hacker-house/fir.webp";
-import atticFrame from "@/assets/hacker-house/attic-frame.webp";
-import guitarist from "@/assets/hacker-house/guitarist.webp";
-import dogSprite from "@/assets/hacker-house/dog.webp";
-import walkerSprite from "@/assets/hacker-house/walker.webp";
-import { HOUSE_LIGHTS, PORCH_BULBS } from "./hacker-house-scene-data";
+import houseLarge from "@/assets/hacker-house/house-unlit-2560.webp";
+import houseSmall from "@/assets/hacker-house/house-unlit-1440.webp";
+import houseNight from "@/assets/hacker-house/house-night.webp";
+import backdrop from "@/assets/hacker-house/backdrop.png";
+import doorLight from "@/assets/hacker-house/door.webp";
+import window1 from "@/assets/hacker-house/window-1.webp";
+import window2 from "@/assets/hacker-house/window-2.webp";
+import window3 from "@/assets/hacker-house/window-3.webp";
+import window4 from "@/assets/hacker-house/window-4.webp";
+import window5 from "@/assets/hacker-house/window-5.webp";
+import window6 from "@/assets/hacker-house/window-6.webp";
+import window7 from "@/assets/hacker-house/window-7.webp";
+import window8 from "@/assets/hacker-house/window-8.webp";
+import window9 from "@/assets/hacker-house/window-9.webp";
+import { CHIMNEY, DOOR_THRESHOLD, HOUSE_DOOR, HOUSE_WINDOWS, type LightBox } from "./hacker-house-scene-data";
 
-type Flake = { x: number; y: number; r: number; vy: number; sway: number; phase: number; depth: 0 | 1 | 2 };
+const WINDOW_IMAGES = [window1, window2, window3, window4, window5, window6, window7, window8, window9];
+/** The order the windows switch on in: it wanders across the facade instead of reading row by row. */
+const SWITCH_ORDER = [6, 1, 8, 3, 0, 5, 7, 2, 4];
 
-/** Snow depths: far, middle, near. Near flakes are bigger, faster and catch more wind. */
+type Flake = { x: number; y: number; r: number; vy: number; phase: number; depth: 0 | 1 | 2 };
+
+/** Snow depths: far, middle, near. Near flakes are larger, a little faster and softer. */
 const DEPTHS = [
-  { r: [0.6, 1.3], vy: [16, 30], wind: 0.45, alpha: 0.5 },
-  { r: [1.3, 2.3], vy: [34, 56], wind: 0.8, alpha: 0.75 },
-  { r: [2.6, 4.4], vy: [70, 112], wind: 1.35, alpha: 0.9 },
+  { r: [0.5, 1.0], vy: [9, 16], wind: 0.5, alpha: 0.42, share: 0.56 },
+  { r: [1.0, 1.7], vy: [16, 26], wind: 0.85, alpha: 0.6, share: 0.32 },
+  { r: [2.0, 3.4], vy: [28, 42], wind: 1.3, alpha: 0.5, share: 0.12 },
 ] as const;
 
 const between = (range: readonly [number, number], t: number) => range[0] + (range[1] - range[0]) * t;
-const easeInOut = (t: number) => 0.5 - Math.cos(Math.PI * t) / 2;
-
-/** The dog: rests, hops across the yard in six bounds, rests, hops back. Lengths are in painting widths (cqw). */
-function poseDog(time: number) {
-  const cycle = 10;
-  const t = (time % cycle) / cycle;
-  const distance = 13.2;
-  const run = (p: number) => {
-    const hops = 6;
-    const hop = (p * hops) % 1;
-    const done = Math.floor(p * hops);
-    return {
-      travelled: ((done + easeInOut(hop)) / hops) * distance,
-      lift: 4 * hop * (1 - hop) * 1.7,
-      air: hop > 0.14 && hop < 0.86,
-      tilt: (0.5 - hop) * 18,
-      squash: hop < 0.1 || hop > 0.9 ? 0.9 : 1,
-    };
-  };
-  const rest = { lift: 0, air: false, tilt: 0, squash: 1 + Math.sin(time * 5) * 0.015 };
-  if (t < 0.08) return { ...rest, x: 0, facing: 1 };
-  if (t < 0.44) {
-    const r = run((t - 0.08) / 0.36);
-    return { ...r, x: r.travelled, facing: 1 };
-  }
-  if (t < 0.54) return { ...rest, x: distance, facing: t < 0.49 ? 1 : -1 };
-  if (t < 0.9) {
-    const r = run((t - 0.54) / 0.36);
-    return { ...r, x: distance - r.travelled, facing: -1 };
-  }
-  return { ...rest, x: 0, facing: t < 0.95 ? -1 : 1 };
-}
-
-/** The arriving resident: walks up the path from the bottom of the picture and steps inside. */
-function poseWalker(time: number) {
-  const cycle = 18;
-  const t = (time % cycle) / cycle;
-  const p = Math.min(1, t / 0.74);
-  const stride = time * 2.3;
-  const step = Math.abs(Math.sin(stride * Math.PI));
-  return {
-    x: 51.6 + 1.2 * p,
-    y: 57.7 - 9.95 * p,
-    scale: 1 - 0.41 * p,
-    frame: Math.floor(stride) % 2,
-    bob: step * 0.22,
-    lean: Math.sin(stride * Math.PI) * 1.6,
-    opacity: t < 0.03 ? t / 0.03 : t < 0.72 ? 1 : Math.max(0, 1 - (t - 0.72) / 0.05),
-  };
-}
-
-function Ghost() {
-  return (
-    <svg className="hh-ghost" viewBox="0 0 64 72" aria-hidden="true">
-      <g className="hh-ghost__arm">
-        <ellipse cx="58" cy="34" rx="5.5" ry="10" fill="#6c9335" />
-      </g>
-      <path
-        d="M8 70V32a24 24 0 0 1 48 0v38l-8-7-8 7-8-7-8 7-8-7z"
-        fill="#7ba23f"
-      />
-      <path d="M8 70V32a24 24 0 0 1 9-18.7C13 20 12.5 28 12.5 36v30.5z" fill="#6c9335" opacity="0.55" />
-      <ellipse cx="24" cy="31" rx="4.6" ry="7.2" fill="#fffdf6" />
-      <ellipse cx="40" cy="31" rx="4.6" ry="7.2" fill="#fffdf6" />
-    </svg>
-  );
-}
-
-function Cat() {
-  return (
-    <svg className="hh-cat" viewBox="0 0 60 60" aria-hidden="true">
-      <g className="hh-cat__tail">
-        <path d="M22 55C10 55 5 46 8 37c2-6 8-7 9-13" fill="none" stroke="#27303b" strokeWidth="5" strokeLinecap="round" />
-      </g>
-      <path d="M20 57c-2-14 2-24 10-28l-3-10 8 5c3-1 6-1 9 0l8-5-3 10c5 5 6 15 4 28z" fill="#27303b" />
-    </svg>
-  );
-}
+const place = (box: LightBox): CSSProperties => ({
+  left: `${box.x}%`,
+  top: `${box.y}%`,
+  width: `${box.w}%`,
+  height: `${box.h}%`,
+});
 
 function HouseSceneInner() {
   const heroRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const litRef = useRef<HTMLImageElement>(null);
-  const dogRef = useRef<HTMLSpanElement>(null);
-  const walkerRef = useRef<HTMLSpanElement>(null);
-  const [greeting, setGreeting] = useState(false);
 
-  // The lights come on once the lit painting has arrived.
-  useEffect(() => {
-    const hero = heroRef.current;
-    const lit = litRef.current;
-    if (!hero || !lit) return;
-    const start = () => {
-      hero.style.setProperty("--hh-lit", `url("${lit.currentSrc || lit.src}")`);
-      hero.classList.add("is-ready");
-    };
-    if (lit.complete && lit.naturalWidth > 0) {
-      start();
-      return;
-    }
-    lit.addEventListener("load", start, { once: true });
-    return () => lit.removeEventListener("load", start);
-  }, []);
-
-  // Snow, the dog, the arriving resident and the parallax share one frame loop.
   useEffect(() => {
     const hero = heroRef.current;
     const canvas = canvasRef.current;
-    const ctx = canvas?.getContext("2d");
-    if (!hero || !canvas || !ctx) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const dogSpriteEl = dogRef.current?.querySelector<HTMLElement>(".hh-dog__sprite");
-    const dogShadow = dogRef.current?.querySelector<HTMLElement>(".hh-dog__shadow");
-    const walkerSpriteEl = walkerRef.current?.querySelector<HTMLElement>(".hh-walker__sprite");
+    if (!hero || !canvas) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const context = canvas.getContext("2d");
+    const small = () => window.innerWidth < 760;
+
+    // One soft round flake, drawn once and stamped for every snowflake.
+    const sprite = document.createElement("canvas");
+    sprite.width = sprite.height = 32;
+    const spriteContext = sprite.getContext("2d");
+    if (spriteContext) {
+      const gradient = spriteContext.createRadialGradient(16, 16, 0, 16, 16, 16);
+      gradient.addColorStop(0, "rgba(240,245,255,1)");
+      gradient.addColorStop(0.45, "rgba(240,245,255,0.55)");
+      gradient.addColorStop(1, "rgba(240,245,255,0)");
+      spriteContext.fillStyle = gradient;
+      spriteContext.fillRect(0, 0, 32, 32);
+    }
 
     let width = 0;
     let height = 0;
     let flakes: Flake[] = [];
-    let seed = 20261217;
-    const random = () => {
-      seed = (seed * 1664525 + 1013904223) % 4294967296;
-      return seed / 4294967296;
-    };
+    let frame = 0;
+    let last = 0;
+    let visible = true;
+    let pointerX = 0;
+    let pointerY = 0;
+    let easedX = 0;
+    let easedY = 0;
 
     const resize = () => {
-      const box = hero.getBoundingClientRect();
-      width = box.width;
-      height = box.height;
-      const small = width < 700;
-      const ratio = Math.min(window.devicePixelRatio || 1, small ? 1.5 : 2);
+      const ratio = Math.min(window.devicePixelRatio || 1, small() ? 1.25 : 1.5);
+      width = hero.clientWidth;
+      height = hero.clientHeight;
       canvas.width = Math.round(width * ratio);
       canvas.height = Math.round(height * ratio);
-      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-      const count = Math.round(Math.min(small ? 90 : 300, Math.max(50, (width * height) / (small ? 5200 : 4200))));
-      flakes = Array.from({ length: count }, (_, index) => {
-        const share = index / count;
-        const depth = share < 0.5 ? 0 : share < 0.85 ? 1 : 2;
-        const d = DEPTHS[depth];
-        return {
-          x: random() * width,
-          y: random() * height,
-          r: between(d.r, random()),
-          vy: between(d.vy, random()),
-          sway: 0.5 + random() * 1.2,
-          phase: random() * Math.PI * 2,
-          depth,
-        };
+      context?.setTransform(ratio, 0, 0, ratio, 0, 0);
+      // Sparse on purpose, and sparser still on phones.
+      const total = Math.round(Math.min(150, (width * height) / 9000) * (small() ? 0.6 : 1));
+      flakes = [];
+      DEPTHS.forEach((depth, index) => {
+        const count = Math.round(total * depth.share);
+        for (let i = 0; i < count; i += 1) {
+          flakes.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: between(depth.r, Math.random()),
+            vy: between(depth.vy, Math.random()),
+            phase: Math.random() * Math.PI * 2,
+            depth: index as 0 | 1 | 2,
+          });
+        }
       });
     };
 
-    const draw = () => {
-      ctx.clearRect(0, 0, width, height);
-      for (const depth of [0, 1, 2] as const) {
-        ctx.fillStyle = `rgba(240, 246, 252, ${DEPTHS[depth].alpha})`;
-        ctx.beginPath();
-        for (const flake of flakes) {
-          if (flake.depth !== depth) continue;
-          ctx.moveTo(flake.x + flake.r, flake.y);
-          ctx.arc(flake.x, flake.y, flake.r, 0, Math.PI * 2);
-        }
-        ctx.fill();
-      }
-    };
-
-    const placeActors = (time: number) => {
-      const dog = poseDog(time);
-      if (dogRef.current && dogSpriteEl) {
-        dogRef.current.style.transform = `translate3d(${dog.x.toFixed(3)}cqw, 0, 0)`;
-        dogSpriteEl.style.transform = `translateY(${(-dog.lift).toFixed(3)}cqw) scale(${dog.facing}, ${dog.squash.toFixed(3)}) rotate(${dog.tilt.toFixed(2)}deg)`;
-        dogSpriteEl.style.backgroundPosition = dog.air ? "100% 0" : "0 0";
-        if (dogShadow) dogShadow.style.transform = `scale(${(1 - dog.lift * 0.22).toFixed(3)})`;
-      }
-      const walker = poseWalker(time);
-      if (walkerRef.current && walkerSpriteEl) {
-        walkerRef.current.style.transform = `translate3d(${walker.x.toFixed(3)}cqw, ${walker.y.toFixed(3)}cqw, 0) translate(-50%, -100%) scale(${walker.scale.toFixed(4)})`;
-        walkerRef.current.style.opacity = walker.opacity.toFixed(3);
-        walkerSpriteEl.style.transform = `translateY(${(-walker.bob).toFixed(3)}cqw) rotate(${walker.lean.toFixed(2)}deg)`;
-        walkerSpriteEl.style.backgroundPosition = walker.frame ? "100% 0" : "0 0";
-      }
-    };
-
-    const pointer = { x: 0, y: 0 };
-    const eased = { x: 0, y: 0 };
-    let scrolled = 0;
-    let wind = 0;
-    let clock = 0;
-    let last = 0;
-    let frame = 0;
-    let visible = true;
-
-    const tick = (now: number) => {
-      const dt = Math.min(0.05, last ? (now - last) / 1000 : 0.016);
-      last = now;
-      clock += dt;
-      eased.x += (pointer.x - eased.x) * 0.06;
-      eased.y += (pointer.y - eased.y) * 0.06;
-      hero.style.setProperty("--mx", eased.x.toFixed(4));
-      hero.style.setProperty("--my", eased.y.toFixed(4));
-      hero.style.setProperty("--sy", scrolled.toFixed(4));
-      const gust = Math.sin(clock * 0.23) * 12 + Math.sin(clock * 0.71) * 5;
-      wind += (gust + pointer.x * 60 - wind) * Math.min(1, dt * 1.1);
-      for (const flake of flakes) {
-        const d = DEPTHS[flake.depth];
-        flake.x += (wind * d.wind + Math.sin(flake.phase + clock * flake.sway) * 9 * d.wind) * dt;
-        flake.y += flake.vy * dt;
-        if (flake.y > height + 6) {
-          flake.y = -6;
-          flake.x = random() * width;
-        }
-        if (flake.x > width + 6) flake.x = -6;
-        else if (flake.x < -6) flake.x = width + 6;
-      }
-      draw();
-      placeActors(clock);
-      frame = requestAnimationFrame(tick);
-    };
-
-    const sync = () => {
-      cancelAnimationFrame(frame);
+    const draw = (now: number) => {
       frame = 0;
-      last = 0;
-      const moving = visible && !document.hidden && !reduce.matches;
-      hero.classList.toggle("is-paused", !moving && !reduce.matches);
-      if (moving) frame = requestAnimationFrame(tick);
-      else if (reduce.matches) {
-        // A complete still picture: snow hanging in the air, everyone in place.
-        draw();
-        placeActors(4.2);
+      if (!visible || reduced.matches) return;
+      const dt = Math.min((now - (last || now)) / 1000, 0.05);
+      last = now;
+      const time = now / 1000;
+      easedX += (pointerX - easedX) * Math.min(1, dt * 2.2);
+      easedY += (pointerY - easedY) * Math.min(1, dt * 2.2);
+      hero.style.setProperty("--mx", easedX.toFixed(4));
+      hero.style.setProperty("--my", easedY.toFixed(4));
+      if (context) {
+        context.clearRect(0, 0, width, height);
+        const breeze = 5 + Math.sin(time * 0.17) * 4 + easedX * 9;
+        for (const flake of flakes) {
+          const depth = DEPTHS[flake.depth];
+          // A slow curl, so the flakes drift in soft arcs rather than straight lines.
+          const curl = Math.sin(flake.y * 0.011 + time * 0.5 + flake.phase) * 7 + Math.sin(time * 0.23 + flake.phase * 2) * 4;
+          flake.x += (breeze + curl) * depth.wind * dt;
+          flake.y += flake.vy * dt;
+          if (flake.y > height + 8) {
+            flake.y = -8;
+            flake.x = Math.random() * width;
+          }
+          if (flake.x > width + 8) flake.x = -8;
+          else if (flake.x < -8) flake.x = width + 8;
+          const size = flake.r * (flake.depth === 2 ? 4 : 3.4);
+          context.globalAlpha = depth.alpha * (0.75 + 0.25 * Math.sin(time * 0.9 + flake.phase));
+          context.drawImage(sprite, flake.x - size / 2, flake.y - size / 2, size, size);
+        }
+        context.globalAlpha = 1;
       }
+      frame = requestAnimationFrame(draw);
+    };
+
+    const start = () => {
+      if (frame || !visible || reduced.matches || document.hidden) return;
+      last = 0;
+      frame = requestAnimationFrame(draw);
+    };
+    const stop = () => {
+      if (frame) cancelAnimationFrame(frame);
+      frame = 0;
+    };
+    const sync = () => {
+      const running = visible && !document.hidden;
+      hero.classList.toggle("is-paused", !running);
+      if (running) start();
+      else stop();
     };
 
     const onPointer = (event: PointerEvent) => {
-      const box = hero.getBoundingClientRect();
-      pointer.x = Math.max(-1, Math.min(1, ((event.clientX - box.left) / box.width) * 2 - 1));
-      pointer.y = Math.max(-1, Math.min(1, ((event.clientY - box.top) / box.height) * 2 - 1));
+      if (event.pointerType !== "mouse") return;
+      const rect = hero.getBoundingClientRect();
+      pointerX = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
+      pointerY = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
     };
     const onLeave = () => {
-      pointer.x = 0;
-      pointer.y = 0;
+      pointerX = 0;
+      pointerY = 0;
     };
-    const onScroll = () => {
-      const box = hero.getBoundingClientRect();
-      scrolled = Math.max(0, Math.min(1, -box.top / Math.max(1, box.height)));
+    const onMotionChange = () => {
+      if (reduced.matches) {
+        stop();
+        context?.clearRect(0, 0, width, height);
+        hero.style.setProperty("--mx", "0");
+        hero.style.setProperty("--my", "0");
+      } else start();
     };
-    const onResize = () => {
-      resize();
-      onScroll();
-      sync();
-    };
+
     const observer = new IntersectionObserver(([entry]) => {
-      visible = entry?.isIntersecting ?? true;
+      visible = entry.isIntersecting;
       sync();
     });
-
-    resize();
-    onScroll();
-    sync();
     observer.observe(hero);
-    hero.addEventListener("pointermove", onPointer, { passive: true });
+    const resizer = new ResizeObserver(resize);
+    resizer.observe(hero);
+    resize();
+    sync();
+    hero.addEventListener("pointermove", onPointer);
     hero.addEventListener("pointerleave", onLeave);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onResize);
     document.addEventListener("visibilitychange", sync);
-    reduce.addEventListener("change", sync);
+    reduced.addEventListener("change", onMotionChange);
     return () => {
-      cancelAnimationFrame(frame);
+      stop();
       observer.disconnect();
+      resizer.disconnect();
       hero.removeEventListener("pointermove", onPointer);
       hero.removeEventListener("pointerleave", onLeave);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onResize);
       document.removeEventListener("visibilitychange", sync);
-      reduce.removeEventListener("change", sync);
+      reduced.removeEventListener("change", onMotionChange);
     };
   }, []);
 
-  useEffect(() => {
-    if (!greeting) return;
-    const timer = window.setTimeout(() => setGreeting(false), 2800);
-    return () => window.clearTimeout(timer);
-  }, [greeting]);
-
-  /** A tapped window glows brighter for a moment (hover does the same through CSS). */
-  const brighten = (event: ReactPointerEvent<HTMLElement>) => {
-    const target = event.currentTarget;
-    target.classList.add("is-bright");
-    window.setTimeout(() => target.classList.remove("is-bright"), 1400);
-  };
-
   return (
     <section ref={heroRef} className="hh-hero" data-nav-tone="dark" aria-labelledby="hh-title">
-      <div className="hh-hero__far" aria-hidden="true">
-        <img src={farTown} alt="" width={1600} height={522} />
-      </div>
-      <span className="hh-hero__dusk" aria-hidden="true" />
-
-      <div className="hh-hero__world">
-        <img className="hh-world__dark" src={houseDark} alt="" width={1600} height={900} fetchPriority="high" />
-        <img
-          ref={litRef}
-          className="hh-world__lit"
-          src={houseLit}
-          srcSet={`${houseLitSmall} 1600w, ${houseLit} 2560w`}
-          sizes="(max-aspect-ratio: 1/1) 160vw, 100vw"
-          width={2560}
-          height={1440}
-          fetchPriority="high"
-          alt="Illustration of a snowy evening street near Boston. Every window of a big slate-blue house glows amber: founders coding, playing guitar, working at a whiteboard, reading with a cat and sharing dinner. Outside, friends build a snowman, a dog jumps in the snow and a newcomer walks up to the open green front door."
-        />
-
-        <div className="hh-lights" aria-hidden="true">
-          {HOUSE_LIGHTS.map(([name, left, top, width, height, delay], index) => (
-            <span
+      <div className="hh-hero__world" aria-hidden="true">
+        <div className="hh-hero__backdrop" style={{ backgroundImage: `url(${backdrop})` }} />
+        <div className="hh-house">
+          <span className="hh-smoke" style={{ left: `${CHIMNEY.x}%`, top: `${CHIMNEY.y}%` }}>
+            {[0, 1, 2, 3, 4].map((i) => (
+              <i key={i} style={{ "--i": i } as CSSProperties} />
+            ))}
+          </span>
+          <img
+            className="hh-house__stone"
+            src={houseLarge}
+            srcSet={`${houseSmall} 1440w, ${houseLarge} 2560w`}
+            sizes="(max-aspect-ratio: 1/1) 146vw, 110vh"
+            alt=""
+            width={2560}
+            height={1440}
+            fetchPriority="high"
+            decoding="async"
+          />
+          <img className="hh-house__night" src={houseNight} alt="" width={1280} height={720} decoding="async" />
+          {HOUSE_WINDOWS.map((box, index) => (
+            <img
               key={index}
-              className={`hh-light hh-light--${name}`}
-              onPointerDown={brighten}
-              style={
-                {
-                  left: `${left}%`,
-                  top: `${top}%`,
-                  width: `${width}%`,
-                  height: `${height}%`,
-                  "--x": left,
-                  "--y": top,
-                  "--d": `${delay}s`,
-                  "--f": `${-((index * 1.37) % 5).toFixed(2)}s`,
-                } as CSSProperties
-              }
+              className="hh-glow"
+              src={WINDOW_IMAGES[index]}
+              alt=""
+              decoding="async"
+              style={{ ...place(box), "--n": SWITCH_ORDER.indexOf(index) } as CSSProperties}
             />
           ))}
-        </div>
-
-        <div className="hh-smoke hh-smoke--left" aria-hidden="true">
-          {[0, 1, 2, 3, 4, 5].map((puff) => <i key={puff} style={{ "--i": puff } as CSSProperties} />)}
-        </div>
-        <div className="hh-smoke hh-smoke--right" aria-hidden="true">
-          {[0, 1, 2, 3, 4, 5].map((puff) => <i key={puff} style={{ "--i": puff } as CSSProperties} />)}
-        </div>
-
-        <div className="hh-room hh-room--music" aria-hidden="true">
-          <img className="hh-guitarist" src={guitarist} alt="" width={199} height={300} />
-        </div>
-        <div className="hh-room hh-room--cat" aria-hidden="true">
-          <Cat />
-        </div>
-
-        <button
-          type="button"
-          className={`hh-attic ${greeting ? "is-greeting" : ""}`}
-          aria-label="Say hello to the house ghost"
-          onClick={() => setGreeting(true)}
-        >
-          <span className="hh-attic__pane">
-            <Ghost />
-          </span>
-          <img className="hh-attic__frame" src={atticFrame} alt="" width={192} height={194} />
-        </button>
-        <span className={`hh-bubble ${greeting ? "is-open" : ""}`} role="status">
-          {greeting ? "WELCOME HOME" : ""}
-        </span>
-
-        <div className="hh-bulbs" aria-hidden="true">
-          {PORCH_BULBS.map(([left, top], index) => (
-            <i key={index} style={{ left: `${left}%`, top: `${top}%`, "--i": index } as CSSProperties} />
-          ))}
-        </div>
-
-        <div className="hh-actors" aria-hidden="true">
-          <span ref={dogRef} className="hh-dog">
-            <span className="hh-dog__shadow" />
-            <span className="hh-dog__sprite" style={{ backgroundImage: `url(${dogSprite})` }} />
-          </span>
-          <span ref={walkerRef} className="hh-walker">
-            <span className="hh-walker__shadow" />
-            <span className="hh-walker__sprite" style={{ backgroundImage: `url(${walkerSprite})` }} />
-          </span>
+          <img
+            className="hh-glow hh-glow--door"
+            src={doorLight}
+            alt=""
+            decoding="async"
+            style={{ ...place(HOUSE_DOOR), "--cut": `${100 - DOOR_THRESHOLD}%` } as CSSProperties}
+          />
+          <img
+            className="hh-glow hh-glow--blade"
+            src={doorLight}
+            alt=""
+            decoding="async"
+            style={{ ...place(HOUSE_DOOR), "--cut": `${DOOR_THRESHOLD}%` } as CSSProperties}
+          />
         </div>
       </div>
-
+      <div className="hh-hero__ground" aria-hidden="true" />
+      <div className="hh-hero__drift" aria-hidden="true" />
       <canvas ref={canvasRef} className="hh-hero__snow" aria-hidden="true" />
-      <img className="hh-hero__fir hh-hero__fir--left" src={fir} alt="" aria-hidden="true" width={900} height={846} fetchPriority="low" />
-      <img className="hh-hero__fir hh-hero__fir--right" src={fir} alt="" aria-hidden="true" width={900} height={846} fetchPriority="low" />
+      <div className="hh-hero__grain" aria-hidden="true" />
 
       <div className="hh-hero__copy">
         <p className="hh-hero__eyebrow">The Room Hacker House</p>
         <h1 id="hh-title" className="hh-hero__headline">
-          WELCOME <span>HOME</span>
+          WELCOME HOME
         </h1>
         <p className="hh-hero__tagline">7–9 founders. One home. One year to build.</p>
         <div className="hh-hero__actions">
-          <Button asChild className="hh-hero__button hh-hero__button--apply" size="lg">
-            <a href="#hh-application">Apply to the house <ArrowDownRight aria-hidden="true" /></a>
+          <Button asChild className="hh-hero__button hh-hero__button--apply">
+            <a href="#hh-application">
+              Apply to the house <ArrowDownRight aria-hidden="true" />
+            </a>
           </Button>
-          <Button asChild variant="ghost" className="hh-hero__button hh-hero__button--explore" size="lg">
-            <a href="#hh-explore">Meet the house <ArrowDownRight aria-hidden="true" /></a>
+          <Button asChild variant="ghost" className="hh-hero__button hh-hero__button--explore">
+            <a href="#hh-explore">
+              Meet the house <ArrowDownRight aria-hidden="true" />
+            </a>
           </Button>
         </div>
       </div>
@@ -424,5 +268,5 @@ function HouseSceneInner() {
   );
 }
 
-/** The animated winter scene at the top of the Hacker House page. */
+/** The snowy evening scene at the top of the Hacker House page: architecture only, no characters. */
 export const HouseScene = memo(HouseSceneInner);

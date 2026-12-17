@@ -1,4 +1,4 @@
-/* The Room Hacker House page: animated winter-evening hero and warm cream page. Loaded after the
+/* The Room Hacker House page: snowy-evening hero and warm cream page. Loaded after the
    shared S27 styles, so these override the dark terminal palette on this page only. */
 .hh-page {
   --reveal-bg: #fbf3e2;
@@ -16,488 +16,239 @@
   --light-muted: #6b5443;
 }
 
-/* ---------------------------------------------------------------- Winter scene */
+/* ---------------------------------------------------------------- Snowy evening scene */
 .hh-hero {
   --mx: 0;
   --my: 0;
-  --sy: 0;
-  --ww: 100vw; /* width of the painting (2560 x 1440) */
-  --wx: 0vw; /* its left edge */
-  --wh: calc(var(--ww) * 0.5625);
-  --headline: clamp(52px, 8.2vw, 124px);
-  --copy-h: calc(var(--headline) * 0.86 + 128px);
+  --hero-h: max(100svh, 680px);
+  --w: min(146vw, calc(var(--hero-h) * 1.1)); /* width of the painting (2560 x 1440) */
+  --h: calc(var(--w) * 0.5625);
+  --lift: 0px; /* open snow under the painting */
+  --sky-top: #0b1a33;
+  --sky: rgb(18, 41, 71); /* the painting's own top edge */
+  --snow: rgb(101, 124, 161); /* and its bottom edge */
+  --off-white: #f3efe6;
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  /* The whole street sits at the bottom; the sky above it grows until the headline fits clear of the attic window. */
-  height: max(100svh, calc(var(--wh) * 0.71 + 84px + var(--copy-h)));
-  background: linear-gradient(to bottom, #123b67, #22659a calc(100% - var(--wh)), #22659a);
-  color: #fff;
+  height: var(--hero-h);
+  background:
+    linear-gradient(to bottom, var(--sky-top), var(--sky) calc(100% - var(--lift) - var(--h) + 1px), var(--sky) calc(100% - var(--lift) - 2px), var(--snow) calc(100% - var(--lift) - 2px), var(--snow) calc(100% - var(--lift) * 0.5), #5f7399);
+  color: var(--off-white);
 }
-.hh-hero__far,
 .hh-hero__world {
   position: absolute;
-  bottom: 0;
-  left: var(--wx);
-  width: var(--ww);
-  height: var(--wh);
+  z-index: 1;
+  right: 0;
+  bottom: var(--lift);
+  left: 0;
+  height: var(--h);
+  transform-origin: 50% 82%;
+  translate: calc(var(--mx) * -10px) calc(var(--my) * -5px);
+  animation: hh-push 60s cubic-bezier(0.16, 0.6, 0.3, 1) both;
+  will-change: scale, translate;
 }
-.hh-hero__far {
-  z-index: 0;
-  translate: calc(var(--mx) * var(--ww) * -0.0015) calc(var(--my) * var(--ww) * -0.001 + var(--sy) * var(--wh) * 0.06);
-  scale: 1.02;
+/* The sky and snow of the painting's own margins, stretched across the screen behind the house. */
+.hh-hero__backdrop {
+  position: absolute;
+  inset: 0 -6%;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
 }
-.hh-hero__far img {
+.hh-house {
   position: absolute;
   top: 0;
-  left: 0;
-  width: 100%;
-  height: 58%;
-  mask-image: linear-gradient(to bottom, transparent, #000 16%);
+  left: 50%;
+  width: var(--w);
+  height: 100%;
+  margin-left: calc(var(--w) / -2);
+  container-type: inline-size;
 }
-/* Before the lights come on, the evening is darker. */
-.hh-hero__dusk {
+.hh-house__stone,
+.hh-house__night {
   position: absolute;
   inset: 0;
-  z-index: 1;
-  background: rgba(5, 14, 34, 0.5);
-  animation: hh-fade-out 1.2s 7s both;
-  pointer-events: none;
-}
-.hh-hero__world {
-  z-index: 2;
-  container-type: size;
-  transform-origin: 50% 100%;
-  translate: calc(var(--mx) * var(--ww) * -0.0045) calc(var(--my) * var(--ww) * -0.002);
-  scale: 1.012;
-}
-.hh-world__dark,
-.hh-world__lit {
-  position: absolute;
-  inset: 0;
-  display: block;
   width: 100%;
   height: 100%;
+  max-width: none;
 }
-.hh-world__lit {
-  opacity: 0;
-  animation: hh-fade-in 1.2s 7s both;
+/* The house starts as a dark blue silhouette and comes up as its windows are lit. */
+.hh-house__night {
+  animation: hh-daybreak 3.8s cubic-bezier(0.55, 0, 0.5, 1) 0.9s both;
 }
-.hh-hero.is-ready .hh-world__lit {
-  animation: hh-fade-in 1s 3.15s both;
+.hh-glow {
+  position: absolute;
+  max-width: none;
+  animation:
+    hh-switch-on 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) calc(0.7s + var(--n) * 0.3s) both,
+    hh-breathe calc(5.5s + var(--n) * 0.45s) ease-in-out calc(1.8s + var(--n) * 0.3s) infinite;
 }
-.hh-hero.is-ready .hh-hero__dusk {
-  animation: hh-fade-out 1.4s 2.6s both;
+.hh-glow--door {
+  clip-path: inset(0 0 var(--cut) 0);
+  animation: hh-door-open 1.4s cubic-bezier(0.3, 0.6, 0.2, 1) 3.7s both;
+}
+.hh-glow--blade {
+  clip-path: inset(var(--cut) 0 0 0);
+  animation: hh-blade 2.2s cubic-bezier(0.3, 0.5, 0.2, 1) 4.3s both;
 }
 
-/* Each window is a piece of the lit painting laid over the dark one, so it can switch on by itself. */
-.hh-light {
-  --fx: 0.45cqw;
-  position: absolute;
-  opacity: 0;
-  background-image: var(--hh-lit);
-  background-repeat: no-repeat;
-  background-size: 100cqw 100cqh;
-  background-position: calc(var(--x) * -1cqw) calc(var(--y) * -1cqh);
-  mask-image:
-    linear-gradient(to right, transparent, #000 var(--fx), #000 calc(100% - var(--fx)), transparent),
-    linear-gradient(to bottom, transparent, #000 var(--fx), #000 calc(100% - var(--fx)), transparent);
-  mask-composite: intersect;
-  transition: filter 260ms ease;
-}
-.hh-light--side { --fx: 0.28cqw; }
-.hh-light--bulbs { --fx: 0.12cqw; pointer-events: none; }
-.hh-light--door { --fx: 1cqw; }
-.hh-light--lampL,
-.hh-light--lampR {
-  mask-image: radial-gradient(closest-side, #000 48%, transparent);
-  mask-composite: add;
-}
-.hh-light::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(closest-side, rgba(255, 208, 128, 0.6), rgba(255, 208, 128, 0) 100%);
-  mix-blend-mode: screen;
-  opacity: 0;
-  transition: opacity 260ms ease;
-}
-.hh-hero.is-ready .hh-light {
-  animation: hh-switch-on 0.8s var(--d) both;
-}
-.hh-hero.is-ready .hh-light::after {
-  animation: hh-flicker 5.2s var(--f) ease-in-out infinite;
-}
-.hh-light.is-bright,
-.hh-hero__world:has(.hh-attic:hover) .hh-light--attic,
-.hh-hero__world:has(.hh-attic.is-greeting) .hh-light--attic {
-  filter: brightness(1.24) saturate(1.2);
-}
-.hh-light.is-bright::after {
-  animation: none !important;
-  opacity: 0.7;
-}
-@media (hover: hover) {
-  .hh-light:hover {
-    filter: brightness(1.24) saturate(1.2);
-  }
-  .hh-light:hover::after {
-    animation: none !important;
-    opacity: 0.7;
-  }
-}
-
-/* Chimney smoke */
+/* One thin thread of smoke from the first chimney. */
 .hh-smoke {
   position: absolute;
-  top: 28.3%;
+  width: 0;
+  height: 0;
 }
-.hh-smoke--left { left: 34.7%; }
-.hh-smoke--right { left: 63.45%; }
 .hh-smoke i {
   position: absolute;
-  width: 1.5cqw;
-  aspect-ratio: 1;
-  margin: -0.75cqw;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(220, 231, 242, 0.9) 0 38%, rgba(220, 231, 242, 0) 72%);
-  opacity: 0;
-  animation: hh-smoke-a 7s linear calc(var(--i) * -1.17s) infinite;
-}
-.hh-smoke i:nth-child(even) {
-  animation-name: hh-smoke-b;
-  animation-duration: 8.2s;
-}
-
-/* People and pets inside the windows */
-.hh-room {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
-}
-.hh-room--music {
-  left: 43.24%;
-  top: 49.72%;
-  width: 7.07%;
-  height: 9.86%;
-  overflow: hidden;
-}
-.hh-hero.is-ready .hh-room--music { animation: hh-switch-on 0.8s 1.2s both; }
-.hh-guitarist {
-  position: absolute;
-  left: 49%;
-  top: 9%;
-  width: auto;
-  height: 112%;
-  transform-origin: 50% 82%;
-  animation: hh-sway 2.8s ease-in-out infinite alternate;
-}
-.hh-room--cat {
-  left: 67.75%;
-  top: 55.85%;
-  width: 1.85cqw;
-  aspect-ratio: 1;
-}
-.hh-hero.is-ready .hh-room--cat { animation: hh-switch-on 0.8s 1.8s both; }
-.hh-cat {
-  display: block;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-.hh-cat__tail {
-  transform-box: view-box;
-  transform-origin: 22px 55px;
-  animation: hh-tail 2.3s ease-in-out infinite alternate;
-}
-
-/* The attic window and its ghost */
-.hh-attic {
-  position: absolute;
-  left: 42.81%;
-  top: 31.39%;
-  width: 7.5%;
-  height: 13.47%;
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
-  opacity: 0;
-  -webkit-tap-highlight-color: transparent;
-}
-.hh-hero.is-ready .hh-attic { animation: hh-switch-on 0.8s 2.1s both; }
-.hh-attic:focus-visible {
-  outline: 3px solid #fffdf6;
-  outline-offset: 2px;
-  border-radius: 8px;
-}
-.hh-attic__pane {
-  position: absolute;
-  left: 10.4%;
-  top: 8.8%;
-  width: 79.2%;
-  height: 82%;
-  overflow: hidden;
-  border-radius: 50% 50% 0 0 / 56% 56% 0 0;
-}
-.hh-ghost {
-  position: absolute;
-  left: 24%;
+  left: -0.7cqw;
   bottom: 0;
-  width: 52%;
-  height: auto;
-  overflow: visible;
-  transform-origin: 50% 100%;
-  animation: hh-ghost-peek 11s infinite;
-}
-.hh-ghost__arm {
-  transform-box: view-box;
-  transform-origin: 54px 44px;
-  animation: hh-ghost-wave 11s infinite;
-}
-.hh-attic.is-greeting .hh-ghost {
-  animation: none;
-  transform: translateY(4%);
-  transition: transform 320ms cubic-bezier(0.3, 1.5, 0.6, 1);
-}
-.hh-attic.is-greeting .hh-ghost__arm {
-  animation: hh-ghost-hello 0.42s ease-in-out infinite alternate;
-}
-.hh-attic__frame {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-.hh-bubble {
-  position: absolute;
-  left: 50.6%;
-  top: 30.2%;
-  padding: 0.55em 0.9em;
-  border-radius: 999px 999px 999px 4px;
-  background: #fffdf6;
-  color: #23364f;
-  font: 800 max(11px, 1cqw) / 1 var(--font-display);
-  letter-spacing: 0.08em;
-  white-space: nowrap;
-  box-shadow: 0 6px 18px rgba(6, 20, 44, 0.35);
+  width: 1.4cqw;
+  height: 1.4cqw;
+  border-radius: 50%;
+  background: rgba(214, 222, 238, 0.5);
+  filter: blur(0.5cqw);
   opacity: 0;
-  scale: 0.6;
-  transform-origin: 0 100%;
-  transition: opacity 180ms ease, scale 260ms cubic-bezier(0.3, 1.6, 0.6, 1);
-  pointer-events: none;
-}
-.hh-bubble.is-open {
-  opacity: 1;
-  scale: 1;
+  animation: hh-smoke 11s linear calc(4.5s + var(--i) * 2.2s) infinite;
 }
 
-/* Porch string lights and street lamps */
-.hh-bulbs {
+/* Open snow under the painting on upright screens, blended into its lower edge. */
+.hh-hero__ground {
   position: absolute;
-  inset: 0;
-  opacity: 0;
-  pointer-events: none;
-}
-.hh-hero.is-ready .hh-bulbs { animation: hh-fade-in 0.6s 2.9s both; }
-.hh-bulbs i {
-  position: absolute;
-  width: 1.15cqw;
-  aspect-ratio: 1;
-  translate: -50% -50%;
-  border-radius: 50%;
-  background: radial-gradient(circle, #fff8dc 0 16%, rgba(255, 214, 120, 0.8) 34%, rgba(255, 196, 90, 0) 70%);
-  animation: hh-twinkle 2.6s ease-in-out calc(var(--i) * -0.73s) infinite alternate;
-}
-.hh-bulbs::before,
-.hh-bulbs::after {
-  content: "";
-  position: absolute;
-  left: 21.5%;
-  top: 64.5%;
-  width: 8cqw;
-  aspect-ratio: 1;
-  translate: -50% -50%;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 206, 120, 0.42), rgba(255, 206, 120, 0) 68%);
-  mix-blend-mode: screen;
-  animation: hh-lamp 4.6s ease-in-out infinite alternate;
-}
-.hh-bulbs::after {
-  left: 79.5%;
-  animation-delay: -2.1s;
-}
-
-/* The dog and the arriving resident are moved frame by frame in HackerHouseScene.tsx. */
-.hh-actors {
-  position: absolute;
-  inset: 0;
-  filter: brightness(0.55) saturate(0.75);
-  pointer-events: none;
-}
-.hh-hero.is-ready .hh-actors { animation: hh-actors-lit 1s 3.15s both; }
-.hh-dog {
-  position: absolute;
-  left: 60.9%;
-  top: 51.15cqw;
-  width: 5.4cqw;
-  height: 3.08cqw;
-  will-change: transform;
-}
-.hh-dog__sprite,
-.hh-walker__sprite {
-  position: absolute;
-  inset: 0;
-  background-repeat: no-repeat;
-  background-size: 200% 100%;
-  transform-origin: 50% 100%;
-  will-change: transform;
-}
-.hh-dog__shadow,
-.hh-walker__shadow {
-  position: absolute;
-  left: 12%;
-  right: 12%;
-  bottom: -5%;
-  height: 16%;
-  border-radius: 50%;
-  background: rgba(40, 78, 122, 0.28);
-}
-.hh-walker {
-  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: 0;
   left: 0;
-  top: 0;
-  width: 5.74cqw;
-  height: 12.9cqw;
-  transform-origin: 50% 100%;
-  opacity: 0;
-  will-change: transform, opacity;
-}
-.hh-walker__shadow {
-  bottom: -2.5%;
-  height: 6%;
+  display: none;
+  height: calc(var(--lift) + var(--h) * 0.045);
+  background: linear-gradient(to bottom, rgba(121, 139, 171, 0), rgb(121, 139, 171) calc(var(--h) * 0.045), rgb(110, 129, 164));
+  pointer-events: none;
 }
 
+/* Foreground snow: two soft drifts in the bottom corners, closest to the viewer. */
+.hh-hero__drift {
+  position: absolute;
+  z-index: 2;
+  right: -8%;
+  bottom: -5%;
+  left: -8%;
+  height: 24%;
+  background:
+    radial-gradient(52% 100% at 8% 100%, rgba(188, 202, 228, 0.6), transparent 72%),
+    radial-gradient(46% 86% at 94% 100%, rgba(188, 202, 228, 0.5), transparent 72%);
+  filter: blur(10px);
+  translate: calc(var(--mx) * -26px) calc(var(--my) * -9px);
+  pointer-events: none;
+}
 .hh-hero__snow {
   position: absolute;
-  inset: 0;
   z-index: 3;
+  inset: 0;
   width: 100%;
   height: 100%;
   pointer-events: none;
 }
-.hh-hero__fir {
+/* Fine paper grain over the whole picture. */
+.hh-hero__grain {
   position: absolute;
   z-index: 4;
-  top: -1.4vw;
-  left: -2.2vw;
-  width: clamp(150px, 19vw, 330px);
-  height: auto;
-  translate: calc(var(--mx) * -1.4vw) calc(var(--my) * -0.7vw - var(--sy) * 9vw);
-  transform-origin: 0 0;
-  filter: drop-shadow(0 16px 20px rgba(4, 16, 40, 0.3));
-  animation: hh-bough 7s ease-in-out infinite alternate;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: soft-light;
+  opacity: 0.32;
   pointer-events: none;
 }
-.hh-hero__fir--right {
-  left: auto;
-  right: -2.2vw;
-  transform: scaleX(-1);
-  animation-duration: 8.4s;
-  animation-direction: alternate-reverse;
-}
 
+/* Lettering: light and finely spaced, in the empty sky above the roof. */
 .hh-hero__copy {
   position: absolute;
   z-index: 5;
-  top: 84px;
+  top: 78px;
   right: 0;
-  bottom: calc(var(--wh) * 0.71);
+  bottom: calc(var(--lift) + var(--h) * 0.975);
   left: 0;
   display: grid;
   align-content: center;
   justify-items: center;
-  padding: 0 4vw;
+  padding: 0 20px;
   text-align: center;
   font-family: var(--font-display);
   pointer-events: none;
+  animation: hh-copy-in 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s both;
 }
 .hh-hero__copy p {
   margin: 0;
 }
 .hh-hero__eyebrow {
-  font-size: clamp(11px, 1vw, 14px);
-  font-weight: 700;
-  letter-spacing: 0.26em;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.36em;
+  margin-right: -0.36em !important;
   text-transform: uppercase;
-  text-shadow: 0 1px 12px rgba(6, 22, 48, 0.7);
+  color: rgba(243, 239, 230, 0.78);
 }
 .hh-hero__headline {
-  margin: 6px 0 0;
-  font-size: var(--headline);
-  font-weight: 900;
-  font-stretch: 62%;
-  line-height: 0.86;
-  letter-spacing: -0.005em;
+  margin: clamp(12px, 2.2svh, 22px) -0.22em 0 0;
+  font-size: clamp(29px, min(5.5vw, calc(var(--hero-h) * 0.082)), 88px);
+  font-weight: 200;
+  font-stretch: 112%;
+  line-height: 1;
+  letter-spacing: 0.22em;
   white-space: nowrap;
-  color: #fffdf6;
-  text-shadow:
-    0 3px 0 rgba(8, 30, 62, 0.45),
-    0 10px 44px rgba(4, 18, 44, 0.55);
+  color: var(--off-white);
+  text-shadow: none;
 }
 .hh-hero__tagline {
-  margin-top: 10px !important;
-  font-size: clamp(14px, 1.35vw, 19px);
-  font-weight: 600;
-  line-height: 1.2;
-  text-shadow: 0 1px 14px rgba(6, 22, 48, 0.8), 0 0 2px rgba(6, 22, 48, 0.5);
+  margin-top: clamp(12px, 2.2svh, 22px) !important;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  color: rgba(243, 239, 230, 0.8);
 }
 .hh-hero__actions {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 10px;
-  margin-top: 22px;
+  margin-top: clamp(16px, 3svh, 28px);
   pointer-events: auto;
 }
 .hh-hero .hh-hero__button {
-  height: 44px;
-  padding: 0 20px;
+  height: 38px;
+  padding: 0 18px;
+  border: 1px solid rgba(243, 239, 230, 0.5);
   border-radius: 999px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--off-white);
   font-family: var(--font-display);
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: 0.01em;
-  box-shadow: 0 8px 24px rgba(4, 18, 44, 0.38);
-  transition: translate 180ms ease, background-color 180ms ease, color 180ms ease;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease;
 }
 .hh-hero .hh-hero__button svg {
-  color: #7ba23f;
+  width: 14px;
+  height: 14px;
+  color: currentColor;
+  opacity: 0.8;
 }
 .hh-hero .hh-hero__button--apply {
-  background: var(--hh-cream);
-  color: var(--reveal-ink);
-}
-.hh-hero .hh-hero__button--explore {
-  border: 1.5px solid rgba(255, 253, 246, 0.85);
-  background: rgba(12, 38, 72, 0.5);
-  color: #fffdf6;
-  backdrop-filter: blur(3px);
-}
-.hh-hero .hh-hero__button--explore svg {
-  color: var(--hh-butter);
+  border-color: var(--off-white);
+  background: var(--off-white);
+  color: #10203b;
 }
 .hh-hero .hh-hero__button:hover {
-  translate: 0 -2px;
-  background: var(--hh-butter);
-  color: var(--reveal-ink);
+  border-color: var(--off-white);
+  background: rgba(243, 239, 230, 0.14);
+  color: var(--off-white);
 }
-.hh-hero .hh-hero__button:hover svg {
-  color: var(--reveal-ink);
+.hh-hero .hh-hero__button--apply:hover {
+  background: #fffdf8;
+  color: #10203b;
 }
 .hh-hero .hh-hero__button:focus-visible {
-  outline: 3px solid #fffdf6;
+  outline: 2px solid var(--off-white);
   outline-offset: 3px;
 }
 
@@ -508,141 +259,108 @@
   animation-play-state: paused !important;
 }
 
-@keyframes hh-fade-in { from { opacity: 0; } to { opacity: 1; } }
-@keyframes hh-fade-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes hh-push {
+  from { scale: 1; }
+  to { scale: 1.05; }
+}
+@keyframes hh-daybreak {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
 @keyframes hh-switch-on {
   0% { opacity: 0; }
-  10% { opacity: 0.85; }
-  20% { opacity: 0.12; }
-  34% { opacity: 1; }
-  44% { opacity: 0.6; }
-  56%, 100% { opacity: 1; }
+  35% { opacity: 0.78; }
+  55% { opacity: 0.62; }
+  100% { opacity: 1; }
 }
-@keyframes hh-flicker {
-  0%, 100% { opacity: 0.02; }
-  18% { opacity: 0.2; }
-  27% { opacity: 0.08; }
-  46% { opacity: 0.24; }
-  61% { opacity: 0.05; }
-  80% { opacity: 0.16; }
+@keyframes hh-breathe {
+  0%, 100% { opacity: 1; }
+  38% { opacity: 0.93; }
+  64% { opacity: 0.98; }
+  82% { opacity: 0.91; }
 }
-@keyframes hh-actors-lit {
-  from { filter: brightness(0.55) saturate(0.75); }
-  to { filter: brightness(1) saturate(1); }
+@keyframes hh-door-open {
+  from { opacity: 0; clip-path: inset(0 0 var(--cut) 38%); }
+  to { opacity: 1; clip-path: inset(0 0 var(--cut) 0); }
 }
-@keyframes hh-smoke-a {
-  0% { transform: translate(0, 0) scale(0.35); opacity: 0; }
-  10% { opacity: 0.62; }
-  35% { transform: translate(0.9cqw, -2.2cqw) scale(0.9); }
-  60% { transform: translate(0.2cqw, -4.2cqw) scale(1.3); opacity: 0.4; }
-  85% { transform: translate(1.6cqw, -6cqw) scale(1.7); }
-  100% { transform: translate(2.6cqw, -7.2cqw) scale(2); opacity: 0; }
+@keyframes hh-blade {
+  from { opacity: 0.4; clip-path: inset(var(--cut) 100% 0 0); }
+  to { opacity: 1; clip-path: inset(var(--cut) 0 0 0); }
 }
-@keyframes hh-smoke-b {
-  0% { transform: translate(0, 0) scale(0.3); opacity: 0; }
+@keyframes hh-smoke {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.5); }
   12% { opacity: 0.55; }
-  30% { transform: translate(-0.5cqw, -1.8cqw) scale(0.85); }
-  58% { transform: translate(0.9cqw, -3.9cqw) scale(1.25); opacity: 0.38; }
-  82% { transform: translate(0.3cqw, -5.6cqw) scale(1.6); }
-  100% { transform: translate(1.9cqw, -7cqw) scale(1.95); opacity: 0; }
+  60% { opacity: 0.22; }
+  100% { opacity: 0; transform: translate(3.4cqw, -8.5cqw) scale(2.6); }
 }
-@keyframes hh-sway {
-  from { transform: rotate(-2.6deg) translateY(0); }
-  to { transform: rotate(2.4deg) translateY(-1.2%); }
-}
-@keyframes hh-tail {
-  from { transform: rotate(-12deg); }
-  to { transform: rotate(18deg); }
-}
-@keyframes hh-ghost-peek {
-  0%, 10% { transform: translateY(104%); animation-timing-function: ease-out; }
-  17%, 26% { transform: translateY(58%); animation-timing-function: cubic-bezier(0.3, 1.5, 0.6, 1); }
-  33% { transform: translateY(4%) rotate(0deg); animation-timing-function: ease-in-out; }
-  41% { transform: translateY(4%) rotate(-6deg); animation-timing-function: ease-in-out; }
-  49% { transform: translateY(4%) rotate(6deg); animation-timing-function: ease-in-out; }
-  57% { transform: translateY(4%) rotate(-5deg); animation-timing-function: ease-in-out; }
-  66% { transform: translateY(6%) rotate(0deg); animation-timing-function: ease-in; }
-  75%, 100% { transform: translateY(104%); }
-}
-@keyframes hh-ghost-wave {
-  0%, 34% { transform: rotate(38deg); animation-timing-function: ease-in-out; }
-  39% { transform: rotate(-38deg); animation-timing-function: ease-in-out; }
-  44% { transform: rotate(8deg); animation-timing-function: ease-in-out; }
-  49% { transform: rotate(-38deg); animation-timing-function: ease-in-out; }
-  54% { transform: rotate(8deg); animation-timing-function: ease-in-out; }
-  59% { transform: rotate(-38deg); animation-timing-function: ease-in-out; }
-  66%, 100% { transform: rotate(38deg); }
-}
-@keyframes hh-ghost-hello {
-  from { transform: rotate(-40deg); }
-  to { transform: rotate(10deg); }
-}
-@keyframes hh-twinkle {
-  from { opacity: 0.12; scale: 0.8; }
-  to { opacity: 1; scale: 1.15; }
-}
-@keyframes hh-lamp {
-  from { opacity: 0.55; scale: 0.94; }
-  to { opacity: 1; scale: 1.06; }
-}
-@keyframes hh-bough {
-  from { rotate: -1.2deg; }
-  to { rotate: 1.6deg; }
+@keyframes hh-copy-in {
+  from { opacity: 0; translate: 0 10px; }
+  to { opacity: 1; translate: 0 0; }
 }
 
-/* Phones and upright tablets: the painting is wider than the screen, framed on the house, the door and the people. */
+/* Phones and upright tablets: the whole house and its door, with open snow beneath and the sky above. */
 @media (max-aspect-ratio: 1/1) {
   .hh-hero {
-    --ww: 160vw;
-    --wx: -24vw;
-    --headline: 15vw;
+    --lift: calc(var(--hero-h) * 0.06);
   }
-  .hh-hero__fir {
-    width: 30vw;
-  }
-  .hh-bubble {
-    font-size: max(10px, 1.5cqw);
-  }
-}
-@media (max-width: 600px) and (max-aspect-ratio: 1/1) {
-  .hh-hero {
-    --headline: 24vw;
-    --copy-h: calc(var(--headline) * 1.72 + 128px);
-  }
-  .hh-hero__copy {
-    top: 72px;
-  }
-  .hh-hero__headline {
-    white-space: normal;
-  }
-  .hh-hero__headline span {
+  .hh-hero__ground {
     display: block;
   }
+}
+@media (max-width: 600px) {
+  .hh-hero {
+    --hero-h: max(100svh, 620px);
+  }
+  .hh-hero__copy {
+    top: 70px;
+  }
+  .hh-hero__eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    margin-right: -0.3em !important;
+  }
+  .hh-hero__tagline {
+    font-size: 13px;
+  }
   .hh-hero .hh-hero__button {
-    height: 42px;
     padding: 0 14px;
-    font-size: 14px;
+    font-size: 12.5px;
   }
 }
 
-/* The logo sits on its own cream plate, so it reads over the leaves and anywhere on the picture. */
-.hh-page .light-nav .light-nav__brand {
-  position: relative;
-  isolation: isolate;
-  color: var(--light-ink);
+/* Navigation over the night sky: plain off-white, turning dark again over the cream sections.
+   The top of the page is always the sky, so it is off-white there before the page has finished loading too. */
+.hh-page .light-nav:not(.light-nav--open):is(.light-nav--inverse, :not(.light-nav--scrolled)) .light-nav__brand {
+  color: #f3efe6;
 }
-.hh-page .light-nav .light-nav__brand::before {
-  content: "";
-  position: absolute;
-  inset: -9px -16px;
-  z-index: -1;
-  border-radius: 999px;
-  background: rgba(255, 250, 236, 0.94);
-  box-shadow: 0 6px 18px rgba(70, 45, 15, 0.16);
+.hh-page .light-nav:not(.light-nav--open):is(.light-nav--inverse, :not(.light-nav--scrolled)) .light-nav__actions > .light-button--small {
+  border-color: #f3efe6;
+  background: #f3efe6;
+  color: #10203b !important;
 }
-@media (max-width: 760px) {
-  .hh-page .light-nav .light-nav__brand::before {
-    inset: -8px -10px;
+.hh-page .light-nav:not(.light-nav--open):is(.light-nav--inverse, :not(.light-nav--scrolled)) .light-nav__menu {
+  border-color: rgba(243, 239, 230, 0.5);
+  background: rgba(243, 239, 230, 0.08);
+}
+.hh-page .light-nav:not(.light-nav--open):is(.light-nav--inverse, :not(.light-nav--scrolled)) .light-nav__menu span {
+  background: #f3efe6;
+}
+@media (min-width: 901px) {
+  .hh-page .light-nav:not(.light-nav--open):is(.light-nav--inverse, :not(.light-nav--scrolled)) .light-nav__links {
+    border-color: rgba(243, 239, 230, 0.2);
+    background: rgba(11, 26, 51, 0.36);
+    box-shadow: none;
+  }
+  .hh-page .light-nav:not(.light-nav--open):is(.light-nav--inverse, :not(.light-nav--scrolled)) .light-nav__links a {
+    color: rgba(243, 239, 230, 0.86);
+  }
+  .hh-page .light-nav:not(.light-nav--open):is(.light-nav--inverse, :not(.light-nav--scrolled)) .light-nav__links a:hover {
+    background: rgba(243, 239, 230, 0.12);
+    color: #fff;
+  }
+  .hh-page .light-nav:not(.light-nav--open):is(.light-nav--inverse, :not(.light-nav--scrolled)) .light-nav__links a.light-nav__link--active {
+    background: rgba(243, 239, 230, 0.14);
+    color: #d3e6a4;
   }
 }
 
@@ -762,16 +480,16 @@
     animation: none !important;
     transition: none !important;
   }
-  .hh-hero__dusk { display: none; }
-  .hh-world__lit,
-  .hh-light,
-  .hh-room,
-  .hh-attic { opacity: 1; }
-  .hh-bulbs { opacity: 0.8; }
-  .hh-actors { filter: none; }
-  .hh-ghost { transform: translateY(4%); }
+  .hh-hero__world,
+  .hh-hero__drift {
+    translate: none;
+  }
+  .hh-house__night,
+  .hh-hero__snow {
+    display: none;
+  }
   .hh-smoke i {
-    opacity: calc(0.6 - var(--i) * 0.09);
-    transform: translate(calc(var(--i) * 0.42cqw), calc(var(--i) * -1.15cqw)) scale(calc(0.5 + var(--i) * 0.26));
+    opacity: calc(0.4 - var(--i) * 0.07);
+    transform: translate(calc(var(--i) * 0.7cqw), calc(var(--i) * -1.7cqw)) scale(calc(0.6 + var(--i) * 0.4));
   }
 }

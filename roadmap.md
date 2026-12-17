@@ -67,3 +67,10 @@
 
 - [x] Replace the terminal hero with the illustrated house scene, real-text headline, cream details strip and warm page colours; desktop and phone versions.
 - [x] Verify desktop, tablet and phone layouts, links, reduced motion and no sideways scroll.
+
+## Hacker House Modernisme winter hero (requested Dec 17, 2026)
+- [ ] Replace the hero with an original Casa Mila-inspired limestone house on a snowy evening: no people, animals or characters anywhere on the page
+- [ ] Nine amber windows light one by one, door opens with a blade of light, sparse snow, slow push-in, thin smoke, breathing window light
+- [ ] Light, finely spaced headline in the sky; slim buttons; off-white logo and navigation over the scene
+- [ ] Remove the dog, walker, guitarist, ghost, bubble, fir branches and their images; empty interior image below the hero
+- [ ] Check 390, 768, 1024, 1280 and 1440px; preview only
