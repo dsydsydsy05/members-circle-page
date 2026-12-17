@@ -2,7 +2,7 @@ import { ArrowDownRight, ArrowUpRight, Utensils, Mic, Camera, Clapperboard, Moun
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { S27_PROGRAMS } from "@/lib/s27-programs";
-import houseArtwork from "@/assets/s27-hacker-house.jpg";
+import houseArtwork from "@/assets/hacker-house/garden-table.webp";
 
 const included = [
   ["Chef-cooked dinners, 5 nights a week", "A private chef cooks dinner for the house Monday through Friday. You don't have to plan, shop, or cook."],
@@ -51,7 +51,7 @@ export function HackerHouseIntroduction() {
             {experiences.map(({ id, label, icon: Icon }, index) => <TabsTrigger key={id} value={id} className="hh-experience-trigger"><span className="hh-item-index">0{index + 1}</span><Icon aria-hidden="true" /><span>{label}</span><ArrowUpRight className="hh-experience-arrow" aria-hidden="true" /></TabsTrigger>)}
           </TabsList>
           <div className="hh-experience-stage">
-            <img src={houseArtwork} alt="Abstract wireframe and halftone collage for The Room Hacker House" className="hh-experience-art" loading="lazy" />
+            <img src={houseArtwork} alt="Illustration of friends laughing over dinner at a long garden table under string lights, in front of the house porch" className="hh-experience-art" loading="lazy" width={1200} height={400} />
             {experiences.map(({ id, stamp, headline, item }) => <TabsContent key={id} value={id} className="hh-experience-panel"><span className="hh-experience-stamp">{stamp}</span><h3>{headline}</h3><p>{item?.[1]}</p>{id === "story" && <span className="hh-experience-note">Camera participation is optional.</span>}</TabsContent>)}
           </div>
         </Tabs>

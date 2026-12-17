@@ -18,9 +18,6 @@ export const Route = createFileRoute("/hacker-house")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=VT323&display=swap" },
-    ],
   }),
   component: HackerHouseTerminal,
 });

@@ -62,3 +62,8 @@
 
 - [x] Add a dark Supply Co. shop page in the OpenAI Supply layout, linked from the navigation and footer.
 - [x] Show six blurred, unnamed Coming soon placeholders per the user's answer; no specific products.
+
+# Hacker House sunny illustrated hero
+
+- [x] Replace the terminal hero with the illustrated house scene, real-text headline, cream details strip and warm page colours; desktop and phone versions.
+- [x] Verify desktop, tablet and phone layouts, links, reduced motion and no sideways scroll.
