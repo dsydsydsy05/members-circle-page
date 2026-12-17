@@ -399,7 +399,8 @@
 
 /* ------------------------------------------------------------------ Hacker House */
 
-/* The home page card keeps the dark terminal dress. */
+/* Shared by the Hacker House page and its card on the home page. */
+.hh-page,
 .s27-program--hackerHouse {
   --reveal-bg: #040504;
   --reveal-ink: #d9f5df;
@@ -408,20 +409,113 @@
   --hh-dim: rgba(98, 240, 123, 0.58);
   --hh-char: 6ms;
 }
-/* The page itself is a pale studio backdrop: real objects and flat drawings share it. */
 .hh-page {
-  --reveal-bg: #e9e9e7;
-  --reveal-ink: #111311;
-  --reveal-accent: #456f1a;
-  --hh-green: #456f1a;
-  --hh-cable: #7ba23f;
-  --hh-dim: color-mix(in srgb, #111311 58%, transparent);
-  background: var(--reveal-bg);
+  background: radial-gradient(120% 70% at 50% 20%, #0a120b 0%, var(--reveal-bg) 70%);
 }
 .hh-page main,
 .hh-page .light-footer {
   background: transparent;
 }
+.hh-screen {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-height: 100svh;
+  overflow: hidden;
+  padding: clamp(104px, 14svh, 140px) max(24px, 6vw) 64px;
+  font-family: "VT323", ui-monospace, monospace;
+  color: var(--hh-green);
+  text-shadow: 0 0 10px rgba(98, 240, 123, 0.35);
+}
+.hh-screen__inner {
+  position: relative;
+  z-index: 2;
+  align-self: start;
+  justify-self: start;
+  width: min(100%, 1180px);
+}
+.hh-prompt {
+  margin: 0;
+  font-size: clamp(17px, 1.5vw, 24px);
+  color: var(--hh-dim);
+}
+.hh-title {
+  margin: 0.25em 0 0.3em;
+  font-size: clamp(52px, min(7vw, 11.5svh), 128px);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: 0;
+}
+.hh-key {
+  margin: 0 0 0.4em;
+  animation: hh-glitch 520ms steps(4, end) calc(150ms + var(--at) * var(--hh-char)) both;
+}
+.hh-key p {
+  margin: 0;
+}
+.hh-key__label {
+  font-size: clamp(19px, 1.75vw, 30px);
+  color: var(--hh-dim);
+}
+.hh-key__value {
+  font-size: clamp(34px, min(4.4vw, 7.2svh), 76px);
+  line-height: 1;
+}
+.hh-key__count {
+  font-size: clamp(64px, min(10vw, 16svh), 176px);
+  line-height: 0.95;
+  font-variant-numeric: tabular-nums;
+  color: #b8ffc6;
+  text-shadow:
+    0 0 14px rgba(98, 240, 123, 0.55),
+    0 0 40px rgba(98, 240, 123, 0.25);
+}
+.hh-table {
+  margin: 0.3em 0 0.5em;
+}
+.hh-table dd,
+.hh-line {
+  margin: 0;
+  font-size: clamp(19px, min(1.85vw, 3.6svh), 32px);
+  line-height: 1.26;
+}
+.hh-line--comment {
+  color: var(--hh-dim);
+}
+
+/* Lines type themselves out in order: one character every --hh-char. */
+.hh-typed {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: pre;
+  vertical-align: bottom;
+  width: calc(var(--chars) * 1ch);
+  /* Backwards only: once typed, the line falls back to its full width. Holding the last
+     keyframe can stop one step short, because the computed progress lands at 0.9999. */
+  animation: hh-type calc(var(--chars) * var(--hh-char)) steps(var(--chars), end)
+    calc(150ms + var(--at) * var(--hh-char)) backwards;
+}
+.hh-cursor {
+  display: inline-block;
+  width: 0.55em;
+  height: 0.95em;
+  margin-left: 0.2em;
+  vertical-align: -0.12em;
+  background: currentColor;
+  box-shadow: 0 0 10px rgba(98, 240, 123, 0.6);
+  animation: hh-blink 1.05s steps(1) calc(150ms + var(--at) * var(--hh-char)) infinite both;
+}
+.hh-scanlines {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 2px, rgba(0, 0, 0, 0.22) 2px 3px),
+    radial-gradient(130% 100% at 50% 50%, transparent 60%, rgba(0, 0, 0, 0.55) 100%);
+}
+
 /* The robot: the glowing round face from the first version, without its icon frame, in
    phosphor green. It peeks up from the bottom right; only the top half is on screen. */
 .hh-robot {
@@ -435,6 +529,80 @@
   animation:
     hh-peek 1000ms cubic-bezier(0.2, 0.9, 0.25, 1.15) 350ms both,
     hh-bob 5s ease-in-out 1400ms infinite;
+}
+/* The robot is a button: strip the native look, keep a visible focus ring. */
+button.hh-robot {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+button.hh-robot:focus-visible {
+  outline: none;
+}
+button.hh-robot:focus-visible .hh-robot__body {
+  outline: 2px solid var(--hh-green);
+  outline-offset: 6px;
+}
+/* Centred above the robot's head. */
+.hh-robot__bubble-slot {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 18px);
+  translate: -50% 0;
+}
+/* Speech bubble, drawn like a terminal window, with a tail pointing down at the robot. */
+.hh-bubble {
+  position: relative;
+  display: block;
+  padding: 0.55em 0.9em 0.6em;
+  border: 2px solid var(--hh-green);
+  border-radius: 14px;
+  background: #061008;
+  font-family: "VT323", ui-monospace, monospace;
+  font-size: clamp(22px, 2vw, 32px);
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--hh-green);
+  text-shadow: 0 0 10px rgba(98, 240, 123, 0.5);
+  box-shadow: 0 0 24px rgba(98, 240, 123, 0.25);
+  transform-origin: 50% 100%;
+  animation:
+    hh-bubble-in 260ms cubic-bezier(0.2, 0.9, 0.3, 1.3) both,
+    hh-bubble-out 300ms ease 4200ms forwards;
+}
+.hh-bubble::after {
+  content: "";
+  position: absolute;
+  left: calc(50% - 9px);
+  bottom: -11px;
+  width: 18px;
+  height: 18px;
+  border-right: 2px solid var(--hh-green);
+  border-bottom: 2px solid var(--hh-green);
+  background: #061008;
+  transform: rotate(45deg) skew(8deg, 8deg);
+}
+.hh-bubble__text {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  width: calc(var(--chars) * 1ch);
+  animation: hh-type calc(var(--chars) * 35ms) steps(var(--chars), end) 160ms backwards;
+}
+@keyframes hh-bubble-in {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+}
+@keyframes hh-bubble-out {
+  to {
+    opacity: 0;
+    scale: 0.9;
+  }
 }
 .hh-robot__glow {
   position: absolute;
@@ -494,6 +662,29 @@
   translate: 0 -12%;
 }
 
+@keyframes hh-type {
+  from {
+    width: 0;
+  }
+}
+@keyframes hh-glitch {
+  0% {
+    opacity: 0;
+    translate: -0.15em 0;
+  }
+  50% {
+    opacity: 0.6;
+    translate: 0.1em 0;
+  }
+}
+@keyframes hh-blink {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
 @keyframes hh-peek {
   from {
     translate: 0 110%;
@@ -519,12 +710,41 @@
   }
 }
 
+/* Short laptop windows: trim the frame so the whole screen fits without scrolling. */
+@media (min-width: 761px) and (max-height: 720px) {
+  .hh-screen {
+    padding-top: 92px;
+    padding-bottom: 36px;
+  }
+}
+
 @media (max-width: 760px) {
+  .hh-screen {
+    padding: 100px 18px calc(62vw * 0.54 + 40px);
+  }
+  .hh-title {
+    font-size: clamp(44px, 13vw, 64px);
+  }
+  .hh-key__count {
+    font-size: clamp(48px, 15vw, 72px);
+  }
+  /* Narrow screens wrap the lines, so they fade in rather than type across. */
+  .hh-typed {
+    display: inline;
+    width: auto;
+    white-space: pre-wrap;
+    animation: hh-fade 260ms ease calc(150ms + var(--at) * var(--hh-char)) both;
+  }
   .hh-robot {
     right: auto;
     left: 50%;
     width: 62vw;
     margin-left: -31vw;
+  }
+  @keyframes hh-fade {
+    from {
+      opacity: 0;
+    }
   }
 }
 

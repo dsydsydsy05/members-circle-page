@@ -62,8 +62,3 @@
 
 - [x] Add a dark Supply Co. shop page in the OpenAI Supply layout, linked from the navigation and footer.
 - [x] Show six blurred, unnamed Coming soon placeholders per the user's answer; no specific products.
-
-# Hacker House restyle
-
-- [x] Restyle the Hacker House page after the supplied reference: pale backdrop, real sticker-covered house, drawn cable and plug, sticker labels and buttons; application and copy unchanged.
-- [x] Verify hero, greeting, sections and application entry on desktop and mobile.
