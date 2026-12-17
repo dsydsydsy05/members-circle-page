@@ -30,6 +30,7 @@ import { Route as PartnersRouteImport } from './routes/partners'
 import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as QaRouteImport } from './routes/qa'
 import { Route as ResourcesRouteImport } from './routes/resources'
+import { Route as ShopRouteImport } from './routes/shop'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as WaitlistRouteImport } from './routes/waitlist'
 import { Route as GuestGuestIdRouteImport } from './routes/guest.$guestId'
@@ -151,6 +152,11 @@ const ResourcesRoute = ResourcesRouteImport.update({
   path: '/resources',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ShopRoute = ShopRouteImport.update({
+  id: '/shop',
+  path: '/shop',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
@@ -251,6 +257,7 @@ export interface FileRoutesByFullPath {
   '/projects': typeof ProjectsRoute
   '/qa': typeof QaRoute
   '/resources': typeof ResourcesRoute
+  '/shop': typeof ShopRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/waitlist': typeof WaitlistRoute
   '/guest/$guestId': typeof GuestGuestIdRoute
@@ -288,6 +295,7 @@ export interface FileRoutesByTo {
   '/projects': typeof ProjectsRoute
   '/qa': typeof QaRoute
   '/resources': typeof ResourcesRoute
+  '/shop': typeof ShopRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/waitlist': typeof WaitlistRoute
   '/guest/$guestId': typeof GuestGuestIdRoute
@@ -327,6 +335,7 @@ export interface FileRoutesById {
   '/projects': typeof ProjectsRoute
   '/qa': typeof QaRoute
   '/resources': typeof ResourcesRoute
+  '/shop': typeof ShopRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/waitlist': typeof WaitlistRoute
   '/guest/$guestId': typeof GuestGuestIdRoute
@@ -367,6 +376,7 @@ export interface FileRouteTypes {
     | '/projects'
     | '/qa'
     | '/resources'
+    | '/shop'
     | '/sitemap.xml'
     | '/waitlist'
     | '/guest/$guestId'
@@ -404,6 +414,7 @@ export interface FileRouteTypes {
     | '/projects'
     | '/qa'
     | '/resources'
+    | '/shop'
     | '/sitemap.xml'
     | '/waitlist'
     | '/guest/$guestId'
@@ -442,6 +453,7 @@ export interface FileRouteTypes {
     | '/projects'
     | '/qa'
     | '/resources'
+    | '/shop'
     | '/sitemap.xml'
     | '/waitlist'
     | '/guest/$guestId'
@@ -481,6 +493,7 @@ export interface RootRouteChildren {
   ProjectsRoute: typeof ProjectsRoute
   QaRoute: typeof QaRoute
   ResourcesRoute: typeof ResourcesRoute
+  ShopRoute: typeof ShopRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   WaitlistRoute: typeof WaitlistRoute
   GuestGuestIdRoute: typeof GuestGuestIdRoute
@@ -639,6 +652,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResourcesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/shop': {
+      id: '/shop'
+      path: '/shop'
+      fullPath: '/shop'
+      preLoaderRoute: typeof ShopRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sitemap.xml': {
       id: '/sitemap.xml'
       path: '/sitemap.xml'
@@ -795,6 +815,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProjectsRoute: ProjectsRoute,
   QaRoute: QaRoute,
   ResourcesRoute: ResourcesRoute,
+  ShopRoute: ShopRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   WaitlistRoute: WaitlistRoute,
   GuestGuestIdRoute: GuestGuestIdRoute,

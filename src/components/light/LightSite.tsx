@@ -16,6 +16,7 @@ const links = [
   { to: "/hacker-house", label: "Hacker House" },
   { to: "/dali", label: "Dali S27" },
   { to: "/ces", label: "CES Event" },
+  { to: "/shop", label: "Supply Co." },
   // Ecosystem (/partners) temporarily hidden.
 ] as const;
 
@@ -186,6 +187,7 @@ export function LightSiteFooter() {
           <Link to="/hacker-house">Hacker House</Link>
           <Link to="/dali">Dali S27</Link>
           <Link to="/ces">CES Event</Link>
+          <Link to="/shop">Supply Co.</Link>
           {/* Ecosystem temporarily hidden */}
           <Link to="/auth">Enter</Link>
         </nav>
