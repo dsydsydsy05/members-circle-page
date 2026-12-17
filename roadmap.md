@@ -69,8 +69,10 @@
 - [x] Verify desktop, tablet and phone layouts, links, reduced motion and no sideways scroll.
 
 ## Hacker House Modernisme winter hero (requested Dec 17, 2026)
-- [ ] Replace the hero with an original Casa Mila-inspired limestone house on a snowy evening: no people, animals or characters anywhere on the page
-- [ ] Nine amber windows light one by one, door opens with a blade of light, sparse snow, slow push-in, thin smoke, breathing window light
-- [ ] Light, finely spaced headline in the sky; slim buttons; off-white logo and navigation over the scene
-- [ ] Remove the dog, walker, guitarist, ghost, bubble, fir branches and their images; empty interior image below the hero
-- [ ] Check 390, 768, 1024, 1280 and 1440px; preview only
+- [x] Original Casa Mila-inspired limestone house on a snowy evening; no people, animals or characters on the page
+- [x] Nine amber windows light one by one, door opens with a blade of light, sparse snow, slow push-in, thin smoke, breathing window light
+- [x] Light, finely spaced headline in the sky; slim buttons; off-white logo and navigation over the scene, dark over cream
+- [x] Old dog, walker, guitarist, ghost, bubble, fir code and images removed; empty interior image below the hero
+- [x] Checked at 390, 768, 1024, 1280 and 1440px; preview only
+- [ ] Unlit state: a faint trace of orange door light on the snow shows for the first seconds before the door opens
+- [ ] Phone menu opened over the hero: confirm logo and menu icon read well once the panel has finished opening
