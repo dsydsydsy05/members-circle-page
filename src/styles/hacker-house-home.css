@@ -3,13 +3,17 @@
 .hh-page {
   --reveal-bg: #fbf3e2;
   --reveal-ink: #3b2a1e;
-  --reveal-accent: #64832f;
-  --hh-green: #64832f;
-  --hh-dim: color-mix(in srgb, #3b2a1e 62%, transparent);
+  /* Text colours keep at least 4.5:1 on the cream page and on the tinted active tab. */
+  --reveal-accent: #4a6a1a;
+  --hh-green: #4a6a1a;
+  --hh-dim: #6b5443;
   --hh-cream: #fbf3e2;
   --hh-butter: #f6d98a;
   --hh-terracotta: #c4623c;
   background: var(--reveal-bg);
+}
+.hh-page main {
+  --light-muted: #6b5443;
 }
 
 /* ---------------------------------------------------------------- Scene */
@@ -20,7 +24,8 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  height: clamp(100svh, var(--hh-scene-height), 135svh);
+  /* Fills the screen, but never grows much past the painting, so the sides stay in view. */
+  height: clamp(min(100svh, var(--hh-scene-height) * 1.08), var(--hh-scene-height), 135svh);
   background: #a9cdea;
   color: #fff;
 }
@@ -28,8 +33,8 @@
 .hh-hero__stage {
   position: absolute;
   top: 0;
-  left: 50%;
-  translate: -50% 0;
+  /* Any crop comes off the right, so the dinner table on the left is never cut. */
+  left: 0;
   height: max(100%, var(--hh-scene-height));
   aspect-ratio: 2560 / 1712;
   container-type: size;
@@ -212,9 +217,12 @@
 @media (max-aspect-ratio: 9/10) {
   .hh-hero {
     --hh-scene-height: 216.216vw;
-    height: clamp(100svh, var(--hh-scene-height), 130svh);
+    /* The whole painting, down to the garden path, on phones and tablets alike. */
+    height: max(100svh, var(--hh-scene-height));
   }
   .hh-hero__stage {
+    left: 50%;
+    translate: -50% 0;
     aspect-ratio: 1184 / 2560;
   }
   .hh-hero__lights--wide { display: none; }
@@ -264,15 +272,25 @@
   }
 }
 
-/* A pale glow under the logo, so it reads over the tree in the corner. */
-.hh-hero::after {
+/* The logo sits on its own cream plate, so it reads over the leaves and anywhere on the picture. */
+.hh-page .light-nav .light-nav__brand {
+  position: relative;
+  isolation: isolate;
+  color: var(--light-ink);
+}
+.hh-page .light-nav .light-nav__brand::before {
   content: "";
   position: absolute;
-  inset: 0 auto auto 0;
-  width: 360px;
-  height: 150px;
-  background: radial-gradient(ellipse 50% 50% at 28% 32%, rgba(255, 250, 232, 0.82), rgba(255, 250, 232, 0) 100%);
-  pointer-events: none;
+  inset: -9px -16px;
+  z-index: -1;
+  border-radius: 999px;
+  background: rgba(255, 250, 236, 0.94);
+  box-shadow: 0 6px 18px rgba(70, 45, 15, 0.16);
+}
+@media (max-width: 760px) {
+  .hh-page .light-nav .light-nav__brand::before {
+    inset: -8px -10px;
+  }
 }
 
 /* ---------------------------------------------------------------- Details strip */
@@ -321,7 +339,7 @@
 .hh-details__count {
   padding: 3px 12px;
   border-radius: 999px;
-  background: #64832f;
+  background: var(--hh-green);
   color: #fffdf6;
   font-size: 14px;
   font-weight: 700;
