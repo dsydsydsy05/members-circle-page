@@ -130,17 +130,12 @@ function HouseSceneInner() {
       <div className="hh-hero" data-fade>
         <div className="hh-hero__ground" aria-hidden="true" />
         <canvas ref={canvasRef} className="hh-hero__snow" aria-hidden="true" />
-        <p className="hh-hero__note hh-hero__note--place">Newton, MA</p>
-        <p className="hh-hero__note hh-hero__note--class">Class of 2027</p>
-        <p className="hh-hero__note hh-hero__note--founders">7 to 9 founders, one year</p>
-        <p className="hh-hero__note hh-hero__note--deadline">Applications close March 15, 2027</p>
         <div className="hh-hero__copy">
           <h1 id="hh-title" className="hh-hero__headline" aria-label="Welcome home">
             <span className="hh-hero__welcome">Welcome</span>{" "}
             <span className="hh-hero__home">home</span>
           </h1>
           <div className="hh-hero__actions">
-            <a className="hh-hero__text-link" href="#hh-application">Apply</a>
             <a className="hh-hero__text-link" href="#hh-explore">Meet the house</a>
           </div>
         </div>

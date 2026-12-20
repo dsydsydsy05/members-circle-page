@@ -47,11 +47,11 @@
   pointer-events: none;
 }
 
-/* An invitation set by hand: close serif capitals, a flowing script, and quiet print captions. */
+/* Direct, compact lettering for a house of builders. */
 .hh-hero__copy {
   position: absolute;
-  top: clamp(96px, 11svh, 160px);
-  left: 45%;
+  top: clamp(110px, 13svh, 180px);
+  left: 48%;
   width: max-content;
   max-width: calc(100% - 40px);
   transform: translateX(-50%);
@@ -61,36 +61,20 @@
   margin: 0;
   display: flex;
   flex-direction: column;
-  font-weight: 500;
+  font-family: "JetBrains Mono", "IBM Plex Mono", monospace;
+  font-size: clamp(54px, min(7.2vw, 10svh), 112px);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.075em;
   text-shadow: none;
 }
-.hh-hero__welcome {
-  font-family: "Bodoni Moda", "Bodoni MT", "Didot", serif;
-  font-size: clamp(66px, min(10vw, 12svh), 150px);
-  font-weight: 500;
-  line-height: 0.92;
-  letter-spacing: -0.045em;
-  text-transform: uppercase;
-  transform: scaleX(0.88);
-  transform-origin: left center;
-}
 .hh-hero__home {
-  align-self: flex-end;
-  margin-top: -0.32em;
-  margin-right: -0.06em;
-  font-family: "Pinyon Script", cursive;
-  font-size: clamp(94px, min(14vw, 16svh), 204px);
-  font-weight: 400;
-  line-height: 0.85;
-  letter-spacing: 0;
+  align-self: flex-start;
 }
 .hh-hero__actions {
   display: flex;
-  justify-content: center;
-  gap: 30px;
-  margin-top: 23px;
-  padding-right: 12%;
-  font-family: "Bodoni Moda", "Didot", serif;
+  margin-top: 22px;
+  font-family: var(--font-mono);
 }
 .hh-hero__text-link {
   position: relative;
@@ -98,11 +82,8 @@
   align-items: center;
   min-height: 44px;
   color: inherit;
-  font-size: 17px;
+  font-size: 12px;
   font-weight: 500;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 7px;
 }
 .hh-hero__text-link::after {
   content: "";
@@ -113,27 +94,37 @@
   height: 1px;
   background: currentColor;
 }
-.hh-hero__text-link:hover::after {
-  bottom: 4px;
-}
+.hh-hero__text-link:hover::after { bottom: 4px; }
 .hh-hero__text-link:focus-visible {
   outline: 1px solid currentColor;
   outline-offset: 5px;
 }
-.hh-hero__note {
-  position: absolute;
-  margin: 0;
-  font-family: "Bodoni Moda", "Didot", serif;
-  font-size: 13px;
+/* Outside the camera stage: stays readable during every room transition and below the tour. */
+.hh-floating-apply {
+  position: fixed;
+  z-index: 40;
+  right: 26px;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  min-height: 48px;
+  padding: 0 20px;
+  border: 1px solid #a9d05c;
+  border-radius: 4px;
+  background: #a9d05c;
+  color: #14200c;
+  font-family: var(--font-mono);
+  font-size: 14px;
   font-weight: 500;
-  line-height: 1.5;
-  color: var(--off-white);
+  text-decoration: none;
 }
-.hh-hero__note--place { top: 88px; left: 30px; }
-.hh-hero__note--class { top: 88px; right: 30px; }
-.hh-hero__note--founders { bottom: 25px; left: 30px; }
-.hh-hero__note--deadline { bottom: 25px; right: 30px; }
-
+.hh-floating-apply:hover { background: #bfe279; }
+.hh-floating-apply:focus-visible {
+  outline: 2px solid #fbf3e2;
+  outline-offset: 4px;
+}
 @keyframes hh-lights {
   from { opacity: 0; }
   to { opacity: 1; }
@@ -143,32 +134,10 @@
   to { opacity: 1; transform: none; }
 }
 @media (max-width: 600px) {
-  .hh-hero__copy {
-    top: 144px;
-    left: 48%;
-  }
-  .hh-hero__welcome {
-    font-size: clamp(56px, 17vw, 90px);
-  }
-  .hh-hero__home {
-    font-size: clamp(88px, 27vw, 140px);
-    margin-top: -0.2em;
-  }
-  .hh-hero__actions {
-    margin-top: 14px;
-    gap: 26px;
-    padding-right: 0;
-  }
-  .hh-hero__text-link { font-size: 16px; }
-  .hh-hero__note { font-size: 12px; }
-  .hh-hero__note--place { top: 94px; left: 22px; }
-  .hh-hero__note--deadline {
-    bottom: 24px;
-    left: 22px;
-    right: auto;
-  }
-  .hh-hero__note--class,
-  .hh-hero__note--founders { display: none; }
+  .hh-hero__copy { top: 144px; left: 48%; }
+  .hh-hero__headline { font-size: clamp(45px, 12vw, 68px); }
+  .hh-hero__actions { margin-top: 14px; }
+  .hh-floating-apply { right: 18px; bottom: max(14px, env(safe-area-inset-bottom)); gap: 18px; padding-inline: 16px; }
 }
 
 /* Navigation over the night sky: plain off-white, turning dark again over the cream sections.
@@ -445,9 +414,8 @@
   color: var(--ink);
 }
 
-/* Floor plan and the small Apply link, shown once you are inside. */
-.hh-plan,
-.hh-tour__apply {
+/* Floor plan, shown once you are inside. */
+.hh-plan {
   position: absolute;
   z-index: 3;
   bottom: 22px;
@@ -455,13 +423,13 @@
   visibility: hidden;
   transition: opacity 400ms ease, visibility 400ms;
 }
-.is-inside .hh-plan,
-.is-inside .hh-tour__apply {
+.is-inside .hh-plan {
   opacity: 1;
   visibility: visible;
 }
 .hh-plan {
   right: 24px;
+  bottom: 90px;
   width: 150px;
 }
 .hh-plan__svg {
@@ -522,18 +490,6 @@ circle.hh-plan__room {
   outline: 1.5px solid var(--paper);
   outline-offset: 1px;
 }
-.hh-tour__apply {
-  left: 28px;
-  padding: 6px 0 4px;
-  border-bottom: 1px solid currentColor;
-  color: var(--paper);
-  text-shadow: 0 0 8px rgba(10, 10, 14, 0.9), 0 0 2px rgba(10, 10, 14, 0.9);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
-}
-
 @media (max-width: 760px) {
   .hh-tour__anchor {
     top: calc(var(--at-m) * 100svh);
@@ -613,11 +569,6 @@ circle.hh-plan__room {
   }
   .hh-plan__svg--strip {
     display: block;
-  }
-  .hh-tour__apply {
-    right: 22px;
-    bottom: 18px;
-    left: auto;
   }
 }
 
@@ -721,7 +672,6 @@ circle.hh-plan__room {
   }
   .hh-tour__leaf,
   .hh-plan,
-  .hh-tour__apply,
   .hh-tour__shade,
   .hh-room__img--moving {
     display: none;

@@ -13,6 +13,7 @@ export function HackerHouseTerminal() {
           <HackerHouseApplication />
         </div>
       </main>
+      <a className="hh-floating-apply" href="#hh-application">Apply <span aria-hidden="true">↗</span></a>
     </LightPage>
   );
 }

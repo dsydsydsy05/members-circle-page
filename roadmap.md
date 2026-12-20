@@ -90,3 +90,8 @@ Owner-feedback checks: 390, 768, 1280 and 1440px; no page errors or horizontal o
 - [x] Compare three serif/script pairings and keep Bodoni Moda 500 with Pinyon Script 400.
 - [x] Replace the eyebrow and tagline with corner notes, and pills with underlined Apply / Meet the house links.
 - [x] Verify final lettering at 390, 768, 1280 and 1440px and both destinations; scene and everything below untouched, not published.
+
+## Hacker House builder lettering and persistent Apply
+- [x] Remove corner notes and replace invitation fonts with compact monospace Welcome home.
+- [x] Keep a visible floating Apply link throughout the page, outside room transitions.
+- [x] Verify at 390, 768, 1280 and 1440px: lettering, persistent Apply, room navigation and application destination; no overflow or page errors, not published.

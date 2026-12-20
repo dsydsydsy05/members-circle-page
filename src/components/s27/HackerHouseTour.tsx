@@ -619,7 +619,6 @@ export function HackerHouseTour() {
           <Plan variant="plan" />
           <Plan variant="strip" />
         </nav>
-        <a className="hh-tour__apply" href="#hh-application">Apply</a>
       </div>
     </div>
   );
