@@ -184,6 +184,17 @@
   backdrop-filter: none;
   background: rgba(240, 240, 236, 0.94);
 }
+@media (max-width: 900px) {
+  .hh-page .light-nav .light-nav__links--open {
+    background: #f0f0ec;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+}
+.hh-tour__scene[data-off="1"] .hh-street--lit,
+.hh-tour__scene[data-hidden="1"] .hh-street--lit {
+  animation-play-state: paused;
+}
 @media (min-width: 901px) {
   .hh-page .light-nav:is(.light-nav--inverse, :not(.light-nav--scrolled)) .light-nav__links {
     border-color: rgba(243, 239, 230, 0.2);
@@ -218,11 +229,16 @@
 }
 .hh-tour__anchor {
   position: absolute;
-  top: calc(var(--at) * 100svh);
+  top: calc(var(--at-d) * 100svh);
   left: 0;
   width: 1px;
   height: 1px;
   pointer-events: none;
+}
+.hh-tour__anchor > span {
+  display: block;
+  width: 1px;
+  height: 1px;
 }
 .hh-tour__stage {
   position: sticky;
@@ -510,11 +526,14 @@ circle.hh-plan__room {
 }
 
 @media (max-width: 760px) {
+  .hh-tour__anchor {
+    top: calc(var(--at-m) * 100svh);
+  }
   .hh-tour {
     --len: var(--len-m);
     --at: var(--at-m);
   }
-  /* Phones: the text sits low on the floor of each room, above the slim plan. */
+  /* Narrow screens: the text sits low on the floor, above the plan. */
   .hh-tour .hh-room .hh-room__copy {
     top: auto;
     right: 22px;
@@ -590,6 +609,31 @@ circle.hh-plan__room {
     right: 22px;
     bottom: 18px;
     left: auto;
+  }
+}
+
+/* Upright tablets have too little calm side wall for a desktop panel. */
+@media (min-width: 761px) and (max-width: 1100px) and (max-aspect-ratio: 1/1) {
+  .hh-tour .hh-room .hh-room__copy {
+    top: auto;
+    right: 32px;
+    bottom: 140px;
+    left: 32px;
+    width: 320px;
+  }
+  .hh-room__copy::before {
+    inset: -70px -32px -140px;
+    background: linear-gradient(to bottom, transparent, var(--veil, rgba(20, 12, 6, 0.6)) 40%);
+  }
+  .hh-room--living .hh-room__copy,
+  .hh-room--mudroom .hh-room__copy,
+  .hh-room--stair .hh-room__copy,
+  .hh-room--door .hh-room__copy {
+    --veil: rgba(250, 243, 228, 0.86);
+  }
+  .hh-tour .hh-room--door .hh-room__copy {
+    top: 88px;
+    bottom: auto;
   }
 }
 

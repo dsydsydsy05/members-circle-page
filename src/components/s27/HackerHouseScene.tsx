@@ -1,14 +1,19 @@
 import { memo, useEffect, useRef } from "react";
 import { ArrowDownRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import streetLit from "@/assets/hacker-house/street-lit-2400.webp";
-import streetLitSmall from "@/assets/hacker-house/street-lit-1200.webp";
-import streetDim from "@/assets/hacker-house/street-dim-2400.webp";
-import streetDimSmall from "@/assets/hacker-house/street-dim-1200.webp";
+import streetLitAsset from "@/assets/hacker-house/street-lit-2400.webp.asset.json";
+import streetLitSmallAsset from "@/assets/hacker-house/street-lit-1200.webp.asset.json";
+import streetDimAsset from "@/assets/hacker-house/street-dim-2400.webp.asset.json";
+import streetDimSmallAsset from "@/assets/hacker-house/street-dim-1200.webp.asset.json";
 import { OPENINGS } from "./hacker-house-tour-data";
 
+const streetLit = streetLitAsset.url;
+const streetLitSmall = streetLitSmallAsset.url;
+const streetDim = streetDimAsset.url;
+const streetDimSmall = streetDimSmallAsset.url;
+
 /** The hero picture, for the page to preload. */
-export const HERO_IMAGE = { src: streetDim, srcSet: `${streetDimSmall} 1200w, ${streetDim} 2400w`, sizes: "max(100vw, 120svh)" };
+export const HERO_IMAGE = { src: streetDim, srcSet: `${streetDimSmall} 1200w, ${streetDim} 2400w`, sizes: "(max-width: 760px) 600px, max(100vw, 120svh)" };
 const LIT_SET = `${streetLitSmall} 1200w, ${streetLit} 2400w`;
 
 type Flake = { x: number; y: number; r: number; vy: number; drift: number; phase: number };
@@ -75,6 +80,7 @@ function HouseSceneInner() {
       frame = requestAnimationFrame(draw);
     };
     const sync = () => {
+      scene.dataset["hidden"] = document.hidden ? "1" : "0";
       const run = visible && !document.hidden && !reduced.matches && scene.dataset["off"] !== "1";
       if (run && !frame) {
         last = 0;

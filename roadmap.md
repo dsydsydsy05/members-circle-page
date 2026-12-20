@@ -74,12 +74,14 @@
 - [x] Light, finely spaced headline in the sky; slim buttons; off-white logo and navigation over the scene, dark over cream
 - [x] Old dog, walker, guitarist, ghost, bubble, fir code and images removed; empty interior image below the hero
 - [x] Checked at 390, 768, 1024, 1280 and 1440px; preview only
-- [ ] Unlit state: a faint trace of orange door light on the snow shows for the first seconds before the door opens
-- [ ] Phone menu opened over the hero: confirm logo and menu icon read well once the panel has finished opening
+- [x] Replaced the old unlit/tiled artwork with one complete street painting and one lighting overlay
+- [x] Confirm the opened phone menu over the new street scene
 
 ## Hacker House owner feedback (Dec 17, 2026, 21:53 UTC)
-- [ ] Speed first: hero from at most three layers with one glow overlay (no window tiles, no silhouette), responsive WebP with srcset, hero preloaded, rooms lazy one ahead, max 60/25 snowflakes, no blur/backdrop/blend on moving parts
-- [ ] Hero redrawn as one detached family house on a snowy residential street with neighbours, lamps and bare trees; tour zooms into its front door
-- [ ] Every room uses the Guest speakers panel: wide light capitals plus one large italic word, one small line, on a calm wall
-- [ ] Staircase top: arched carved wooden door set deep in the wall, green only as an accent
-- [ ] Remove unused images and old scene code; check 390, 768, 1280, 1440; preview only
+- [x] Speed first: hero from at most three layers with one glow overlay (no window tiles, no silhouette), responsive WebP with srcset, hero preloaded, rooms lazy one ahead, max 60/25 snowflakes, no blur/backdrop/blend on moving parts
+- [x] Hero redrawn as one detached family house on a snowy residential street with neighbours, lamps and bare trees; tour zooms into its front door
+- [x] Every room uses the Guest speakers panel: wide light capitals plus one large italic word, one small line, on a calm wall
+- [x] Staircase top: arched carved wooden door set deep in the wall, green only as an accent
+- [x] Remove unused images and old scene code; check 390, 768, 1280, 1440; preview only
+
+Owner-feedback checks: 390, 768, 1280 and 1440px; no page errors or horizontal overflow. Browser scroll measurement: desktop p95 16.8ms, 4× CPU-throttled phone p95 16.7ms; no >50ms long tasks during either six-second scroll. These are sandbox measurements, not a guarantee on physical devices. Phone menu, Meet the house, floor-plan navigation, Apply and reduced-motion static rooms passed. No publishing.

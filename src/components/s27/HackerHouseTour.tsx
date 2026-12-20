@@ -2,22 +2,39 @@ import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { HouseScene } from "./HackerHouseScene";
 import { DOOR_LEAF, OPENINGS, type Opening } from "./hacker-house-tour-data";
 import { S27_PROGRAMS } from "@/lib/s27-programs";
-import living from "@/assets/hacker-house/tour/living-1536.webp";
-import livingSmall from "@/assets/hacker-house/tour/living-960.webp";
-import dining from "@/assets/hacker-house/tour/dining-1536.webp";
-import diningSmall from "@/assets/hacker-house/tour/dining-960.webp";
-import salon from "@/assets/hacker-house/tour/salon-1536.webp";
-import salonSmall from "@/assets/hacker-house/tour/salon-960.webp";
-import studio from "@/assets/hacker-house/tour/studio-1536.webp";
-import studioSmall from "@/assets/hacker-house/tour/studio-960.webp";
-import mudroom from "@/assets/hacker-house/tour/mudroom-1536.webp";
-import mudroomSmall from "@/assets/hacker-house/tour/mudroom-960.webp";
-import stair from "@/assets/hacker-house/tour/stair-1024.webp";
-import stairSmall from "@/assets/hacker-house/tour/stair-720.webp";
-import doorOpen from "@/assets/hacker-house/tour/door-open-1536.webp";
-import doorOpenSmall from "@/assets/hacker-house/tour/door-open-960.webp";
-import doorClosed from "@/assets/hacker-house/tour/door-1536.webp";
-import doorLeaf from "@/assets/hacker-house/tour/door-leaf.webp";
+import livingAsset from "@/assets/hacker-house/tour/living-1536.webp.asset.json";
+import livingSmallAsset from "@/assets/hacker-house/tour/living-960.webp.asset.json";
+import diningAsset from "@/assets/hacker-house/tour/dining-1536.webp.asset.json";
+import diningSmallAsset from "@/assets/hacker-house/tour/dining-960.webp.asset.json";
+import salonAsset from "@/assets/hacker-house/tour/salon-1536.webp.asset.json";
+import salonSmallAsset from "@/assets/hacker-house/tour/salon-960.webp.asset.json";
+import studioAsset from "@/assets/hacker-house/tour/studio-1536.webp.asset.json";
+import studioSmallAsset from "@/assets/hacker-house/tour/studio-960.webp.asset.json";
+import mudroomAsset from "@/assets/hacker-house/tour/mudroom-1536.webp.asset.json";
+import mudroomSmallAsset from "@/assets/hacker-house/tour/mudroom-960.webp.asset.json";
+import stairAsset from "@/assets/hacker-house/tour/stair-1024.webp.asset.json";
+import stairSmallAsset from "@/assets/hacker-house/tour/stair-720.webp.asset.json";
+import doorOpenAsset from "@/assets/hacker-house/tour/door-open-1536.webp.asset.json";
+import doorOpenSmallAsset from "@/assets/hacker-house/tour/door-open-960.webp.asset.json";
+import doorClosedAsset from "@/assets/hacker-house/tour/door-1536.webp.asset.json";
+import doorLeafAsset from "@/assets/hacker-house/tour/door-leaf.webp.asset.json";
+
+const living = livingAsset.url;
+const livingSmall = livingSmallAsset.url;
+const dining = diningAsset.url;
+const diningSmall = diningSmallAsset.url;
+const salon = salonAsset.url;
+const salonSmall = salonSmallAsset.url;
+const studio = studioAsset.url;
+const studioSmall = studioSmallAsset.url;
+const mudroom = mudroomAsset.url;
+const mudroomSmall = mudroomSmallAsset.url;
+const stair = stairAsset.url;
+const stairSmall = stairSmallAsset.url;
+const doorOpen = doorOpenAsset.url;
+const doorOpenSmall = doorOpenSmallAsset.url;
+const doorClosed = doorClosedAsset.url;
+const doorLeaf = doorLeafAsset.url;
 
 type RoomId = "living" | "dining" | "salon" | "studio" | "mudroom" | "stair" | "door";
 type Room = { id: RoomId; name: string; src: string; small: string; opening: Opening; alt: string; copy: ReactNode };
@@ -568,7 +585,7 @@ export function HackerHouseTour() {
                 className={`hh-room__img${room.id === "door" ? " hh-room__img--moving" : ""}`}
                 src={room.src}
                 srcSet={`${room.small} ${room.id === "stair" ? 720 : 960}w, ${room.src} ${room.opening.w}w`}
-                sizes={room.id === "stair" ? "max(100vw, 100svh)" : "max(100vw, 150svh)"}
+                sizes={room.id === "stair" ? "(max-width: 760px) 600px, max(100vw, 100svh)" : "(max-width: 760px) 600px, max(100vw, 150svh)"}
                 alt={room.alt}
                 width={room.opening.w}
                 height={room.opening.h}
