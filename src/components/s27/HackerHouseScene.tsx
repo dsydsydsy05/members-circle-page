@@ -135,9 +135,6 @@ function HouseSceneInner() {
             <span className="hh-hero__welcome">Welcome</span>{" "}
             <span className="hh-hero__home">home</span>
           </h1>
-          <div className="hh-hero__actions">
-            <a className="hh-hero__text-link" href="#hh-explore">Meet the house</a>
-          </div>
         </div>
       </div>
     </>
