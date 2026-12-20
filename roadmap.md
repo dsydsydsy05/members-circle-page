@@ -85,3 +85,8 @@
 - [x] Remove unused images and old scene code; check 390, 768, 1280, 1440; preview only
 
 Owner-feedback checks: 390, 768, 1280 and 1440px; no page errors or horizontal overflow. Browser scroll measurement: desktop p95 16.8ms, 4× CPU-throttled phone p95 16.7ms; no >50ms long tasks during either six-second scroll. These are sandbox measurements, not a guarantee on physical devices. Phone menu, Meet the house, floor-plan navigation, Apply and reduced-motion static rooms passed. No publishing.
+
+## Hacker House invitation lettering
+- [x] Compare three serif/script pairings and keep Bodoni Moda 500 with Pinyon Script 400.
+- [x] Replace the eyebrow and tagline with corner notes, and pills with underlined Apply / Meet the house links.
+- [x] Verify final lettering at 390, 768, 1280 and 1440px and both destinations; scene and everything below untouched, not published.

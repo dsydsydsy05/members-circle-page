@@ -1,6 +1,4 @@
 import { memo, useEffect, useRef } from "react";
-import { ArrowDownRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import streetLitAsset from "@/assets/hacker-house/street-lit-2400.webp.asset.json";
 import streetLitSmallAsset from "@/assets/hacker-house/street-lit-1200.webp.asset.json";
 import streetDimAsset from "@/assets/hacker-house/street-dim-2400.webp.asset.json";
@@ -132,23 +130,18 @@ function HouseSceneInner() {
       <div className="hh-hero" data-fade>
         <div className="hh-hero__ground" aria-hidden="true" />
         <canvas ref={canvasRef} className="hh-hero__snow" aria-hidden="true" />
+        <p className="hh-hero__note hh-hero__note--place">Newton, MA</p>
+        <p className="hh-hero__note hh-hero__note--class">Class of 2027</p>
+        <p className="hh-hero__note hh-hero__note--founders">7 to 9 founders, one year</p>
+        <p className="hh-hero__note hh-hero__note--deadline">Applications close March 15, 2027</p>
         <div className="hh-hero__copy">
-          <p className="hh-hero__eyebrow">The Room Hacker House</p>
-          <h1 id="hh-title" className="hh-hero__headline">
-            WELCOME HOME
+          <h1 id="hh-title" className="hh-hero__headline" aria-label="Welcome home">
+            <span className="hh-hero__welcome">Welcome</span>{" "}
+            <span className="hh-hero__home">home</span>
           </h1>
-          <p className="hh-hero__tagline">7–9 founders. One home. One year to build.</p>
           <div className="hh-hero__actions">
-            <Button asChild className="hh-hero__button hh-hero__button--apply">
-              <a href="#hh-application">
-                Apply to the house <ArrowDownRight aria-hidden="true" />
-              </a>
-            </Button>
-            <Button asChild variant="ghost" className="hh-hero__button hh-hero__button--explore">
-              <a href="#hh-explore">
-                Meet the house <ArrowDownRight aria-hidden="true" />
-              </a>
-            </Button>
+            <a className="hh-hero__text-link" href="#hh-application">Apply</a>
+            <a className="hh-hero__text-link" href="#hh-explore">Meet the house</a>
           </div>
         </div>
       </div>
